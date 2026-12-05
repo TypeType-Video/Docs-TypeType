@@ -18,8 +18,10 @@ rustup target add wasm32-unknown-unknown
 cargo test
 ```
 
-Benennen Sie das Crate in `Cargo.toml` und in `CRATE` von `.github/workflows/ci.yml` um und schreiben Sie dann das
-Manifest in `src/lib.rs`.
+Benennen Sie das Crate in `Cargo.toml`, in `CRATE` von `.github/workflows/release.yml` und im `.wasm`-Pfad von
+`.woodpecker/ci.yaml` um und schreiben Sie dann das Manifest in `src/lib.rs`. Der Release-Workflow bleibt auf
+GitHub Actions: Nur dort wird die Build-Attestierung signiert, die der Index prüft. Die Woodpecker-Datei führt
+bei jedem Push dieselben Prüfungen aus; übertragen Sie sie in Ihre eigene CI oder löschen Sie sie.
 
 ## 2. Das Manifest schreiben {#manifest}
 
