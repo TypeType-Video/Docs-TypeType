@@ -25,6 +25,7 @@ export default defineConfig({
                     { text: "Auto-hébergement", link: "/fr/self-hosting/introduction" },
                     { text: "Guide utilisateur", link: "/fr/guide/" },
                     { text: "Projet", link: "/fr/project/" },
+                    { text: "Développeurs", link: "/fr/developers/" },
                     { text: "Code source", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -54,6 +55,7 @@ export default defineConfig({
                                 { text: "Service de recommandations (expérimental)", link: "/fr/self-hosting/recommender" },
                                 { text: "Twitch (optionnel)", link: "/fr/self-hosting/twitch" },
                                 { text: "Serveur Go (bêta)", link: "/fr/self-hosting/go-server" },
+                                { text: "Plugins", link: "/fr/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -83,6 +85,33 @@ export default defineConfig({
                                 { text: "Choisir son algorithme", link: "/fr/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/fr/guide/discord-rich-presence" },
                                 { text: "Confidentialité et blocage", link: "/fr/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/fr/developers/": [
+                        {
+                            text: "Développeurs",
+                            items: [
+                                { text: "Vue d'ensemble", link: "/fr/developers/" },
+                                { text: "Serveur", link: "/fr/developers/server" },
+                                { text: "Application web", link: "/fr/developers/frontend" },
+                                { text: "Lecteur", link: "/fr/developers/player" },
+                                { text: "Applications TV et Android", link: "/fr/developers/apps" },
+                                { text: "Live et Token", link: "/fr/developers/live-and-token" },
+                                { text: "Contribuer", link: "/fr/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Concepts", link: "/fr/developers/plugins/" },
+                                { text: "Écrire un plugin serveur", link: "/fr/developers/plugins/server-plugin" },
+                                { text: "Écrire une intégration client", link: "/fr/developers/plugins/client-integration" },
+                                { text: "Référence du protocole", link: "/fr/developers/plugins/protocol" },
+                                { text: "Erreurs", link: "/fr/developers/plugins/errors" },
+                                { text: "Tests", link: "/fr/developers/plugins/testing" },
+                                { text: "Publication", link: "/fr/developers/plugins/publishing" },
+                                { text: "Avec un agent IA", link: "/fr/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
@@ -144,6 +173,7 @@ export default defineConfig({
                     { text: "Selbst hosten", link: "/de/self-hosting/introduction" },
                     { text: "Benutzerhandbuch", link: "/de/guide/" },
                     { text: "Projekt", link: "/de/project/" },
+                    { text: "Entwickler", link: "/de/developers/" },
                     { text: "Quellcode", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -173,6 +203,7 @@ export default defineConfig({
                                 { text: "Empfehlungsdienst (experimentell)", link: "/de/self-hosting/recommender" },
                                 { text: "Twitch (optional)", link: "/de/self-hosting/twitch" },
                                 { text: "Go-Server (Beta)", link: "/de/self-hosting/go-server" },
+                                { text: "Plugins", link: "/de/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -202,6 +233,33 @@ export default defineConfig({
                                 { text: "Den eigenen Algorithmus wählen", link: "/de/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/de/guide/discord-rich-presence" },
                                 { text: "Datenschutz und Blockieren", link: "/de/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/de/developers/": [
+                        {
+                            text: "Entwickler",
+                            items: [
+                                { text: "Überblick", link: "/de/developers/" },
+                                { text: "Server", link: "/de/developers/server" },
+                                { text: "Web-App", link: "/de/developers/frontend" },
+                                { text: "Player", link: "/de/developers/player" },
+                                { text: "TV- und Android-Apps", link: "/de/developers/apps" },
+                                { text: "Live und Token", link: "/de/developers/live-and-token" },
+                                { text: "Mitwirken", link: "/de/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Konzepte", link: "/de/developers/plugins/" },
+                                { text: "Ein Server-Plugin schreiben", link: "/de/developers/plugins/server-plugin" },
+                                { text: "Eine Client-Integration schreiben", link: "/de/developers/plugins/client-integration" },
+                                { text: "Protokollreferenz", link: "/de/developers/plugins/protocol" },
+                                { text: "Fehler", link: "/de/developers/plugins/errors" },
+                                { text: "Testen", link: "/de/developers/plugins/testing" },
+                                { text: "Veröffentlichen", link: "/de/developers/plugins/publishing" },
+                                { text: "Mit einem KI-Agenten", link: "/de/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
@@ -263,6 +321,7 @@ export default defineConfig({
                     { text: "自托管", link: "/zh/self-hosting/introduction" },
                     { text: "用户指南", link: "/zh/guide/" },
                     { text: "项目", link: "/zh/project/" },
+                    { text: "开发者", link: "/zh/developers/" },
                     { text: "源代码", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -292,6 +351,7 @@ export default defineConfig({
                                 { text: "推荐服务（实验性）", link: "/zh/self-hosting/recommender" },
                                 { text: "Twitch（可选）", link: "/zh/self-hosting/twitch" },
                                 { text: "Go 服务器（测试版）", link: "/zh/self-hosting/go-server" },
+                                { text: "插件", link: "/zh/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -321,6 +381,33 @@ export default defineConfig({
                                 { text: "选择你的算法", link: "/zh/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/zh/guide/discord-rich-presence" },
                                 { text: "隐私与屏蔽", link: "/zh/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/zh/developers/": [
+                        {
+                            text: "开发者",
+                            items: [
+                                { text: "概览", link: "/zh/developers/" },
+                                { text: "服务器", link: "/zh/developers/server" },
+                                { text: "网页应用", link: "/zh/developers/frontend" },
+                                { text: "播放器", link: "/zh/developers/player" },
+                                { text: "电视和 Android 应用", link: "/zh/developers/apps" },
+                                { text: "Live 和 Token", link: "/zh/developers/live-and-token" },
+                                { text: "参与贡献", link: "/zh/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "插件",
+                            items: [
+                                { text: "概念", link: "/zh/developers/plugins/" },
+                                { text: "编写服务器插件", link: "/zh/developers/plugins/server-plugin" },
+                                { text: "编写客户端集成", link: "/zh/developers/plugins/client-integration" },
+                                { text: "协议参考", link: "/zh/developers/plugins/protocol" },
+                                { text: "错误", link: "/zh/developers/plugins/errors" },
+                                { text: "测试", link: "/zh/developers/plugins/testing" },
+                                { text: "发布", link: "/zh/developers/plugins/publishing" },
+                                { text: "借助 AI 代理", link: "/zh/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
@@ -382,6 +469,7 @@ export default defineConfig({
                     { text: "Autoalojamiento", link: "/es/self-hosting/introduction" },
                     { text: "Guía del usuario", link: "/es/guide/" },
                     { text: "Proyecto", link: "/es/project/" },
+                    { text: "Desarrolladores", link: "/es/developers/" },
                     { text: "Código fuente", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -411,6 +499,7 @@ export default defineConfig({
                                 { text: "Servicio de recomendaciones (experimental)", link: "/es/self-hosting/recommender" },
                                 { text: "Twitch (opcional)", link: "/es/self-hosting/twitch" },
                                 { text: "Servidor Go (beta)", link: "/es/self-hosting/go-server" },
+                                { text: "Plugins", link: "/es/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -440,6 +529,33 @@ export default defineConfig({
                                 { text: "Elegir tu algoritmo", link: "/es/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/es/guide/discord-rich-presence" },
                                 { text: "Privacidad y bloqueo", link: "/es/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/es/developers/": [
+                        {
+                            text: "Desarrolladores",
+                            items: [
+                                { text: "Visión general", link: "/es/developers/" },
+                                { text: "Servidor", link: "/es/developers/server" },
+                                { text: "Aplicación web", link: "/es/developers/frontend" },
+                                { text: "Reproductor", link: "/es/developers/player" },
+                                { text: "Apps de TV y Android", link: "/es/developers/apps" },
+                                { text: "Live y Token", link: "/es/developers/live-and-token" },
+                                { text: "Contribuir", link: "/es/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Conceptos", link: "/es/developers/plugins/" },
+                                { text: "Escribir un plugin de servidor", link: "/es/developers/plugins/server-plugin" },
+                                { text: "Escribir una integración cliente", link: "/es/developers/plugins/client-integration" },
+                                { text: "Referencia del protocolo", link: "/es/developers/plugins/protocol" },
+                                { text: "Errores", link: "/es/developers/plugins/errors" },
+                                { text: "Pruebas", link: "/es/developers/plugins/testing" },
+                                { text: "Publicación", link: "/es/developers/plugins/publishing" },
+                                { text: "Con un agente de IA", link: "/es/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
@@ -523,6 +639,7 @@ export default defineConfig({
             { text: "Self-hosting", link: "/self-hosting/introduction" },
             { text: "User guide", link: "/guide/" },
             { text: "Project", link: "/project/" },
+            { text: "Developers", link: "/developers/" },
             {
                 text: "Source",
                 items: [
@@ -561,6 +678,7 @@ export default defineConfig({
                         { text: "Recommender (experimental)", link: "/self-hosting/recommender" },
                         { text: "Twitch (optional)", link: "/self-hosting/twitch" },
                         { text: "Go server (beta)", link: "/self-hosting/go-server" },
+                        { text: "Plugins", link: "/self-hosting/plugins" },
                     ],
                 },
                 {
@@ -590,6 +708,33 @@ export default defineConfig({
                         { text: "Choosing your algorithm", link: "/guide/algorithm" },
                         { text: "Discord Rich Presence", link: "/guide/discord-rich-presence" },
                         { text: "Privacy & blocking", link: "/guide/privacy" },
+                    ],
+                },
+            ],
+            "/developers/": [
+                {
+                    text: "Developers",
+                    items: [
+                        { text: "Overview", link: "/developers/" },
+                        { text: "Server", link: "/developers/server" },
+                        { text: "Web app", link: "/developers/frontend" },
+                        { text: "Player", link: "/developers/player" },
+                        { text: "TV and Android apps", link: "/developers/apps" },
+                        { text: "Live and Token", link: "/developers/live-and-token" },
+                        { text: "Contributing", link: "/developers/contributing" },
+                    ],
+                },
+                {
+                    text: "Plugins",
+                    items: [
+                        { text: "Concepts", link: "/developers/plugins/" },
+                        { text: "Write a server plugin", link: "/developers/plugins/server-plugin" },
+                        { text: "Write a client integration", link: "/developers/plugins/client-integration" },
+                        { text: "Protocol reference", link: "/developers/plugins/protocol" },
+                        { text: "Errors", link: "/developers/plugins/errors" },
+                        { text: "Testing", link: "/developers/plugins/testing" },
+                        { text: "Publishing", link: "/developers/plugins/publishing" },
+                        { text: "With an AI agent", link: "/developers/plugins/ai-agents" },
                     ],
                 },
             ],
