@@ -6,6 +6,17 @@ sein Dienst in der Quellenauswahl von Web-, TV-, Android- und Kodi-App, für all
 
 Alles befindet sich in der Admin-Konsole unter **Plugins**.
 
+## Plugins einschalten {#turn-on}
+
+Auf einer neuen Instanz sind Plugins aus, ebenso auf einer Instanz, die von einer Version ohne Plugins aktualisiert
+wurde. Solange sie aus sind, läuft kein Plugin, der Server lädt keinen Katalog, und die Dienste der Plugins
+verschwinden aus allen Apps. Schalten Sie **Plugins auf diesem Server** ein, um sie zu nutzen. Das Einschalten
+installiert von selbst nichts.
+
+Das Ausschalten stoppt alle Plugins auf einmal und lässt sie mit ihren Einstellungen installiert. Tun Sie das, sobald
+Sie einem Plugin oder einer Quelle nicht mehr vertrauen: Nichts läuft wieder, bis Sie Plugins erneut einschalten, und
+Sie können ein Plugin auch im ausgeschalteten Zustand entfernen.
+
 ## Quellen {#sources}
 
 Eine Quelle ist ein Index von Plugins. Auf einer neuen Instanz sind zwei eingerichtet:
@@ -15,8 +26,8 @@ Eine Quelle ist ein Index von Plugins. Auf einer neuen Instanz sind zwei eingeri
 | Offiziell | an | Von TypeType gepflegte Plugins |
 | Community | aus | Von anderen Personen geschriebene Plugins |
 
-Der Katalog listet die Plugins der eingeschalteten Quellen. Um andere Indizes zu verwenden, setzen Sie
-`PLUGINS_OFFICIAL_INDEX_URL` oder `PLUGINS_COMMUNITY_INDEX_URL` auf dem Server.
+Solange Plugins an sind, listet der Katalog die Plugins der eingeschalteten Quellen. Um andere Indizes zu verwenden,
+setzen Sie `PLUGINS_OFFICIAL_INDEX_URL` oder `PLUGINS_COMMUNITY_INDEX_URL` auf dem Server.
 
 ## Community-Plugins einschalten {#community}
 

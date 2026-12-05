@@ -6,6 +6,17 @@ Les plugins demandent le [serveur Go](/fr/self-hosting/go-server).
 
 Tout se passe dans la console d'administration, sous **Plugins**.
 
+## Activer les plugins {#turn-on}
+
+Les plugins sont désactivés sur une nouvelle instance, et sur une instance mise à jour depuis une version qui ne les
+avait pas. Tant qu'ils sont désactivés, aucun plugin ne tourne, le serveur ne télécharge aucun catalogue et les
+services des plugins disparaissent de toutes les applications. Activez **Plugins sur ce serveur** pour les utiliser.
+Les activer n'installe rien tout seul.
+
+Les désactiver arrête tous les plugins d'un coup et les garde installés avec leurs réglages. Faites-le dès que vous
+ne faites plus confiance à un plugin ou à une source : plus rien ne tourne jusqu'à ce que vous les réactiviez, et vous
+pouvez toujours supprimer un plugin pendant ce temps.
+
 ## Sources {#sources}
 
 Une source est un index de plugins. Deux sont configurées sur une nouvelle instance :
@@ -15,8 +26,8 @@ Une source est un index de plugins. Deux sont configurées sur une nouvelle inst
 | Officiel | active | Les plugins maintenus par TypeType |
 | Communauté | désactivée | Les plugins écrits par d'autres personnes |
 
-Le catalogue liste les plugins des sources actives. Pour utiliser d'autres index, réglez `PLUGINS_OFFICIAL_INDEX_URL`
-ou `PLUGINS_COMMUNITY_INDEX_URL` sur le serveur.
+Tant que les plugins sont activés, le catalogue liste les plugins des sources actives. Pour utiliser d'autres index,
+réglez `PLUGINS_OFFICIAL_INDEX_URL` ou `PLUGINS_COMMUNITY_INDEX_URL` sur le serveur.
 
 ## Activer les plugins communautaires {#community}
 

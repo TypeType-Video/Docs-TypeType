@@ -7,6 +7,17 @@ plugins necesitan el [servidor Go](/es/self-hosting/go-server).
 Todo está en la consola de administración, en **Plugins**. La consola todavía no está traducida al español: los botones
 aparecen en inglés y se citan así aquí.
 
+## Activar los plugins {#turn-on}
+
+Los plugins están desactivados en una instancia nueva, y en una instancia actualizada desde una versión que no los
+tenía. Mientras están desactivados, ningún plugin funciona, el servidor no descarga ningún catálogo y los servicios
+de los plugins desaparecen de todas las apps. Active **Plugins on this server** para usarlos. Activarlos no instala
+nada por sí solo.
+
+Desactivarlos detiene todos los plugins a la vez y los mantiene instalados con sus ajustes. Hágalo en cuanto deje de
+confiar en un plugin o en una fuente: nada vuelve a funcionar hasta que los active de nuevo, y puede eliminar un
+plugin mientras están desactivados.
+
 ## Fuentes {#sources}
 
 Una fuente es un índice de plugins. Una instancia nueva tiene dos:
@@ -16,8 +27,8 @@ Una fuente es un índice de plugins. Una instancia nueva tiene dos:
 | Official | activada | Plugins mantenidos por TypeType |
 | Community | desactivada | Plugins escritos por otras personas |
 
-El catálogo lista los plugins de las fuentes activadas. Para usar otros índices, defina `PLUGINS_OFFICIAL_INDEX_URL` o
-`PLUGINS_COMMUNITY_INDEX_URL` en el servidor.
+Mientras los plugins están activados, el catálogo lista los plugins de las fuentes activadas. Para usar otros índices,
+defina `PLUGINS_OFFICIAL_INDEX_URL` o `PLUGINS_COMMUNITY_INDEX_URL` en el servidor.
 
 ## Activar los plugins de la comunidad {#community}
 

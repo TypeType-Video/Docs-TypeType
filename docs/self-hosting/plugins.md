@@ -6,6 +6,16 @@ appears in the source picker of the web, TV, Android and Kodi apps for every use
 
 Everything here is in the admin console, under **Plugins**.
 
+## Turning plugins on {#turn-on}
+
+Plugins are off on a new instance, and on an instance updated from a version without them. While they are off, no
+plugin runs, the server never fetches a catalog, and plugin services disappear from every app. Turn on **Plugins on
+this server** to use them. Turning them on installs nothing by itself.
+
+Turning them off stops every plugin at once and keeps them installed with their settings. Use it as soon as you stop
+trusting a plugin or a source: nothing runs again until you turn plugins back on, and you can still remove a plugin
+while they are off.
+
 ## Sources {#sources}
 
 A source is an index of plugins. Two are set up on a new instance:
@@ -15,8 +25,8 @@ A source is an index of plugins. Two are set up on a new instance:
 | Official | on | Plugins maintained by TypeType |
 | Community | off | Plugins written by other people |
 
-The catalog lists the plugins of the sources that are on. To use other indexes, set `PLUGINS_OFFICIAL_INDEX_URL`
-or `PLUGINS_COMMUNITY_INDEX_URL` on the server.
+While plugins are on, the catalog lists the plugins of the sources that are on. To use other indexes, set
+`PLUGINS_OFFICIAL_INDEX_URL` or `PLUGINS_COMMUNITY_INDEX_URL` on the server.
 
 ## Turning on community plugins {#community}
 
