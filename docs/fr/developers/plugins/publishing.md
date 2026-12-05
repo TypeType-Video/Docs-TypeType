@@ -50,7 +50,7 @@ serveur sur un TypeType plus ancien peut encore en avoir besoin.
 La construction échoue, et l'entrée est refusée, sauf si :
 
 - le dépôt est public et sa licence est une licence SPDX libre (GPL, AGPL, LGPL, MPL, EUPL, MIT, Apache, BSD, ISC,
-  0BSD, Unlicense) ;
+  0BSD, MIT-0, Unlicense) ;
 - la version a exactement un `.wasm`, de moins de 32 Mio, avec une attestation de build de ce dépôt au commit tagué ;
 - le moteur du serveur accepte le manifeste, son id et sa version correspondent à l'entrée, et ses tests de manifeste
   passent.

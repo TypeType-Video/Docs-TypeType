@@ -50,7 +50,7 @@ TypeType may still need them.
 The build fails, and the entry is refused, unless:
 
 - the repository is public and its license is a free SPDX license (GPL, AGPL, LGPL, MPL, EUPL, MIT, Apache, BSD,
-  ISC, 0BSD, Unlicense);
+  ISC, 0BSD, MIT-0, Unlicense);
 - the release has exactly one `.wasm`, under 32 MiB, with a build attestation from that repository at the tagged
   commit;
 - the server's engine accepts the manifest, its id and version match the entry, and its manifest tests pass.

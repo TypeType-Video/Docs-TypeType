@@ -51,7 +51,7 @@ Versionen: Ein Server mit einem älteren TypeType braucht sie vielleicht noch.
 Der Build schlägt fehl und der Eintrag wird abgelehnt, außer:
 
 - das Repository ist öffentlich und seine Lizenz ist eine freie SPDX-Lizenz (GPL, AGPL, LGPL, MPL, EUPL, MIT, Apache,
-  BSD, ISC, 0BSD, Unlicense);
+  BSD, ISC, 0BSD, MIT-0, Unlicense);
 - das Release hat genau eine `.wasm` unter 32 MiB, mit einer Build-Attestierung dieses Repositorys am getaggten Commit;
 - die Engine des Servers akzeptiert das Manifest, ID und Version stimmen mit dem Eintrag überein, und die Manifest-Tests
   bestehen.

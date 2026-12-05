@@ -50,7 +50,7 @@ servidor con un TypeType más antiguo puede necesitarlas todavía.
 La compilación falla, y la entrada se rechaza, salvo que:
 
 - el repositorio sea público y su licencia sea una licencia SPDX libre (GPL, AGPL, LGPL, MPL, EUPL, MIT, Apache, BSD,
-  ISC, 0BSD, Unlicense);
+  ISC, 0BSD, MIT-0, Unlicense);
 - la versión tenga exactamente un `.wasm`, de menos de 32 MiB, con una atestación de compilación de ese repositorio en
   el commit etiquetado;
 - el motor del servidor acepte el manifiesto, su id y su versión coincidan con la entrada, y sus pruebas de manifiesto

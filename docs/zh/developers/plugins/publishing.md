@@ -47,7 +47,7 @@ python3 tools/build_index.py --tool path/to/typetype-plugin
 
 除非满足以下条件，否则构建会失败，条目会被拒绝：
 
-- 仓库是公开的，且许可证是自由的 SPDX 许可证（GPL、AGPL、LGPL、MPL、EUPL、MIT、Apache、BSD、ISC、0BSD、
+- 仓库是公开的，且许可证是自由的 SPDX 许可证（GPL、AGPL、LGPL、MPL、EUPL、MIT、Apache、BSD、ISC、0BSD、MIT-0、
   Unlicense）；
 - 版本中恰好有一个小于 32 MiB 的 `.wasm`，并带有该仓库在标签提交上的构建证明；
 - 服务器引擎接受其清单，id 和版本与条目一致，且清单测试通过。
