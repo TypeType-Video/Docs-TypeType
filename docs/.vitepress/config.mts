@@ -523,6 +523,7 @@ export default defineConfig({
             { text: "Self-hosting", link: "/self-hosting/introduction" },
             { text: "User guide", link: "/guide/" },
             { text: "Project", link: "/project/" },
+            { text: "Developers", link: "/developers/" },
             {
                 text: "Source",
                 items: [
@@ -561,6 +562,7 @@ export default defineConfig({
                         { text: "Recommender (experimental)", link: "/self-hosting/recommender" },
                         { text: "Twitch (optional)", link: "/self-hosting/twitch" },
                         { text: "Go server (beta)", link: "/self-hosting/go-server" },
+                        { text: "Plugins", link: "/self-hosting/plugins" },
                     ],
                 },
                 {
@@ -590,6 +592,33 @@ export default defineConfig({
                         { text: "Choosing your algorithm", link: "/guide/algorithm" },
                         { text: "Discord Rich Presence", link: "/guide/discord-rich-presence" },
                         { text: "Privacy & blocking", link: "/guide/privacy" },
+                    ],
+                },
+            ],
+            "/developers/": [
+                {
+                    text: "Developers",
+                    items: [
+                        { text: "Overview", link: "/developers/" },
+                        { text: "Server", link: "/developers/server" },
+                        { text: "Web app", link: "/developers/frontend" },
+                        { text: "Player", link: "/developers/player" },
+                        { text: "TV and Android apps", link: "/developers/apps" },
+                        { text: "Live and Token", link: "/developers/live-and-token" },
+                        { text: "Contributing", link: "/developers/contributing" },
+                    ],
+                },
+                {
+                    text: "Plugins",
+                    items: [
+                        { text: "Concepts", link: "/developers/plugins/" },
+                        { text: "Write a server plugin", link: "/developers/plugins/server-plugin" },
+                        { text: "Write a client integration", link: "/developers/plugins/client-integration" },
+                        { text: "Protocol reference", link: "/developers/plugins/protocol" },
+                        { text: "Errors", link: "/developers/plugins/errors" },
+                        { text: "Testing", link: "/developers/plugins/testing" },
+                        { text: "Publishing", link: "/developers/plugins/publishing" },
+                        { text: "With an AI agent", link: "/developers/plugins/ai-agents" },
                     ],
                 },
             ],
