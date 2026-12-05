@@ -321,6 +321,7 @@ export default defineConfig({
                     { text: "自托管", link: "/zh/self-hosting/introduction" },
                     { text: "用户指南", link: "/zh/guide/" },
                     { text: "项目", link: "/zh/project/" },
+                    { text: "开发者", link: "/zh/developers/" },
                     { text: "源代码", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -350,6 +351,7 @@ export default defineConfig({
                                 { text: "推荐服务（实验性）", link: "/zh/self-hosting/recommender" },
                                 { text: "Twitch（可选）", link: "/zh/self-hosting/twitch" },
                                 { text: "Go 服务器（测试版）", link: "/zh/self-hosting/go-server" },
+                                { text: "插件", link: "/zh/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -379,6 +381,33 @@ export default defineConfig({
                                 { text: "选择你的算法", link: "/zh/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/zh/guide/discord-rich-presence" },
                                 { text: "隐私与屏蔽", link: "/zh/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/zh/developers/": [
+                        {
+                            text: "开发者",
+                            items: [
+                                { text: "概览", link: "/zh/developers/" },
+                                { text: "服务器", link: "/zh/developers/server" },
+                                { text: "网页应用", link: "/zh/developers/frontend" },
+                                { text: "播放器", link: "/zh/developers/player" },
+                                { text: "电视和 Android 应用", link: "/zh/developers/apps" },
+                                { text: "Live 和 Token", link: "/zh/developers/live-and-token" },
+                                { text: "参与贡献", link: "/zh/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "插件",
+                            items: [
+                                { text: "概念", link: "/zh/developers/plugins/" },
+                                { text: "编写服务器插件", link: "/zh/developers/plugins/server-plugin" },
+                                { text: "编写客户端集成", link: "/zh/developers/plugins/client-integration" },
+                                { text: "协议参考", link: "/zh/developers/plugins/protocol" },
+                                { text: "错误", link: "/zh/developers/plugins/errors" },
+                                { text: "测试", link: "/zh/developers/plugins/testing" },
+                                { text: "发布", link: "/zh/developers/plugins/publishing" },
+                                { text: "借助 AI 代理", link: "/zh/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
