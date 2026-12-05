@@ -1,0 +1,307 @@
+# Référence du protocole
+
+Cette page est la sortie de `typetype-plugin protocol`, qui affiche la référence à partir des types que le serveur
+décode lui-même : elle correspond donc toujours au serveur dont elle vient. Les tableaux restent en anglais, tels que
+l'outil les affiche. Relancez-le après une mise à jour du serveur :
+
+```sh
+./typetype-plugin protocol
+```
+
+[Écrire un plugin serveur](/fr/developers/plugins/server-plugin) explique comment les éléments s'assemblent. Quelques
+règles que les tableaux ne peuvent pas montrer :
+
+- `id` est un nom de domaine inversé que vous contrôlez, `version` suit le versionnage sémantique, `license` est un
+  identifiant SPDX, et `homepage` un lien https.
+- Une liste réseau prend des noms d'hôtes, des jokers comme `*.example.org`, ou `setting:<key>` pour utiliser un réglage
+  de type liste. `*` seul n'est accepté que dans `media`. `urls` demande au moins un hôte.
+- Un réglage arrive au plugin par la config d'Extism : une chaîne telle quelle, une liste ou un booléen en JSON.
+- `page` et `nextPage` sont des chaînes opaques ; un `nextPage` vide signifie la dernière page.
+- Les dates sont en millisecondes depuis l'epoch (`publishedAt`) et les durées en secondes (`durationSeconds`).
+
+## Functions
+
+Protocol version 1. Each export reads one JSON object and writes `{"ok": result}` or `{"error": PluginReport}`.
+
+| Export | Declared by | Input | Result |
+| --- | --- | --- | --- |
+| `info` | always | nothing | [Manifest](#manifest) |
+| `search` | search | [SearchRequest](#searchrequest) | [SearchPage](#searchpage) |
+| `video` | video | [URLRequest](#urlrequest) | [Video](#video) |
+| `channel` | channel | [URLRequest](#urlrequest) | [Channel](#channel) |
+| `comments` | comments | [URLRequest](#urlrequest) | [CommentPage](#commentpage) |
+| `trending` | trending | [PageRequest](#pagerequest) | [VideoPage](#videopage) |
+| `resolve_url` | optional | [URLRequest](#urlrequest) | [Resolved](#resolved) |
+
+## Values
+
+| Name | Values |
+| --- | --- |
+| Capabilities | `search`, `video`, `channel`, `comments`, `trending` |
+| Setting types | `string`, `list`, `bool` |
+| Report codes | `not_found`, `blocked`, `unavailable`, `bad_input`, `unsupported` |
+| Stream file kinds | `muxed`, `video`, `audio` |
+| Link kinds | `video`, `channel`, `unknown` |
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Time per call | 10 s |
+| Memory per instance | 64 MiB |
+| Instances per plugin | 4 |
+| Requests per call | 24 |
+| Requests per batch | 8 |
+| Time per request | 10 s |
+| Response size | 4 MiB |
+| Redirects | 3 |
+| Store key length | 200 |
+| Store value size | 256 KiB |
+| Store lifetime | 1 h by default, 24 h at most |
+| Store writes | 600 per minute |
+| Hosts per network list | 64 |
+| Settings | 16 |
+| Manifest tests | 8 |
+
+## Types
+
+A field marked optional may be left out; every other field must be present.
+
+### Manifest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `version` | string | yes |
+| `api` | integer | yes |
+| `name` | string | yes |
+| `description` | string | yes |
+| `license` | string | yes |
+| `homepage` | string | optional |
+| `capabilities` | list of string | yes |
+| `network` | [Network](#network) | yes |
+| `settings` | list of [Setting](#setting) | optional |
+| `tests` | list of [Test](#test) | optional |
+
+### Network
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `fetch` | list of string | yes |
+| `media` | list of string | yes |
+| `urls` | list of string | yes |
+
+### Setting
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `key` | string | yes |
+| `label` | string | yes |
+| `description` | string | optional |
+| `type` | string | yes |
+| `default` | any JSON | optional |
+
+### Test
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `function` | string | yes |
+| `input` | any JSON | yes |
+| `nonEmpty` | boolean | optional |
+
+### SearchRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `query` | string | yes |
+| `page` | string | optional |
+
+### URLRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `page` | string | optional |
+
+### PageRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `page` | string | optional |
+
+### SearchPage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `items` | list of [VideoItem](#videoitem) | yes |
+| `channels` | list of [ChannelItem](#channelitem) | optional |
+| `nextPage` | string | optional |
+
+### VideoPage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `items` | list of [VideoItem](#videoitem) | yes |
+| `nextPage` | string | optional |
+
+### VideoItem
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `title` | string | yes |
+| `thumbnailUrl` | string | optional |
+| `uploaderName` | string | optional |
+| `uploaderUrl` | string | optional |
+| `uploaderAvatarUrl` | string | optional |
+| `durationSeconds` | integer | optional |
+| `viewCount` | integer | optional |
+| `publishedAt` | integer | optional |
+| `isLive` | boolean | optional |
+| `shortDescription` | string | optional |
+
+### ChannelItem
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `name` | string | yes |
+| `avatarUrl` | string | optional |
+| `description` | string | optional |
+| `subscriberCount` | integer | optional |
+| `verified` | boolean | optional |
+
+### Video
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `title` | string | yes |
+| `thumbnailUrl` | string | optional |
+| `uploaderName` | string | optional |
+| `uploaderUrl` | string | optional |
+| `uploaderAvatarUrl` | string | optional |
+| `durationSeconds` | integer | optional |
+| `viewCount` | integer | optional |
+| `publishedAt` | integer | optional |
+| `isLive` | boolean | optional |
+| `shortDescription` | string | optional |
+| `description` | string | optional |
+| `likeCount` | integer | optional |
+| `dislikeCount` | integer | optional |
+| `tags` | list of string | optional |
+| `category` | string | optional |
+| `license` | string | optional |
+| `streams` | [Streams](#streams) | yes |
+| `subtitles` | list of [Subtitle](#subtitle) | optional |
+| `related` | list of [VideoItem](#videoitem) | optional |
+
+### Streams
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `hls` | string | optional |
+| `dash` | string | optional |
+| `files` | list of [StreamFile](#streamfile) | optional |
+
+### StreamFile
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `mimeType` | string | yes |
+| `kind` | string | yes |
+| `width` | integer | optional |
+| `height` | integer | optional |
+| `fps` | integer | optional |
+| `bitrate` | integer | optional |
+| `codec` | string | optional |
+| `contentLength` | integer | optional |
+| `language` | string | optional |
+
+### Subtitle
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `language` | string | yes |
+| `name` | string | optional |
+| `mimeType` | string | yes |
+| `autoGenerated` | boolean | optional |
+
+### Channel
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `url` | string | yes |
+| `name` | string | yes |
+| `avatarUrl` | string | optional |
+| `description` | string | optional |
+| `subscriberCount` | integer | optional |
+| `verified` | boolean | optional |
+| `bannerUrl` | string | optional |
+| `videos` | list of [VideoItem](#videoitem) | yes |
+| `nextPage` | string | optional |
+
+### CommentPage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `comments` | list of [Comment](#comment) | yes |
+| `nextPage` | string | optional |
+| `disabled` | boolean | optional |
+
+### Comment
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `authorName` | string | yes |
+| `authorUrl` | string | optional |
+| `authorAvatarUrl` | string | optional |
+| `text` | string | yes |
+| `likeCount` | integer | optional |
+| `publishedAt` | integer | optional |
+| `replyCount` | integer | optional |
+| `pinned` | boolean | optional |
+
+### Resolved
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `kind` | string | yes |
+
+### PluginReport
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `code` | string | yes |
+| `detail` | string | optional |
+
+### FetchRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `method` | string | optional |
+| `url` | string | yes |
+| `headers` | object of string | optional |
+| `body` | string | optional |
+| `timeoutMs` | integer | optional |
+
+### FetchResponse
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `status` | integer | optional |
+| `url` | string | optional |
+| `headers` | object of string | optional |
+| `body` | string | optional |
+| `error` | [PluginReport](#pluginreport) | optional |
+
+### KVSet
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `key` | string | yes |
+| `value` | string | yes |
+| `ttlSeconds` | integer | optional |
