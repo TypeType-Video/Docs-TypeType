@@ -25,6 +25,7 @@ export default defineConfig({
                     { text: "Auto-hébergement", link: "/fr/self-hosting/introduction" },
                     { text: "Guide utilisateur", link: "/fr/guide/" },
                     { text: "Projet", link: "/fr/project/" },
+                    { text: "Développeurs", link: "/fr/developers/" },
                     { text: "Code source", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -54,6 +55,7 @@ export default defineConfig({
                                 { text: "Service de recommandations (expérimental)", link: "/fr/self-hosting/recommender" },
                                 { text: "Twitch (optionnel)", link: "/fr/self-hosting/twitch" },
                                 { text: "Serveur Go (bêta)", link: "/fr/self-hosting/go-server" },
+                                { text: "Plugins", link: "/fr/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -83,6 +85,33 @@ export default defineConfig({
                                 { text: "Choisir son algorithme", link: "/fr/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/fr/guide/discord-rich-presence" },
                                 { text: "Confidentialité et blocage", link: "/fr/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/fr/developers/": [
+                        {
+                            text: "Développeurs",
+                            items: [
+                                { text: "Vue d'ensemble", link: "/fr/developers/" },
+                                { text: "Serveur", link: "/fr/developers/server" },
+                                { text: "Application web", link: "/fr/developers/frontend" },
+                                { text: "Lecteur", link: "/fr/developers/player" },
+                                { text: "Applications TV et Android", link: "/fr/developers/apps" },
+                                { text: "Live et Token", link: "/fr/developers/live-and-token" },
+                                { text: "Contribuer", link: "/fr/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Concepts", link: "/fr/developers/plugins/" },
+                                { text: "Écrire un plugin serveur", link: "/fr/developers/plugins/server-plugin" },
+                                { text: "Écrire une intégration client", link: "/fr/developers/plugins/client-integration" },
+                                { text: "Référence du protocole", link: "/fr/developers/plugins/protocol" },
+                                { text: "Erreurs", link: "/fr/developers/plugins/errors" },
+                                { text: "Tests", link: "/fr/developers/plugins/testing" },
+                                { text: "Publication", link: "/fr/developers/plugins/publishing" },
+                                { text: "Avec un agent IA", link: "/fr/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
