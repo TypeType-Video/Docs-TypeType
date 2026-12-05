@@ -45,6 +45,15 @@ Commit your entry with the generated files and open a pull request. The CI runs 
 For a new version, add another `[[versions]]` block and build again. Keep the older versions: a server on an older
 TypeType may still need them.
 
+## Icon {#icon}
+
+Put a square PNG named `icon.png` at the root of your repository: 64 to 512 pixels wide, at most 64 KiB. For another
+path, add `icon = "path/to/icon.png"` to your entry. SVG is refused, because it can carry scripts.
+
+The index pins the icon at the commit of your newest release, with its sha256. A server downloads it once, checks the
+hash and the format, and serves it itself, so your users' devices never contact GitHub. Without an icon, the catalog
+and the service picker show a neutral puzzle piece.
+
 ## What is checked {#criteria}
 
 The build fails, and the entry is refused, unless:

@@ -45,6 +45,16 @@ Haga commit de su entrada con los archivos generados y abra una pull request. La
 Para una versión nueva, añada otro bloque `[[versions]]` y compile de nuevo. Conserve las versiones antiguas: un
 servidor con un TypeType más antiguo puede necesitarlas todavía.
 
+## Icono {#icon}
+
+Ponga un PNG cuadrado llamado `icon.png` en la raíz de su repositorio: de 64 a 512 píxeles de lado y 64 KiB como
+máximo. Para otra ruta, añada `icon = "ruta/a/icon.png"` a su entrada. El SVG se rechaza, porque puede contener
+scripts.
+
+El índice fija el icono en el commit de su versión más reciente, con su sha256. Un servidor lo descarga una vez,
+comprueba el hash y el formato y lo sirve él mismo, así que los dispositivos de sus usuarios nunca contactan con
+GitHub. Sin icono, el catálogo y el selector de fuentes muestran una pieza de puzle neutra.
+
 ## Qué se comprueba {#criteria}
 
 La compilación falla, y la entrada se rechaza, salvo que:

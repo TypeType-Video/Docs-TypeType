@@ -45,6 +45,16 @@ Commitez votre entrée avec les fichiers générés et ouvrez une pull request. 
 Pour une nouvelle version, ajoutez un autre bloc `[[versions]]` et reconstruisez. Gardez les anciennes versions : un
 serveur sur un TypeType plus ancien peut encore en avoir besoin.
 
+## Icône {#icon}
+
+Placez un PNG carré nommé `icon.png` à la racine de votre dépôt : 64 à 512 pixels de côté, 64 Kio au plus. Pour un
+autre chemin, ajoutez `icon = "chemin/vers/icon.png"` à votre entrée. Le SVG est refusé, car il peut contenir des
+scripts.
+
+L'index épingle l'icône au commit de votre dernière version, avec son sha256. Un serveur la télécharge une fois,
+vérifie l'empreinte et le format, puis la sert lui-même : les appareils de vos utilisateurs ne contactent jamais
+GitHub. Sans icône, le catalogue et le choix de la source affichent une pièce de puzzle neutre.
+
 ## Ce qui est vérifié {#criteria}
 
 La construction échoue, et l'entrée est refusée, sauf si :

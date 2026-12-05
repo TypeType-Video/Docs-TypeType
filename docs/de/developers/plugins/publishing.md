@@ -46,6 +46,16 @@ Prüfungen aus.
 Für eine neue Version fügen Sie einen weiteren `[[versions]]`-Block hinzu und bauen erneut. Behalten Sie die älteren
 Versionen: Ein Server mit einem älteren TypeType braucht sie vielleicht noch.
 
+## Symbol {#icon}
+
+Legen Sie ein quadratisches PNG namens `icon.png` in das Wurzelverzeichnis Ihres Repositorys: 64 bis 512 Pixel breit,
+höchstens 64 KiB. Für einen anderen Pfad fügen Sie `icon = "pfad/zu/icon.png"` zu Ihrem Eintrag hinzu. SVG wird
+abgelehnt, weil es Skripte enthalten kann.
+
+Der Index heftet das Symbol an den Commit Ihrer neuesten Version, mit seinem sha256. Ein Server lädt es einmal herunter,
+prüft Hash und Format und liefert es selbst aus, sodass die Geräte Ihrer Nutzer nie GitHub kontaktieren. Ohne Symbol
+zeigen der Katalog und die Quellenauswahl ein neutrales Puzzleteil.
+
 ## Was geprüft wird {#criteria}
 
 Der Build schlägt fehl und der Eintrag wird abgelehnt, außer:
