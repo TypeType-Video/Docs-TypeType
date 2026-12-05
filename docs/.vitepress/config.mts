@@ -440,6 +440,7 @@ export default defineConfig({
                     { text: "Autoalojamiento", link: "/es/self-hosting/introduction" },
                     { text: "Guía del usuario", link: "/es/guide/" },
                     { text: "Proyecto", link: "/es/project/" },
+                    { text: "Desarrolladores", link: "/es/developers/" },
                     { text: "Código fuente", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -469,6 +470,7 @@ export default defineConfig({
                                 { text: "Servicio de recomendaciones (experimental)", link: "/es/self-hosting/recommender" },
                                 { text: "Twitch (opcional)", link: "/es/self-hosting/twitch" },
                                 { text: "Servidor Go (beta)", link: "/es/self-hosting/go-server" },
+                                { text: "Plugins", link: "/es/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -498,6 +500,33 @@ export default defineConfig({
                                 { text: "Elegir tu algoritmo", link: "/es/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/es/guide/discord-rich-presence" },
                                 { text: "Privacidad y bloqueo", link: "/es/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/es/developers/": [
+                        {
+                            text: "Desarrolladores",
+                            items: [
+                                { text: "Visión general", link: "/es/developers/" },
+                                { text: "Servidor", link: "/es/developers/server" },
+                                { text: "Aplicación web", link: "/es/developers/frontend" },
+                                { text: "Reproductor", link: "/es/developers/player" },
+                                { text: "Apps de TV y Android", link: "/es/developers/apps" },
+                                { text: "Live y Token", link: "/es/developers/live-and-token" },
+                                { text: "Contribuir", link: "/es/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Conceptos", link: "/es/developers/plugins/" },
+                                { text: "Escribir un plugin de servidor", link: "/es/developers/plugins/server-plugin" },
+                                { text: "Escribir una integración cliente", link: "/es/developers/plugins/client-integration" },
+                                { text: "Referencia del protocolo", link: "/es/developers/plugins/protocol" },
+                                { text: "Errores", link: "/es/developers/plugins/errors" },
+                                { text: "Pruebas", link: "/es/developers/plugins/testing" },
+                                { text: "Publicación", link: "/es/developers/plugins/publishing" },
+                                { text: "Con un agente de IA", link: "/es/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
