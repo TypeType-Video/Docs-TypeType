@@ -173,6 +173,7 @@ export default defineConfig({
                     { text: "Selbst hosten", link: "/de/self-hosting/introduction" },
                     { text: "Benutzerhandbuch", link: "/de/guide/" },
                     { text: "Projekt", link: "/de/project/" },
+                    { text: "Entwickler", link: "/de/developers/" },
                     { text: "Quellcode", link: "https://github.com/TypeType-Video/TypeType" },
                 ],
                 sidebar: {
@@ -202,6 +203,7 @@ export default defineConfig({
                                 { text: "Empfehlungsdienst (experimentell)", link: "/de/self-hosting/recommender" },
                                 { text: "Twitch (optional)", link: "/de/self-hosting/twitch" },
                                 { text: "Go-Server (Beta)", link: "/de/self-hosting/go-server" },
+                                { text: "Plugins", link: "/de/self-hosting/plugins" },
                             ],
                         },
                         {
@@ -231,6 +233,33 @@ export default defineConfig({
                                 { text: "Den eigenen Algorithmus wählen", link: "/de/guide/algorithm" },
                                 { text: "Discord Rich Presence", link: "/de/guide/discord-rich-presence" },
                                 { text: "Datenschutz und Blockieren", link: "/de/guide/privacy" },
+                            ],
+                        },
+                    ],
+                    "/de/developers/": [
+                        {
+                            text: "Entwickler",
+                            items: [
+                                { text: "Überblick", link: "/de/developers/" },
+                                { text: "Server", link: "/de/developers/server" },
+                                { text: "Web-App", link: "/de/developers/frontend" },
+                                { text: "Player", link: "/de/developers/player" },
+                                { text: "TV- und Android-Apps", link: "/de/developers/apps" },
+                                { text: "Live und Token", link: "/de/developers/live-and-token" },
+                                { text: "Mitwirken", link: "/de/developers/contributing" },
+                            ],
+                        },
+                        {
+                            text: "Plugins",
+                            items: [
+                                { text: "Konzepte", link: "/de/developers/plugins/" },
+                                { text: "Ein Server-Plugin schreiben", link: "/de/developers/plugins/server-plugin" },
+                                { text: "Eine Client-Integration schreiben", link: "/de/developers/plugins/client-integration" },
+                                { text: "Protokollreferenz", link: "/de/developers/plugins/protocol" },
+                                { text: "Fehler", link: "/de/developers/plugins/errors" },
+                                { text: "Testen", link: "/de/developers/plugins/testing" },
+                                { text: "Veröffentlichen", link: "/de/developers/plugins/publishing" },
+                                { text: "Mit einem KI-Agenten", link: "/de/developers/plugins/ai-agents" },
                             ],
                         },
                     ],
