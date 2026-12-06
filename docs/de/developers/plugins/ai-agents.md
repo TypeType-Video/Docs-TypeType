@@ -1,22 +1,22 @@
 # Mit einem KI-Agenten
 
 Die Plugin-Vorlage ist so gebaut, dass ein Coding-Agent sie gemeinsam mit Ihnen in ein funktionierendes Plugin
-verwandeln kann. Sie trägt die Regeln, das Protokoll und die Prüfungen in zwei Dateien, die Agenten von selbst lesen:
+verwandeln kann. Sie trägt die Regeln, das Protokoll und die Prüfungen in einer einzigen Anleitung, `AGENTS.md`: die
+Regeln, die nie optional sind, den Aufbau des Repositorys, das Manifest, jede Funktion und ihre Typen, die Fehlercodes,
+wie man die Seite über den Host aufruft, die auszuführenden Prüfungen und wie man veröffentlicht. Die anderen Dateien
+verweisen jeden Agenten nur auf diese Anleitung:
 
 | Datei | Gelesen von |
 | --- | --- |
-| `AGENTS.md` | Agenten, die der `AGENTS.md`-Konvention folgen |
+| `AGENTS.md` | Codex, OpenCode, Cursor, GitHub Copilot und den anderen Agenten, die der `AGENTS.md`-Konvention folgen |
+| `CLAUDE.md` | Claude Code, das darüber `AGENTS.md` lädt |
 | `.claude/skills/typetype-plugin/SKILL.md` | Claude Code, als Skill `typetype-plugin` |
-
-Beide enthalten dieselbe Anleitung: die Regeln, die nie optional sind, den Aufbau des Repositorys, das Manifest, jede
-Funktion und ihre Typen, die Fehlercodes, wie man die Seite über den Host aufruft, die auszuführenden Prüfungen und wie
-man veröffentlicht.
+| `.gemini/settings.json` | Gemini CLI, dem sie sagt, `AGENTS.md` zu lesen |
 
 ## So arbeiten Sie damit {#workflow}
 
-1. Erstellen Sie Ihr Repository aus
-   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template) und öffnen Sie es mit Ihrem
-   Agenten.
+1. Führen Sie den [Befehl aus dem Plugin-Katalog](./index.md#ai-agent) aus oder erstellen Sie Ihr Repository aus
+   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template), und öffnen Sie den Ordner mit Ihrem Agenten.
 2. Sagen Sie ihm, welche Seite unterstützt werden soll und was Sie wollen: Suche, Videos, Kanäle, Kommentare, Trends.
    Verweisen Sie auf die öffentliche API-Dokumentation der Seite, falls es eine gibt.
 3. Lassen Sie ihn `src/` und das Manifest ändern und bitten Sie ihn, jede Prüfung der Anleitung auszuführen. Er muss

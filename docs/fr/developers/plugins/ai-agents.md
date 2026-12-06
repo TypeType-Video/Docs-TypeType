@@ -1,21 +1,22 @@
 # Écrire un plugin avec un agent IA
 
 Le modèle de plugin est conçu pour qu'un agent de code puisse en faire, avec vous, un plugin qui fonctionne. Il porte
-les règles, le protocole et les vérifications dans deux fichiers que les agents lisent d'eux-mêmes :
+les règles, le protocole et les vérifications dans un seul guide, `AGENTS.md` : les règles qui ne sont jamais
+facultatives, l'organisation du dépôt, le manifeste, chaque fonction et ses types, les codes d'erreur, comment appeler
+le site par l'hôte, les vérifications à lancer et comment publier. Les autres fichiers ne font qu'indiquer ce guide à
+chaque agent :
 
 | Fichier | Lu par |
 | --- | --- |
-| `AGENTS.md` | Les agents qui suivent la convention `AGENTS.md` |
+| `AGENTS.md` | Codex, OpenCode, Cursor, GitHub Copilot et les autres agents qui suivent la convention `AGENTS.md` |
+| `CLAUDE.md` | Claude Code, qui y charge `AGENTS.md` |
 | `.claude/skills/typetype-plugin/SKILL.md` | Claude Code, comme skill `typetype-plugin` |
-
-Les deux contiennent le même guide : les règles qui ne sont jamais facultatives, l'organisation du dépôt, le
-manifeste, chaque fonction et ses types, les codes d'erreur, comment appeler le site par l'hôte, les vérifications à
-lancer et comment publier.
+| `.gemini/settings.json` | Gemini CLI, à qui il dit de lire `AGENTS.md` |
 
 ## Comment travailler avec {#workflow}
 
-1. Créez votre dépôt depuis [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template) et
-   ouvrez-le avec votre agent.
+1. Lancez la [commande du catalogue de plugins](./index.md#ai-agent), ou créez votre dépôt depuis
+   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template), et ouvrez le dossier avec votre agent.
 2. Dites-lui quel site prendre en charge et ce que vous voulez : recherche, vidéos, chaînes, commentaires, tendances.
    Indiquez-lui la documentation publique de l'API du site si elle existe.
 3. Laissez-le modifier `src/` et le manifeste, et demandez-lui de lancer chaque vérification du guide. Il doit lancer
