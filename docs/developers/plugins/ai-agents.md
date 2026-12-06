@@ -1,20 +1,22 @@
 # Write a plugin with an AI agent
 
 The plugin template is made so that a coding agent can turn it into a working plugin with you. It carries the
-rules, the protocol and the checks in two files the agents read by themselves:
+rules, the protocol and the checks in one guide, `AGENTS.md`: the rules that are never optional, the repository
+layout, the manifest, every function and its types, the error codes, how to call the site through the host, the
+checks to run, and how to publish. The other files only point each agent at that guide:
 
 | File | Read by |
 | --- | --- |
-| `AGENTS.md` | Agents that follow the `AGENTS.md` convention |
+| `AGENTS.md` | Codex, OpenCode, Cursor, GitHub Copilot and the other agents that follow the `AGENTS.md` convention |
+| `CLAUDE.md` | Claude Code, which loads `AGENTS.md` from it |
 | `.claude/skills/typetype-plugin/SKILL.md` | Claude Code, as the `typetype-plugin` skill |
-
-Both hold the same guide: the rules that are never optional, the repository layout, the manifest, every function and
-its types, the error codes, how to call the site through the host, the checks to run, and how to publish.
+| `.gemini/settings.json` | Gemini CLI, which it tells to read `AGENTS.md` |
 
 ## How to work with it {#workflow}
 
-1. Create your repository from [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template)
-   and open it with your agent.
+1. Run the [command from the plugin catalog](./index.md#ai-agent), or create your repository from
+   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template), and open the folder
+   with your agent.
 2. Tell it which site to support and what you want: search, videos, channels, comments, trending. Point it at the
    site's public API documentation if it has one.
 3. Let it change `src/` and the manifest, and ask it to run every check in the guide. It must run

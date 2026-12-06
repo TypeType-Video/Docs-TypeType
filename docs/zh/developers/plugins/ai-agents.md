@@ -1,20 +1,20 @@
 # 借助 AI 代理编写插件
 
-插件模板的设计目标是让编程代理能和你一起把它变成一个可用的插件。它把规则、协议和检查写在两个代理会自行读取的
-文件中：
+插件模板的设计目标是让编程代理能和你一起把它变成一个可用的插件。它把规则、协议和检查写在同一份指南
+`AGENTS.md` 中：必须遵守的规则、仓库结构、清单、每个函数及其类型、错误码、如何通过宿主访问网站、要运行的检查，
+以及如何发布。其他文件只是把各个代理引向这份指南：
 
 | 文件 | 读取者 |
 | --- | --- |
-| `AGENTS.md` | 遵循 `AGENTS.md` 约定的代理 |
+| `AGENTS.md` | Codex、OpenCode、Cursor、GitHub Copilot，以及其他遵循 `AGENTS.md` 约定的代理 |
+| `CLAUDE.md` | Claude Code，它通过该文件加载 `AGENTS.md` |
 | `.claude/skills/typetype-plugin/SKILL.md` | Claude Code，作为 `typetype-plugin` skill |
-
-两者包含相同的指南：必须遵守的规则、仓库结构、清单、每个函数及其类型、错误码、如何通过宿主访问网站、要运行的
-检查，以及如何发布。
+| `.gemini/settings.json` | Gemini CLI，该文件让它读取 `AGENTS.md` |
 
 ## 工作方式 {#workflow}
 
-1. 从 [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template) 创建你的仓库，并用
-   你的代理打开它。
+1. 运行[插件目录中的命令](./index.md#ai-agent)，或从 [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template) 创建你的仓库，然后用你的代理
+   打开该文件夹。
 2. 告诉它要支持哪个网站，以及你想要什么：搜索、视频、频道、评论、热门。如果该网站有公开的 API 文档，把它指给代理。
 3. 让它修改 `src/` 和清单，并要求它运行指南中的每项检查。在宣布完成之前，它必须针对真实网站运行
    `typetype-plugin test`，并对每项能力运行一次 `typetype-plugin run`。

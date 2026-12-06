@@ -1,21 +1,22 @@
 # Con un agente de IA
 
 La plantilla de plugin está hecha para que un agente de programación pueda convertirla, con usted, en un plugin que
-funcione. Lleva las reglas, el protocolo y las comprobaciones en dos archivos que los agentes leen por sí solos:
+funcione. Lleva las reglas, el protocolo y las comprobaciones en una sola guía, `AGENTS.md`: las reglas que nunca son
+opcionales, la organización del repositorio, el manifiesto, cada función y sus tipos, los códigos de error, cómo llamar
+al sitio a través del host, las comprobaciones que ejecutar y cómo publicar. Los demás archivos solo indican esa guía a
+cada agente:
 
 | Archivo | Lo lee |
 | --- | --- |
-| `AGENTS.md` | Los agentes que siguen la convención `AGENTS.md` |
+| `AGENTS.md` | Codex, OpenCode, Cursor, GitHub Copilot y los demás agentes que siguen la convención `AGENTS.md` |
+| `CLAUDE.md` | Claude Code, que carga `AGENTS.md` desde él |
 | `.claude/skills/typetype-plugin/SKILL.md` | Claude Code, como skill `typetype-plugin` |
-
-Ambos contienen la misma guía: las reglas que nunca son opcionales, la organización del repositorio, el manifiesto,
-cada función y sus tipos, los códigos de error, cómo llamar al sitio a través del host, las comprobaciones que ejecutar y
-cómo publicar.
+| `.gemini/settings.json` | Gemini CLI, al que le indica que lea `AGENTS.md` |
 
 ## Cómo trabajar con él {#workflow}
 
-1. Cree su repositorio a partir de
-   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template) y ábralo con su agente.
+1. Ejecute el [comando del catálogo de plugins](./index.md#ai-agent), o cree su repositorio a partir de
+   [TypeType-Plugin-Template](https://github.com/TypeType-Video/TypeType-Plugin-Template), y abra la carpeta con su agente.
 2. Dígale qué sitio debe admitir y qué quiere: búsqueda, vídeos, canales, comentarios, tendencias. Indíquele la
    documentación pública de la API del sitio si existe.
 3. Deje que cambie `src/` y el manifiesto, y pídale que ejecute cada comprobación de la guía. Debe ejecutar
