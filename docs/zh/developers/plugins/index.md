@@ -10,6 +10,17 @@
 服务器插件增加一个**服务**：它的搜索、视频、频道、评论和热门页面会同时出现在网页、电视、Android 和 Kodi 应用中，
 无需更新任何应用。客户端集成是一个独立的应用，像官方应用一样与 TypeType API 通信。
 
+## 从你的 AI 智能体开始 {#ai-agent}
+
+在你的实例的插件目录中选择你的智能体，即可得到一条命令：它会根据模板创建一个插件项目，并附带你的智能体会读取的说明。
+你也可以自己运行它：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType-Plugin-Template/main/install.sh | sh -s -- claude
+```
+
+如需使用其他智能体，请把 `claude` 换成 `codex`、`opencode`、`gemini`、`cursor` 或 `copilot`。
+
 ## 官方与社区 {#tiers}
 
 [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) 索引同时列出两者：

@@ -11,6 +11,17 @@ Ein Server-Plugin fügt einen **Dienst** hinzu: Seine Suche, Videos, Kanäle, Ko
 Schlag in Web-, TV-, Android- und Kodi-App, ohne App-Update. Eine Client-Integration ist eine eigene App, die wie die
 offiziellen Apps mit der TypeType-API spricht.
 
+## Mit Ihrem KI-Agenten beginnen {#ai-agent}
+
+Wählen Sie im Plugin-Katalog Ihrer Instanz Ihren Agenten, um einen Befehl zu erhalten, der aus der Vorlage ein
+Plugin-Projekt erstellt, mit den Anweisungen, die Ihr Agent liest. Sie können ihn auch selbst ausführen:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType-Plugin-Template/main/install.sh | sh -s -- claude
+```
+
+Ersetzen Sie `claude` durch `codex`, `opencode`, `gemini`, `cursor` oder `copilot` für einen anderen Agenten.
+
 ## Offiziell und Community {#tiers}
 
 Der Index [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) listet beide:

@@ -11,6 +11,17 @@ Un plugin de servidor añade un **servicio**: su búsqueda, vídeos, canales, co
 las apps web, de TV, de Android y de Kodi, sin actualizar ninguna app. Una integración cliente es una app propia que
 habla con la API de TypeType, como las apps oficiales.
 
+## Empezar con su agente de IA {#ai-agent}
+
+En el catálogo de plugins de su instancia, elija su agente para obtener un comando que crea un proyecto de plugin a
+partir de la plantilla, con las instrucciones que lee su agente. También puede ejecutarlo usted mismo:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType-Plugin-Template/main/install.sh | sh -s -- claude
+```
+
+Sustituya `claude` por `codex`, `opencode`, `gemini`, `cursor` o `copilot` para otro agente.
+
 ## Oficiales y de la comunidad {#tiers}
 
 El índice [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) lista ambos:
