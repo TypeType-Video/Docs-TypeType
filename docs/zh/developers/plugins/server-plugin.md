@@ -17,7 +17,9 @@ rustup target add wasm32-unknown-unknown
 cargo test
 ```
 
-在 `Cargo.toml` 和 `.github/workflows/ci.yml` 的 `CRATE` 中重命名 crate，然后在 `src/lib.rs` 中编写清单。
+在 `Cargo.toml`、`.github/workflows/release.yml` 的 `CRATE` 以及 `.woodpecker/ci.yaml` 中的 `.wasm` 路径里重命名
+crate，然后在 `src/lib.rs` 中编写清单。发布工作流保留在 GitHub Actions 上：只有它能签署索引所检查的构建证明。
+Woodpecker 文件在每次推送时运行相同的检查；请将其移植到你自己的 CI，或将其删除。
 
 ## 2. 编写清单 {#manifest}
 
