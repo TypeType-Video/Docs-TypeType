@@ -16,6 +16,8 @@ the plugins. It is licensed under AGPL-3.0.
 | `internal/bilibili`, `internal/niconico` | The other built-in services |
 | `internal/plugins` | The WebAssembly plugin engine, its catalog and its admin actions |
 | `internal/db`, `internal/store` | Schema, migrations and data access |
+| `internal/portability` | Imports from YouTube Takeout and other apps, and account exports |
+| `internal/recommend`, `internal/recommender` | Home recommendations, and the link to the optional recommender |
 | `internal/cache` | Dragonfly access |
 | `internal/netguard` | Refuses outbound requests to private addresses |
 | `internal/config` | Environment variables |
@@ -61,6 +63,20 @@ up to date, in order, on every start. They leave the schema exactly as the Kotli
 share one database; the Go server only adds its own `go_schema_state` table. A schema change goes at the end of
 `migrations.sql` and must be safe to run twice (`IF NOT EXISTS`).
 
+## Cache {#cache}
+
+`internal/cache` reaches Dragonfly through the Redis protocol. It holds what may be lost: stream and search caches,
+SABR session state, sign-in codes, guest traces and rate counters. Nothing there has to survive a Dragonfly
+restart.
+
+## YouTube and SABR {#youtube}
+
+`internal/youtube` extracts videos, channels, search, comments and trending pages. `internal/sabr` runs the playback
+sessions: it asks [Token](/developers/live-and-token#token) for the session metadata and a PO token, pulls the
+segments of the formats a player asks for, keeps a bounded window of them in memory, and recovers when YouTube ends
+a session. The routes are in `internal/api/sabr*.go` and `streams.go`. [Playback & downloads](/project/playback)
+describes the whole path.
+
 ## API and authentication {#api}
 
 `api/openapi.yaml` is the contract the clients rely on. Each route is registered in `internal/api` with
@@ -78,11 +94,65 @@ a new access token and rotates the cookie. Apps that cannot keep cookies send it
 Errors are JSON: `{"error": message, "code": code, "requestId": id}`. The `code` is stable and the apps translate
 it; the `requestId` is in the server logs.
 
+## Accounts {#accounts}
+
+`internal/auth` keeps the users: passwords hashed with Argon2id, access tokens, refresh tokens, OIDC and profiles.
+A guest account (`POST /auth/guest`) has settings and history on the server but no password. Another device signs in
+with a code: it calls `/auth/device/start`, the person approves the code on `/link`, and the device gets its tokens
+from `/auth/device/token`.
+
+## Sessions and presence {#sessions}
+
+The apps tell the server who is connected and what plays:
+
+| Route | When |
+| --- | --- |
+| `POST /sessions/activity` | The app is open: client, device, version |
+| `POST /sessions/playback/start` | A video or a live starts |
+| `POST /sessions/playback/progress` | Regularly while it plays, and on pause, seek or speed change |
+| `POST /sessions/playback/stop` | Playback ends |
+
+The playback body carries `deviceId`, `videoUrl`, `title`, `thumbnail`, `channelName`, `channelUrl`, `positionMs`,
+`durationMs` (null for a live), `paused`, `isLive` and `playbackSpeed`. The server keeps it in memory only: it feeds
+the admin view of active sessions, `GET /presence/now-playing` for a personal key with the `presence:read` scope, and
+the [plugins linked to accounts](/developers/plugins/account-plugins) the user turned on. Nothing of it survives a
+restart.
+
+## Notifications {#notifications}
+
+- **New videos.** The notification list is built from the subscription feed: new videos of the channels whose bell
+  is on. Read marks are stored per user.
+- **Twitch lives.** For a user with a linked Twitch account, the server asks [Live](/developers/live-and-token#live)
+  which followed channels are live, every 120 seconds by default
+  (`TYPE_TYPE_TWITCH_LIVE_NOTIFICATIONS_INTERVAL_SECONDS`), and records each stream that started since. A user can
+  turn this off, or mute one channel.
+- **Push.** Devices register a UnifiedPush endpoint (`POST /notifications/push/devices`). The server encrypts each
+  message for that device (Web Push, RFC 8291), so the push provider cannot read it, and the device acknowledges it.
+  New videos are checked every 300 seconds by default (`TYPE_TYPE_PUSH_NOTIFICATIONS_INTERVAL_SECONDS`); a delivery
+  not acknowledged is retried after 30 seconds, three times at most. Twitch lives are pushed as soon as they are
+  recorded.
+
+## Plugins {#plugins}
+
+`internal/plugins` runs the [plugins](/developers/plugins/) in WebAssembly with Extism on wazero: the catalog and
+its indexes, installation and the admin's approval of hosts, the sandbox and its limits, `tt_http_fetch` behind
+`internal/netguard`, the circuit breaker that pauses a failing plugin, the rollback of a bad update, and the
+encrypted store of what users give [plugins linked to accounts](/developers/plugins/account-plugins)
+(`PLUGIN_SECRET_ENCRYPTION_KEY`, or a file named by `PLUGIN_SECRET_ENCRYPTION_KEY_FILE`).
+
 ## Outbound network {#network}
 
 The server reaches YouTube, Bilibili, NicoNico and plugin sites directly, or through `YOUTUBE_OUTBOUND_PROXY_URL` and
 `PLUGINS_OUTBOUND_PROXY_URL`. Plugin requests are checked by `internal/netguard`: a name that resolves to a private,
 loopback or link-local address is refused, before and after every redirect.
+
+## Add a route {#add-route}
+
+1. Write the handler in the file of its area in `internal/api`, or a new file for a new area, and register it in
+   that area's `...Routes(rt *Router)` function; a new area's function is called from `Routes` in `server.go`.
+2. Wrap it in the guard it needs (`authed`, `adminOnly`), and answer errors with `httpx.Error` and a stable `code`.
+3. Describe it in `api/openapi.yaml` and the file of its area under `api/openapi/paths`.
+4. Test it, with the database when it reads or writes one (below).
 
 ## Tests and conventions {#tests}
 
@@ -90,6 +160,13 @@ loopback or link-local address is refused, before and after every redirect.
 go vet ./...
 go test -race ./...
 CGO_ENABLED=0 go build ./cmd/typetype-server
+```
+
+Tests that need PostgreSQL read `TEST_DATABASE_URL` and are skipped without it. Point it at a throwaway database,
+never at one in use:
+
+```sh
+TEST_DATABASE_URL='postgres://typetype:typetype@127.0.0.1:5433/typetype_test?sslmode=disable' go test ./internal/...
 ```
 
 - Keep the API and the JSON identical to what the clients expect; a change to a route changes `api/openapi.yaml`.
