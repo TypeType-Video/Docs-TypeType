@@ -16,6 +16,8 @@ betreibt, die Konten verwaltet und die Plugins ausführt. Sie steht unter der AG
 | `internal/bilibili`, `internal/niconico` | Die anderen eingebauten Dienste |
 | `internal/plugins` | Die WebAssembly-Plugin-Engine, ihr Katalog und ihre Admin-Aktionen |
 | `internal/db`, `internal/store` | Schema, Migrationen und Datenzugriff |
+| `internal/portability` | Importe aus YouTube Takeout und anderen Apps, und Kontoexporte |
+| `internal/recommend`, `internal/recommender` | Empfehlungen der Startseite und die Anbindung des optionalen Recommenders |
 | `internal/cache` | Zugriff auf Dragonfly |
 | `internal/netguard` | Lehnt ausgehende Anfragen an private Adressen ab |
 | `internal/config` | Umgebungsvariablen |
@@ -62,6 +64,20 @@ bei jedem Start der Reihe nach auf den neuesten Stand. Beide hinterlassen das Sc
 sodass sich beide Server eine Datenbank teilen können; der Go-Server fügt nur seine eigene Tabelle `go_schema_state`
 hinzu. Eine Schemaänderung gehört ans Ende von `migrations.sql` und muss zweimal ausführbar sein (`IF NOT EXISTS`).
 
+## Cache {#cache}
+
+`internal/cache` spricht mit Dragonfly über das Redis-Protokoll. Dort liegt, was verloren gehen darf: Stream- und
+Such-Caches, der Zustand der SABR-Sitzungen, Anmeldecodes, Spuren von Gästen und Zähler für Limits. Nichts davon
+muss einen Neustart von Dragonfly überleben.
+
+## YouTube und SABR {#youtube}
+
+`internal/youtube` extrahiert Videos, Kanäle, Suche, Kommentare und Trends. `internal/sabr` führt die
+Wiedergabesitzungen: Es holt bei [Token](/de/developers/live-and-token#token) die Sitzungsmetadaten und ein PO-Token,
+lädt die Segmente der Formate, die ein Player anfragt, hält ein begrenztes Fenster davon im Speicher und erholt sich,
+wenn YouTube eine Sitzung beendet. Die Routen liegen in `internal/api/sabr*.go` und `streams.go`.
+[Wiedergabe und Downloads](/de/project/playback) beschreibt den ganzen Weg.
+
 ## API und Authentifizierung {#api}
 
 `api/openapi.yaml` ist der Vertrag, auf den sich die Clients verlassen. Jede Route wird in `internal/api` mit
@@ -80,11 +96,76 @@ neues Zugriffstoken zurück und rotiert das Cookie. Apps, die keine Cookies beha
 Fehler sind JSON: `{"error": message, "code": code, "requestId": id}`. Der `code` ist stabil und wird von den Apps
 übersetzt; die `requestId` steht in den Serverprotokollen.
 
+## Konten {#accounts}
+
+`internal/auth` verwaltet die Nutzer: mit Argon2id gehashte Passwörter, Access-Tokens, Refresh-Tokens, OIDC und
+Profile. Ein Gastkonto (`POST /auth/guest`) hat Einstellungen und Verlauf auf dem Server, aber kein Passwort. Ein
+anderes Gerät meldet sich mit einem Code an: Es ruft `/auth/device/start` auf, die Person bestätigt den Code auf
+`/link`, und das Gerät bekommt seine Tokens über `/auth/device/token`.
+
+## Sitzungen und Präsenz {#sessions}
+
+Die Apps melden dem Server, wer verbunden ist und was läuft:
+
+| Route | Wann |
+| --- | --- |
+| `POST /sessions/activity` | Die App ist offen: Client, Gerät, Version |
+| `POST /sessions/playback/start` | Ein Video oder ein Live beginnt |
+| `POST /sessions/playback/progress` | Regelmäßig während der Wiedergabe, und bei Pause, Sprung oder neuer Geschwindigkeit |
+| `POST /sessions/playback/stop` | Die Wiedergabe endet |
+
+Der Body enthält `deviceId`, `videoUrl`, `title`, `thumbnail`, `channelName`, `channelUrl`, `positionMs`,
+`durationMs` (null bei einem Live), `paused`, `isLive` und `playbackSpeed`. Der Server hält ihn nur im Speicher: Er
+speist die Admin-Ansicht der aktiven Sitzungen, `GET /presence/now-playing` für einen persönlichen Schlüssel mit dem
+Bereich `presence:read`, und die [kontogebundenen Plugins](/de/developers/plugins/account-plugins), die die Person
+eingeschaltet hat. Nichts davon übersteht einen Neustart.
+
+## Benachrichtigungen {#notifications}
+
+- **Neue Videos.** Die Liste entsteht aus dem Abo-Feed: neue Videos der Kanäle mit eingeschalteter Glocke.
+  Gelesen-Markierungen werden pro Nutzer gespeichert.
+- **Twitch-Lives.** Für Nutzer mit verbundenem Twitch-Konto fragt der Server
+  [Live](/de/developers/live-and-token#live), welche gefolgten Kanäle live sind, standardmäßig alle 120 Sekunden
+  (`TYPE_TYPE_TWITCH_LIVE_NOTIFICATIONS_INTERVAL_SECONDS`), und speichert jeden seither begonnenen Stream. Die Person
+  kann das ausschalten oder einzelne Kanäle stummschalten.
+- **Push.** Geräte registrieren einen UnifiedPush-Endpunkt (`POST /notifications/push/devices`). Der Server
+  verschlüsselt jede Nachricht für dieses Gerät (Web Push, RFC 8291), sodass der Push-Anbieter sie nicht lesen kann,
+  und das Gerät bestätigt den Empfang. Neue Videos werden standardmäßig alle 300 Sekunden geprüft
+  (`TYPE_TYPE_PUSH_NOTIFICATIONS_INTERVAL_SECONDS`); eine unbestätigte Zustellung wird nach 30 Sekunden wiederholt,
+  höchstens dreimal. Twitch-Lives werden gepusht, sobald sie gespeichert sind.
+
+## Plugins {#plugins}
+
+`internal/plugins` führt die [Plugins](/de/developers/plugins/) in WebAssembly mit Extism auf wazero aus: den Katalog
+und seine Indizes, die Installation und die Freigabe der Hosts durch den Admin, die Sandbox und ihre Grenzen,
+`tt_http_fetch` hinter `internal/netguard`, den Schutzschalter, der ein fehlerhaftes Plugin pausiert, das
+Zurückrollen eines schlechten Updates und den verschlüsselten Speicher dessen, was Personen
+[kontogebundenen Plugins](/de/developers/plugins/account-plugins) geben (`PLUGIN_SECRET_ENCRYPTION_KEY` oder eine
+Datei, die `PLUGIN_SECRET_ENCRYPTION_KEY_FILE` nennt).
+
 ## Ausgehendes Netzwerk {#network}
 
 Der Server erreicht YouTube, Bilibili, NicoNico und die Seiten der Plugins direkt oder über
 `YOUTUBE_OUTBOUND_PROXY_URL` und `PLUGINS_OUTBOUND_PROXY_URL`. Anfragen von Plugins prüft `internal/netguard`: Ein
 Name, der zu einer privaten, Loopback- oder Link-Local-Adresse auflöst, wird abgelehnt, vor und nach jeder Weiterleitung.
+
+## Eine Route hinzufügen {#add-route}
+
+1. Den Handler in die Datei seines Bereichs in `internal/api` schreiben, oder in eine neue Datei für einen neuen
+   Bereich, und ihn in der Funktion `...Routes(rt *Router)` dieses Bereichs registrieren; die eines neuen Bereichs
+   wird aus `Routes` in `server.go` aufgerufen.
+2. Ihn mit dem nötigen Schutz umgeben (`authed`, `adminOnly`) und Fehler mit `httpx.Error` und einem stabilen `code`
+   beantworten.
+3. Die Route samt `security` in `api/openapi.yaml` und der Datei ihres Bereichs unter `api/openapi/paths`
+   beschreiben.
+4. Sie testen, mit der Datenbank, wenn sie eine liest oder schreibt (siehe unten).
+
+Tests, die PostgreSQL brauchen, lesen `TEST_DATABASE_URL` und werden ohne sie übersprungen. Richten Sie sie auf
+eine Wegwerf-Datenbank, nie auf eine genutzte:
+
+```sh
+TEST_DATABASE_URL='postgres://typetype:typetype@127.0.0.1:5433/typetype_test?sslmode=disable' go test ./internal/...
+```
 
 ## Tests und Konventionen {#tests}
 
