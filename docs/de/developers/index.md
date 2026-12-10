@@ -16,6 +16,12 @@ wer Videos schaut, im [Benutzerhandbuch](/de/guide/).
 | Android-App | [TypeType-Android](https://github.com/TypeType-Video/TypeType-Android) | Kotlin | Client für Smartphone und Tablet |
 | Live | [TypeType-Live](https://github.com/TypeType-Video/TypeType-Live) | Go | Twitch-Streams und -Chat |
 | Kodi-Add-on | [TypeType-Kodi](https://github.com/TypeType-Video/TypeType-Kodi) | Python | Kodi-Client |
+| iOS-App | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | iPhone- und iPad-Client |
+| tvOS-App | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Apple-TV-Client |
+| Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Download-Jobs, Muxing, Speicher |
+| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Optionale Sortierung der Startseite, experimentell |
+| Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Forschung | Studien für die Empfehlungen, kein Dienst |
+| Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Die Compose-Dateien, der Installer und das Release-Skript |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML-Index | Die Liste der Plugins, die ein Server installieren kann |
 
 Der Kotlin-Server, [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server), betreibt noch ältere
@@ -33,6 +39,8 @@ flowchart LR
     S -->|Tokens, Entschlüsselung| T[Token]
     S -->|Twitch| L[Live]
     S -->|WebAssembly| X[Plugins]
+    S -->|Jobs| DL[Downloader]
+    S -.->|optional| R[Recommender]
     S -->|Extraktion, Medien| Y[YouTube, Bilibili, NicoNico]
 ```
 
@@ -64,9 +72,29 @@ Jeder Client meldet sich beim selben Server an, mit Passwort, OIDC oder einem Co
 dem Server, sodass ein auf dem Fernseher begonnenes Video im Web weiterläuft. Ein Client speichert seine Position mit
 `PUT /progress?url=` und seinen Verlauf mit `POST /history`.
 
+## Glossar {#glossary}
+
+| Begriff | Bedeutung |
+| --- | --- |
+| SABR | Das Streaming-Protokoll von YouTube: Der Player fragt mit dem Zustand seines Puffers nach dem nächsten Stück, statt feste Segmentadressen zu laden. |
+| SABR-Sitzung | Was der Server pro Wiedergabe hält (`/sabr/playback/*`): das Video, seine Formate, die Position und den Wiedergabezustand, den YouTube zurückgab. |
+| PO-Token | Proof-of-Origin-Token, das YouTube bei jeder Wiedergabe verlangt. Token erzeugt es, der Server hängt es an. |
+| Attestierung | Die Prüfung, mit der YouTube PO-Tokens ausgibt. Schlägt sie fehl, liefert YouTube kurze Vorschauen oder verweigert das Video. |
+| itag | Die Nummer, die YouTube jedem Format gibt (Auflösung, Codec, Audio oder Video). |
+| Gerätecode | Anmeldung auf einem Fernseher oder in Kodi mit einem Code, der auf einem angemeldeten Telefon oder Computer bestätigt wird. |
+| Plugin | Ein WebAssembly-Modul, das der Server ausführt, um einen Dienst hinzuzufügen oder für ein Konto zu handeln; es läuft nie in einem Client. |
+| Kontogebundenes Plugin | Ein Plugin, das erfährt, was eine Person abspielt, nachdem sie es eingeschaltet und mit einem Geheimnis verbunden hat. |
+| RC | Release Candidate: die nächste Version, zum Testen veröffentlicht, bevor sie ein Release wird. |
+
 ## Wie es weitergeht {#next}
 
-- [Server](/de/developers/server), [Web-App](/de/developers/frontend), [Player](/de/developers/player),
-  [TV- und Android-Apps](/de/developers/apps), [Live und Token](/de/developers/live-and-token).
-- [Plugins](/de/developers/plugins/): einen Dienst zum Server hinzufügen oder einen neuen Client bauen.
-- [Mitwirken](/de/developers/contributing): Branches, Commits, Pull Requests und Releases.
+- [Erste Schritte](/de/developers/getting-started): der ganze Stack auf Ihrem Rechner.
+- [Server](/de/developers/server), [API-Referenz](/de/developers/api), [Web-App](/de/developers/frontend),
+  [Player](/de/developers/player), [Live und Token](/de/developers/live-and-token),
+  [Downloader, Recommender und Signals](/de/developers/services).
+- [TV- und Android-Apps](/de/developers/apps), [iOS- und tvOS-Apps](/de/developers/apple),
+  [Kodi-Add-on](/de/developers/kodi).
+- [Plugins](/de/developers/plugins/): einen Dienst zum Server hinzufügen, für ein Konto handeln oder einen neuen Client
+  schreiben.
+- [Mitwirken](/de/developers/contributing): Branches, Commits, CI, Pull Requests und Releases.
+- [Sicherheit und Datenschutz](/de/developers/security): was jede Komponente speichert und sendet.
