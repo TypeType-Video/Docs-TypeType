@@ -42,8 +42,9 @@ cada plugin solo llega a los sitios que usted aprueba, pero TypeType no revisa l
 
 - Cada compilación listada viene de un repositorio público con licencia libre, y una atestación de compilación prueba
   desde qué commit se compiló. Puede leer ese código desde el enlace **Source code**.
-- Un plugin se ejecuta en un sandbox. Nunca ve las cuentas, el historial ni los tokens de sus usuarios, y solo puede
-  llegar a los hosts que usted aprueba, nunca a su red local.
+- Un plugin se ejecuta en un sandbox y solo puede llegar a los hosts que usted aprueba, nunca a su red local. Nunca ve
+  las cuentas, el historial ni los tokens de sus usuarios, salvo lo que un usuario da a un plugin vinculado a cuentas
+  tras activarlo (vea [Plugins vinculados a cuentas](#accounts)).
 - Nadie comprueba lo que hace con los sitios a los que llega, ni si esos sitios lo permiten. Instale solo lo que
   ejecutaría con confianza en su instancia.
 
@@ -63,6 +64,23 @@ plugins no pueden poseer los enlaces de un mismo host: el segundo se rechaza y e
 
 Algunos plugins tienen ajustes, como las instancias de PeerTube que usar. Abra **Settings** en el plugin instalado.
 Cuando un cambio añade hosts, los vuelve a aprobar antes de guardarlo.
+
+## Plugins vinculados a cuentas {#accounts}
+
+Algunos plugins actúan por cada persona que los activa, por ejemplo para mostrar en otro sitio lo que ve. Cuando
+instala uno, la aprobación añade **Users who turn it on send it what they play**, y los hosts con los que mantiene
+conexiones abiertas.
+
+Instalarlo no lo activa para nadie. Cada usuario lo activa en **Settings > Plugins**, tras un aviso que indica lo que
+recibe y los sitios a los que puede llegar. Desde entonces recibe lo que ese usuario reproduce en todos sus
+dispositivos: el título, el canal, la posición, y cuándo pausa o se detiene. Desactivarlo, quitar el plugin o borrar
+la cuenta elimina todo lo que el usuario le dio.
+
+Los campos secretos, como un token, se guardan cifrados con `PLUGIN_SECRET_ENCRYPTION_KEY`. Los scripts del stack
+crean esta clave al instalar la instancia. Si ejecuta el servidor de otra forma, asígnele al menos 32 caracteres
+aleatorios, o indique un archivo que la contenga con `PLUGIN_SECRET_ENCRYPTION_KEY_FILE`. Sin ella, los usuarios
+pueden activar plugins pero no guardar secretos. Conserve la clave: si cambia, los secretos guardados ya no se pueden
+leer y los usuarios tienen que escribirlos de nuevo.
 
 ## Actualizaciones y vuelta atrás {#updates}
 

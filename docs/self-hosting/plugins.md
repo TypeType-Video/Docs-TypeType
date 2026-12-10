@@ -39,8 +39,9 @@ What this means in practice:
 
 - Every listed build comes from a public repository under a free license, and a build attestation proves which
   commit it was built from. You can read that code from the **Source code** link.
-- A plugin runs in a sandbox. It never sees your users' accounts, history or tokens, and it can only reach the hosts
-  you approve, never your local network.
+- A plugin runs in a sandbox and can only reach the hosts you approve, never your local network. It never sees your
+  users' accounts, history or tokens, except what a user gives a plugin linked to accounts after turning it on (see
+  [Plugins linked to accounts](#accounts)).
 - Nobody checks what it does with the sites it reaches, or whether those sites allow it. Install only what you
   would trust to run on your instance.
 
@@ -60,6 +61,22 @@ Two plugins cannot own links of the same host: the second one is refused and the
 
 Some plugins have settings, such as the PeerTube instances to use. Open **Settings** on the installed plugin. When a
 change adds hosts, you approve them again before it is saved.
+
+## Plugins linked to accounts {#accounts}
+
+Some plugins act for each person who turns them on, for example to show what they watch somewhere else. When you
+install one, the approval adds **Users who turn it on send it what they play**, and the hosts it keeps connections
+open to.
+
+Installing it turns it on for nobody. Each user turns it on in **Settings > Plugins**, after a warning that lists
+what it hears and the sites it can reach. From then on it hears what that user plays on every device: the title, the
+channel, the position, and when they pause or stop. Turning it off, removing the plugin or deleting the account
+deletes everything the user gave it.
+
+Secret fields, such as a token, are stored encrypted with `PLUGIN_SECRET_ENCRYPTION_KEY`. The stack scripts create
+this key when they set up the instance. If you run the server another way, set it to at least 32 random characters,
+or point `PLUGIN_SECRET_ENCRYPTION_KEY_FILE` at a file that holds it. Without it, users can turn plugins on but cannot
+save secrets. Keep the key: if it changes, the stored secrets can no longer be read and users have to type them again.
 
 ## Updates and rollback {#updates}
 
