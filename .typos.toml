@@ -7,4 +7,4 @@ lofi = "lofi"
 sherif = "sherif"
 
 [files]
-extend-exclude = ["docs/fr/**", "docs/es/**", "docs/de/**", "docs/zh/**"]
+extend-exclude = ["docs/fr/**", "docs/es/**", "docs/de/**", "docs/zh/**", "docs/public/openapi.yaml"]
