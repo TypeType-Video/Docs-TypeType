@@ -41,8 +41,9 @@ A server plugin cannot harm the server or its users, even if its author wants to
   with no folder and no socket: no file system, no network of its own. Each call has a time limit, a memory limit
   and a request budget.
 - **Network.** Its only way out is the host's `tt_http_fetch`, limited to the hosts its manifest declares and the
-  admin approved; a plugin linked to accounts can also keep a WebSocket open to the hosts it declares for that. Private and local addresses are always refused, redirects included. The viewer's device never
-  contacts the site: images and video go through signed links on the instance.
+  admin approved; a plugin linked to accounts can also keep a WebSocket open to the hosts it declares for that.
+  Private and local addresses are always refused, redirects included. The viewer's device never contacts the site:
+  images and video go through signed links on the instance.
 - **Data.** It never sees accounts, history, cookies or tokens. It gets the request (a query, a link, a page) and the
   settings the admin gave it, and keeps small values in its own store. A plugin linked to accounts also gets, for
   each user who turned it on, what that user plays and the fields they filled in, under an opaque id.

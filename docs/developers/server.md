@@ -151,7 +151,8 @@ loopback or link-local address is refused, before and after every redirect.
 1. Write the handler in the file of its area in `internal/api`, or a new file for a new area, and register it in
    that area's `...Routes(rt *Router)` function; a new area's function is called from `Routes` in `server.go`.
 2. Wrap it in the guard it needs (`authed`, `adminOnly`), and answer errors with `httpx.Error` and a stable `code`.
-3. Describe it in `api/openapi.yaml` and the file of its area under `api/openapi/paths`.
+3. Describe it, with its `security`, in `api/openapi.yaml` and the file of its area under
+   `api/openapi/paths`.
 4. Test it, with the database when it reads or writes one (below).
 
 ## Tests and conventions {#tests}
