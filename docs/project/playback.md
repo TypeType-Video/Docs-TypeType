@@ -7,27 +7,9 @@ a user asks for an offline artifact.
 
 ## YouTube playback path
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Frontend
-    participant S as Server
-    participant T as Token
-    participant P as Player
-    participant Y as YouTube
-
-    B->>F: open watch page
-    F->>S: request stream metadata
-    S->>T: request SABR metadata and token data
-    T->>Y: visitor, player, and BotGuard requests
-    T-->>S: formats, session metadata, PO-token material
-    S-->>F: playback choices and session entry point
-    F->>P: create player with selected formats
-    P->>S: manifest, init segments, and media windows
-    S->>Y: stateful SABR media requests
-    S-->>P: audio and video segments
-    P->>B: append through Media Source Extensions
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/09-youtube-playback.svg-->
+</div>
 
 The browser does not receive the upstream SABR URL or talk to Token. Server keeps the
 stateful upstream session, format selection, playback position, cached segments, and

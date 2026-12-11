@@ -68,6 +68,10 @@ Some plugins act for each person who turns them on, for example to show what the
 install one, the approval adds **Users who turn it on send it what they play**, and the hosts it keeps connections
 open to.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/06-account-plugins.svg-->
+</div>
+
 Installing it turns it on for nobody. Each user turns it on in **Settings > Plugins**, after a warning that lists
 what it hears and the sites it can reach. From then on it hears what that user plays on every device: the title, the
 channel, the position, and when they pause or stop. Turning it off, removing the plugin or deleting the account

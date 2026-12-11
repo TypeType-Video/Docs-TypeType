@@ -27,17 +27,9 @@ serve more than the web app.
 
 ## How they fit together
 
-```mermaid
-flowchart TD
-    user([Browser / clients]) -->|HTTP| web[Web app<br/>nginx + SPA]
-    web -->|/api| server[API server]
-    web -->|MSE playback| player[Player package]
-    server --> pg[(postgres)]
-    server --> df[(dragonfly cache)]
-    server --> token[Token and browser service]
-    server --> dl[Downloader]
-    dl --> garage[(garage S3)]
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/01-overview.svg-->
+</div>
 
 Only the **web app** needs to be reachable by your users. In production you put a
 reverse proxy in front of it and serve it over HTTPS, as described in

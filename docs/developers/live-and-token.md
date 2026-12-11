@@ -32,5 +32,9 @@ bun test
 - keeps one anonymous chat connection per channel and shares it with every viewer; sending needs a linked account,
   linked with a code on twitch.tv/activate.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/10-twitch-live.svg-->
+</div>
+
 It shares a secret with the server (`LIVE_SECRET`) and is never published on a port. Its `check.sh` runs the tests
 and linters. [Twitch](/self-hosting/twitch) explains how to turn it on.

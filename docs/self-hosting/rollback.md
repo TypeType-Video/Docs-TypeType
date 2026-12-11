@@ -4,6 +4,10 @@ TypeType can return to previously running application images without deleting it
 data volumes. Prepare the rollback information **before** each update; the `latest`
 tag moves forward and is not a usable rollback reference.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/04-update-rollback.svg-->
+</div>
+
 ::: danger Never delete the volumes
 Do not run `docker compose down -v` or remove the PostgreSQL, Garage, or secrets
 volumes. A normal `docker compose down` keeps them.

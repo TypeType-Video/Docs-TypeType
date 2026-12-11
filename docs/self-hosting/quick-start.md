@@ -15,6 +15,10 @@ Everything the script does is also documented step by step in
 curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash
 ```
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/02-install.svg-->
+</div>
+
 The installer:
 
 - creates `~/typetype-stack` with the Compose file and stack scripts,

@@ -4,6 +4,10 @@ This page moves an instance that still runs the Kotlin server to the
 [Go server](./go-server). The Go server answers the same API with the same database, settings and secrets, so
 accounts, libraries and sign-in sessions stay as they are, and every app keeps working without a change.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/05-migrate-to-go.svg-->
+</div>
+
 ## Check what you run {#check}
 
 ```sh

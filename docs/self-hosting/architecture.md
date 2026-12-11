@@ -4,6 +4,10 @@ This page explains how the services talk to each other and where your data lives
 do not need it to install TypeType, but it makes operating and debugging the stack far
 easier.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/01-overview.svg-->
+</div>
+
 ## Networking
 
 Compose puts every service on one private network and gives each a DNS name equal to
@@ -93,6 +97,10 @@ everything:
 | `postgres_data` | accounts, history, playlists, settings |
 | `garage_meta`, `garage_data` | the object store (downloads) |
 | `typetype_secrets` | the auto-generated secrets |
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/11-storage.svg-->
+</div>
 
 Back these up to preserve a deployment. See [Maintenance](./maintenance#backups).
 

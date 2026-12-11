@@ -4,6 +4,10 @@ Most plugins add a service. A plugin linked to accounts does something else: eac
 gives it what it needs (a setting, a token), and the server tells it what that user plays. The plugin then acts for
 them on an external service, for example to show what they watch on a status page.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/06-account-plugins.svg-->
+</div>
+
 The [template](https://github.com/TypeType-Video/TypeType-Plugin-Template) ships a complete example: build it with
 `--features account`. This page follows it.
 
