@@ -32,11 +32,17 @@ git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Serv
 | `typetype-plugin protocol` | Gibt die [Protokollreferenz](/de/developers/plugins/protocol) aus |
 
 `run` nimmt `search <query> [page]`, `video <url>`, `channel <url> [page]`, `comments <url> [page]`,
-`trending [page]` oder `resolve <url>`. Zwei Optionen gelten für `validate`, `test` und `run`:
+`trending [page]`, `resolve <url>` oder `playback <playing|paused|stopped> [video url] [title]`. Diese Optionen
+gelten für `validate`, `test` und `run`:
 
 - `-settings settings.json` übergibt die Einstellungen, die ein Admin setzen würde, etwa
   `{"instances": ["framatube.org"]}`.
-- `-v` gibt die Protokolle des Plugins aus.
+- `-account account.json` übergibt die Felder, die eine Person ausfüllen würde, `{"settings": {...}, "secrets": {...}}`,
+  an ein [kontogebundenes Plugin](/de/developers/plugins/account-plugins#test).
+- `-v` gibt die Protokolle des Plugins aus, außer denen von Aufrufen für ein Konto.
+
+`session` lässt ein kontogebundenes Plugin eine Weile für eine Person laufen (`-wait`, standardmäßig 30 s), damit
+seine Sockets und Timer arbeiten können.
 
 ```sh
 ./typetype-plugin run -settings settings.json plugin.wasm resolve https://framatube.org/w/abc

@@ -16,6 +16,12 @@ vídeos, la [Guía del usuario](/es/guide/).
 | App de Android | [TypeType-Android](https://github.com/TypeType-Video/TypeType-Android) | Kotlin | Cliente para móvil y tableta |
 | Live | [TypeType-Live](https://github.com/TypeType-Video/TypeType-Live) | Go | Directos y chat de Twitch |
 | Complemento de Kodi | [TypeType-Kodi](https://github.com/TypeType-Video/TypeType-Kodi) | Python | Cliente de Kodi |
+| App de iOS | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | Cliente de iPhone y iPad |
+| App de tvOS | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Cliente de Apple TV |
+| Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Tareas de descarga, muxing, almacenamiento |
+| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Orden opcional de la portada, experimental |
+| Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Investigación | Estudios para las recomendaciones, no es un servicio |
+| Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Los archivos Compose, el instalador y el script de release |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | Índice TOML | La lista de plugins que un servidor puede instalar |
 
 El servidor Kotlin, [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server), todavía hace funcionar
@@ -33,6 +39,8 @@ flowchart LR
     S -->|tokens, descifrado| T[Token]
     S -->|Twitch| L[Live]
     S -->|WebAssembly| X[Plugins]
+    S -->|tareas| DL[Downloader]
+    S -.->|opcional| R[Recommender]
     S -->|extracción, medios| Y[YouTube, Bilibili, NicoNico]
 ```
 
@@ -64,9 +72,28 @@ iniciada (`/auth/device/start`, y luego `/link?code=` en la web). Historial, pro
 viven en el servidor, así que un vídeo empezado en la TV continúa en la web. Un cliente guarda su posición con
 `PUT /progress?url=` y su historial con `POST /history`.
 
+## Glosario {#glossary}
+
+| Término | Significado |
+| --- | --- |
+| SABR | El protocolo de streaming de YouTube: el reproductor pide el siguiente tramo con el estado de su búfer, en lugar de direcciones de segmentos fijas. |
+| Sesión SABR | Lo que el servidor guarda por reproducción (`/sabr/playback/*`): el vídeo, sus formatos, la posición y el estado de reproducción que devolvió YouTube. |
+| PO token | Token Proof of Origin que YouTube pide en cada reproducción. Token lo genera; el servidor lo adjunta. |
+| Atestación | La comprobación que hace YouTube para emitir PO tokens. Cuando falla, YouTube sirve vistas previas cortas o rechaza el vídeo. |
+| itag | El número que YouTube da a cada formato (resolución, códec, audio o vídeo). |
+| Código de dispositivo | Inicio de sesión en una TV o en Kodi con un código aprobado desde un teléfono u ordenador con sesión iniciada. |
+| Plugin | Un módulo WebAssembly que el servidor ejecuta para añadir un servicio o actuar por una cuenta; nunca se ejecuta en un cliente. |
+| Plugin vinculado a una cuenta | Un plugin que recibe lo que reproduce una persona, después de que lo active y lo vincule con un secreto. |
+| RC | Release candidate: la próxima versión, publicada para probarla antes de que sea una release. |
+
 ## Siguientes pasos {#next}
 
-- [Servidor](/es/developers/server), [Aplicación web](/es/developers/frontend), [Reproductor](/es/developers/player),
-  [Apps de TV y Android](/es/developers/apps), [Live y Token](/es/developers/live-and-token).
-- [Plugins](/es/developers/plugins/): añadir un servicio al servidor, o un cliente nuevo.
-- [Contribuir](/es/developers/contributing): ramas, commits, pull requests y versiones.
+- [Primeros pasos](/es/developers/getting-started): toda la stack en su máquina.
+- [Servidor](/es/developers/server), [Referencia de la API](/es/developers/api), [Aplicación web](/es/developers/frontend),
+  [Reproductor](/es/developers/player), [Live y Token](/es/developers/live-and-token),
+  [Downloader, Recommender y Signals](/es/developers/services).
+- [Apps de TV y Android](/es/developers/apps), [Apps de iOS y tvOS](/es/developers/apple),
+  [Complemento de Kodi](/es/developers/kodi).
+- [Plugins](/es/developers/plugins/): añadir un servicio al servidor, actuar por una cuenta o escribir un cliente nuevo.
+- [Contribuir](/es/developers/contributing): ramas, commits, CI, pull requests y versiones.
+- [Seguridad y privacidad](/es/developers/security): lo que guarda y envía cada componente.

@@ -40,8 +40,9 @@ Ce que cela veut dire en pratique :
 
 - Chaque build listé vient d'un dépôt public sous licence libre, et une attestation de build prouve de quel commit il a
   été construit. Vous pouvez lire ce code par le lien **Code source**.
-- Un plugin tourne dans un bac à sable. Il ne voit jamais les comptes, l'historique ni les jetons de vos utilisateurs,
-  et il ne peut joindre que les hôtes que vous approuvez, jamais votre réseau local.
+- Un plugin tourne dans un bac à sable et ne peut joindre que les hôtes que vous approuvez, jamais votre réseau local.
+  Il ne voit jamais les comptes, l'historique ni les jetons de vos utilisateurs, sauf ce qu'un utilisateur donne à un
+  plugin lié aux comptes après l'avoir activé (voir [Plugins liés aux comptes](#accounts)).
 - Personne ne vérifie ce qu'il fait avec les sites qu'il joint, ni si ces sites l'autorisent. N'installez que ce que
   vous feriez tourner en confiance sur votre instance.
 
@@ -62,6 +63,23 @@ premier.
 
 Certains plugins ont des réglages, comme les instances PeerTube à utiliser. Ouvrez **Réglages** sur le plugin installé.
 Quand un changement ajoute des hôtes, vous les approuvez à nouveau avant l'enregistrement.
+
+## Plugins liés aux comptes {#accounts}
+
+Certains plugins agissent pour chaque personne qui les active, par exemple pour montrer ailleurs ce qu'elle regarde.
+Quand vous en installez un, l'approbation ajoute **Les utilisateurs qui l'activent lui envoient ce qu'ils regardent**,
+et les hôtes avec lesquels il garde des connexions ouvertes.
+
+L'installer ne l'active pour personne. Chaque utilisateur l'active dans **Paramètres > Plugins**, après un avertissement
+qui dit ce qu'il entend et les sites qu'il peut joindre. Dès lors, il entend ce que cet utilisateur lit sur tous ses
+appareils : le titre, la chaîne, la position, et quand il met en pause ou arrête. Le désactiver, supprimer le plugin
+ou supprimer le compte efface tout ce que l'utilisateur lui a donné.
+
+Les champs secrets, comme un jeton, sont stockés chiffrés avec `PLUGIN_SECRET_ENCRYPTION_KEY`. Les scripts de la stack
+créent cette clé quand ils installent l'instance. Si vous lancez le serveur autrement, donnez-lui au moins 32
+caractères aléatoires, ou indiquez un fichier qui la contient avec `PLUGIN_SECRET_ENCRYPTION_KEY_FILE`. Sans elle, les
+utilisateurs peuvent activer les plugins mais pas enregistrer de secrets. Gardez la clé : si elle change, les secrets
+stockés ne peuvent plus être lus et les utilisateurs doivent les saisir à nouveau.
 
 ## Mises à jour et retour arrière {#updates}
 

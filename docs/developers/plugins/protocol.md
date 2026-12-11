@@ -17,6 +17,8 @@ the tables cannot show:
 - A setting reaches the plugin through Extism's config: a string as it is, a list or a boolean as JSON.
 - `page` and `nextPage` are opaque strings; an empty `nextPage` means the last page.
 - Times are in milliseconds since the epoch (`publishedAt`) and durations in seconds (`durationSeconds`).
+- `account` and `network.sockets` are only accepted with the `playback` capability. What a user fills in reaches
+  the plugin in the `account` of each call, secrets included, and never through Extism's config.
 
 ## Functions
 
@@ -31,13 +33,30 @@ Protocol version 1. Each export reads one JSON object and writes `{"ok": result}
 | `comments` | comments | [URLRequest](#urlrequest) | [CommentPage](#commentpage) |
 | `trending` | trending | [PageRequest](#pagerequest) | [VideoPage](#videopage) |
 | `resolve_url` | optional | [URLRequest](#urlrequest) | [Resolved](#resolved) |
+| `playback` | playback | [PlaybackRequest](#playbackrequest) | ignored |
+| `socket_message` | a socket it opened | [SocketMessage](#socketmessage) | ignored |
+| `timer` | a timer it set | [TimerRequest](#timerrequest) | ignored |
+
+## Account host functions
+
+Only while the plugin runs for a user, in namespace `extism:host/user`.
+
+| Import | Input | Result |
+| --- | --- | --- |
+| `tt_socket_open` | [SocketOpen](#socketopen) | [HostResult](#hostresult) |
+| `tt_socket_send` | [SocketSend](#socketsend) | [HostResult](#hostresult) |
+| `tt_socket_close` | [Handle](#handle) | [HostResult](#hostresult) |
+| `tt_timer_set` | [TimerSet](#timerset) | [HostResult](#hostresult) |
+| `tt_timer_clear` | [Handle](#handle) | [HostResult](#hostresult) |
 
 ## Values
 
 | Name | Values |
 | --- | --- |
-| Capabilities | `search`, `video`, `channel`, `comments`, `trending` |
+| Capabilities | `search`, `video`, `channel`, `comments`, `trending`, `playback` |
 | Setting types | `string`, `list`, `bool` |
+| Account setting types | `string`, `bool`, `secret` |
+| Playback states | `playing`, `paused`, `stopped` |
 | Report codes | `not_found`, `blocked`, `unavailable`, `bad_input`, `unsupported` |
 | Stream file kinds | `muxed`, `video`, `audio` |
 | Link kinds | `video`, `channel`, `unknown` |
@@ -60,7 +79,19 @@ Protocol version 1. Each export reads one JSON object and writes `{"ok": result}
 | Store writes | 600 per minute |
 | Hosts per network list | 64 |
 | Settings | 16 |
+| Account fields | 8 |
 | Manifest tests | 8 |
+| Sockets per user | 2 |
+| Sockets per plugin | 200 |
+| Socket message sent | 64 KiB |
+| Socket message delivered | 256 KiB, larger ones arrive as tooLarge |
+| Socket messages | 120 received and 120 sent per minute |
+| Socket reopen | 1 s after the far end drops one, doubling up to 5 min while they keep dropping |
+| Timers per user | 8 |
+| Timer delay | 1 s to 15 min |
+| Playback reminder | every 1 min while nothing changes |
+| Stopped after silence | 2 min |
+| Session idle | 10 min |
 
 ## Types
 
@@ -80,6 +111,7 @@ A field marked optional may be left out; every other field must be present.
 | `capabilities` | list of string | yes |
 | `network` | [Network](#network) | yes |
 | `settings` | list of [Setting](#setting) | optional |
+| `account` | [Account](#account) | optional |
 | `tests` | list of [Test](#test) | optional |
 
 ### Network
@@ -89,6 +121,7 @@ A field marked optional may be left out; every other field must be present.
 | `fetch` | list of string | yes |
 | `media` | list of string | yes |
 | `urls` | list of string | yes |
+| `sockets` | list of string | optional |
 
 ### Setting
 
@@ -304,3 +337,94 @@ A field marked optional may be left out; every other field must be present.
 | `key` | string | yes |
 | `value` | string | yes |
 | `ttlSeconds` | integer | optional |
+
+### Account
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `settings` | list of [Setting](#setting) | yes |
+
+### AccountRef
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `settings` | object of string | yes |
+| `secrets` | object of string | yes |
+
+### PlaybackRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `account` | [AccountRef](#accountref) | yes |
+| `event` | [PlaybackEvent](#playbackevent) | yes |
+
+### PlaybackEvent
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `state` | string | yes |
+| `videoUrl` | string | optional |
+| `title` | string | optional |
+| `channelName` | string | optional |
+| `channelUrl` | string | optional |
+| `thumbnailUrl` | string | optional |
+| `positionMs` | integer | optional |
+| `durationMs` | integer | optional |
+| `isLive` | boolean | optional |
+| `speed` | number | optional |
+| `at` | integer | yes |
+
+### SocketMessage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `account` | [AccountRef](#accountref) | yes |
+| `socket` | string | yes |
+| `text` | string | optional |
+| `tooLarge` | boolean | optional |
+| `dropped` | integer | optional |
+| `closed` | boolean | optional |
+| `reason` | string | optional |
+
+### TimerRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `account` | [AccountRef](#accountref) | yes |
+| `timer` | string | yes |
+
+### SocketOpen
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `url` | string | yes |
+| `headers` | object of string | optional |
+
+### SocketSend
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `text` | string | yes |
+
+### TimerSet
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `delayMs` | integer | yes |
+
+### Handle
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+
+### HostResult
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `ok` | boolean | yes |
+| `error` | [PluginReport](#pluginreport) | optional |

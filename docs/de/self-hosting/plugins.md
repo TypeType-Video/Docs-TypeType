@@ -40,8 +40,9 @@ Was das in der Praxis bedeutet:
 
 - Jeder gelistete Build stammt aus einem öffentlichen Repository unter einer freien Lizenz, und eine Build-Attestierung
   belegt, aus welchem Commit er gebaut wurde. Diesen Code können Sie über den Link **Quellcode** lesen.
-- Ein Plugin läuft in einer Sandbox. Es sieht nie Konten, Verlauf oder Tokens Ihrer Nutzer und kann nur die Hosts
-  erreichen, die Sie freigeben, nie Ihr lokales Netzwerk.
+- Ein Plugin läuft in einer Sandbox und kann nur die Hosts erreichen, die Sie freigeben, nie Ihr lokales Netzwerk. Es
+  sieht nie Konten, Verlauf oder Tokens Ihrer Nutzer, außer dem, was ein Nutzer einem an Konten gebundenen Plugin gibt,
+  nachdem er es eingeschaltet hat (siehe [An Konten gebundene Plugins](#accounts)).
 - Niemand prüft, was es mit den Seiten macht, die es erreicht, oder ob diese Seiten das erlauben. Installieren Sie nur,
   was Sie auf Ihrer Instanz mit gutem Gewissen laufen lassen würden.
 
@@ -62,6 +63,23 @@ Meldung nennt das erste.
 
 Manche Plugins haben Einstellungen, etwa die zu verwendenden PeerTube-Instanzen. Öffnen Sie **Einstellungen** beim
 installierten Plugin. Wenn eine Änderung Hosts hinzufügt, geben Sie diese vor dem Speichern erneut frei.
+
+## An Konten gebundene Plugins {#accounts}
+
+Manche Plugins handeln für jede Person, die sie einschaltet, etwa um anderswo zu zeigen, was sie ansieht. Wenn Sie ein
+solches Plugin installieren, enthält die Freigabe zusätzlich **Nutzer, die es einschalten, senden ihm, was sie
+abspielen**, und die Hosts, zu denen es Verbindungen offen hält.
+
+Die Installation schaltet es für niemanden ein. Jeder Nutzer schaltet es unter **Einstellungen > Plugins** ein, nach
+einem Hinweis, der nennt, was es erfährt und welche Seiten es erreichen kann. Ab dann erfährt es, was dieser Nutzer auf
+jedem Gerät abspielt: Titel, Kanal, Position und wann er pausiert oder stoppt. Ausschalten, Entfernen des Plugins oder
+Löschen des Kontos löscht alles, was der Nutzer ihm gegeben hat.
+
+Geheime Felder, etwa ein Token, werden mit `PLUGIN_SECRET_ENCRYPTION_KEY` verschlüsselt gespeichert. Die Stack-Skripte
+erstellen diesen Schlüssel beim Einrichten der Instanz. Wenn Sie den Server anders betreiben, setzen Sie ihn auf
+mindestens 32 zufällige Zeichen oder verweisen Sie mit `PLUGIN_SECRET_ENCRYPTION_KEY_FILE` auf eine Datei, die ihn
+enthält. Ohne ihn können Nutzer Plugins einschalten, aber keine Geheimnisse speichern. Bewahren Sie den Schlüssel auf:
+Ändert er sich, lassen sich die gespeicherten Geheimnisse nicht mehr lesen und die Nutzer müssen sie neu eingeben.
 
 ## Updates und Zurückrollen {#updates}
 

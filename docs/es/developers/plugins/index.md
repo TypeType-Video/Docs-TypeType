@@ -8,7 +8,9 @@ Un plugin añade algo a TypeType sin cambiar su código. Hay dos tipos.
 | Integración cliente | Otra aplicación | [Complemento de Kodi](https://github.com/TypeType-Video/TypeType-Kodi) | Cada espectador, en esa aplicación |
 
 Un plugin de servidor añade un **servicio**: su búsqueda, vídeos, canales, comentarios y tendencias aparecen a la vez en
-las apps web, de TV, de Android y de Kodi, sin actualizar ninguna app. Una integración cliente es una app propia que
+las apps web, de TV, de Android y de Kodi, sin actualizar ninguna app. Un plugin de servidor también puede estar **vinculado a cuentas**: cada persona lo activa
+para sí misma, y actúa por ella en otro sitio con lo que reproduce
+([Plugins vinculados a una cuenta](/es/developers/plugins/account-plugins)). Una integración cliente es una app propia que
 habla con la API de TypeType, como las apps oficiales.
 
 ## Empezar con su agente de IA {#ai-agent}
@@ -39,10 +41,12 @@ Un plugin de servidor no puede dañar al servidor ni a sus usuarios, aunque su a
   necesitan, sin carpetas ni sockets: sin sistema de archivos y sin red propia. Cada llamada tiene un límite de tiempo,
   un límite de memoria y un presupuesto de peticiones.
 - **Red.** Su única salida es `tt_http_fetch` del host, limitada a los hosts que declara su manifiesto y que aprobó el
-  administrador. Las direcciones privadas y locales se rechazan siempre, también tras redirecciones. El dispositivo del
+  administrador. Un plugin vinculado a cuentas también puede mantener un WebSocket abierto con los hosts que declara para ello. Las
+  direcciones privadas y locales se rechazan siempre, también tras redirecciones. El dispositivo del
   espectador nunca contacta con el sitio: imágenes y vídeo pasan por enlaces firmados de la instancia.
 - **Datos.** Nunca ve cuentas, historial, cookies ni tokens. Recibe la petición (una búsqueda, un enlace, una página) y
-  los ajustes que le dio el administrador, y guarda valores pequeños en su propio almacén.
+  los ajustes que le dio el administrador, y guarda valores pequeños en su propio almacén. Un plugin vinculado a cuentas recibe además, por cada persona que lo
+  activó, lo que reproduce y los campos que rellenó, bajo un identificador opaco.
 - **Aprobación.** Instalar, actualizar o cambiar los ajustes vuelve a pedir permiso al administrador cada vez que crece
   la lista de hosts.
 - **Fallos.** Un plugin que falla sin parar se pausa y luego se pone en cuarentena; una actualización que falla en la
@@ -51,11 +55,12 @@ Un plugin de servidor no puede dañar al servidor ni a sus usuarios, aunque su a
 ## En esta sección {#pages}
 
 1. [Escribir un plugin de servidor](/es/developers/plugins/server-plugin): PeerTube de principio a fin.
-2. [Escribir una integración cliente](/es/developers/plugins/client-integration): el complemento de Kodi.
-3. [Referencia del protocolo](/es/developers/plugins/protocol), generada a partir del código del servidor.
-4. [Errores](/es/developers/plugins/errors): los códigos y lo que ve cada persona.
-5. [Pruebas](/es/developers/plugins/testing) con la herramienta `typetype-plugin`.
-6. [Publicación](/es/developers/plugins/publishing): versión, atestación e índice.
-7. [Con un agente de IA](/es/developers/plugins/ai-agents): la plantilla y su skill.
+2. [Plugins vinculados a una cuenta](/es/developers/plugins/account-plugins): actuar por cada persona que lo activa.
+3. [Escribir una integración cliente](/es/developers/plugins/client-integration): el complemento de Kodi.
+4. [Referencia del protocolo](/es/developers/plugins/protocol), generada a partir del código del servidor.
+5. [Errores](/es/developers/plugins/errors): los códigos y lo que ve cada persona.
+6. [Pruebas](/es/developers/plugins/testing) con la herramienta `typetype-plugin`.
+7. [Publicación](/es/developers/plugins/publishing): versión, atestación e índice.
+8. [Con un agente de IA](/es/developers/plugins/ai-agents): la plantilla y su skill.
 
 Administradores: [Plugins](/es/self-hosting/plugins) explica cómo instalarlos y mantenerlos.

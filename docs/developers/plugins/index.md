@@ -8,8 +8,10 @@ A plugin adds something to TypeType without changing its code. There are two kin
 | Client integration | Another application | [Kodi add-on](https://github.com/TypeType-Video/TypeType-Kodi) | Each viewer, in that application |
 
 A server plugin adds a **service**: its search, videos, channels, comments and trending page appear in the web, TV,
-Android and Kodi apps at once, with no app update. A client integration is an app of its own that talks to the
-TypeType API, like the official apps do.
+Android and Kodi apps at once, with no app update. A server plugin can also be **linked to accounts**: each user
+turns it on for themselves, and it acts for them on another site with what they play
+([Plugins linked to accounts](/developers/plugins/account-plugins)). A client integration is an app of its own that
+talks to the TypeType API, like the official apps do.
 
 ## Start with your AI agent {#ai-agent}
 
@@ -39,10 +41,12 @@ A server plugin cannot harm the server or its users, even if its author wants to
   with no folder and no socket: no file system, no network of its own. Each call has a time limit, a memory limit
   and a request budget.
 - **Network.** Its only way out is the host's `tt_http_fetch`, limited to the hosts its manifest declares and the
-  admin approved. Private and local addresses are always refused, redirects included. The viewer's device never
-  contacts the site: images and video go through signed links on the instance.
+  admin approved; a plugin linked to accounts can also keep a WebSocket open to the hosts it declares for that.
+  Private and local addresses are always refused, redirects included. The viewer's device never contacts the site:
+  images and video go through signed links on the instance.
 - **Data.** It never sees accounts, history, cookies or tokens. It gets the request (a query, a link, a page) and the
-  settings the admin gave it, and keeps small values in its own store.
+  settings the admin gave it, and keeps small values in its own store. A plugin linked to accounts also gets, for
+  each user who turned it on, what that user plays and the fields they filled in, under an opaque id.
 - **Approval.** Installing, updating or changing settings asks the admin again whenever the list of hosts grows.
 - **Failure.** A plugin that keeps failing is paused, then quarantined; an update that fails most of its calls is
   rolled back by itself. Its errors name the plugin, never TypeType.
@@ -50,11 +54,12 @@ A server plugin cannot harm the server or its users, even if its author wants to
 ## In this section {#pages}
 
 1. [Write a server plugin](/developers/plugins/server-plugin): PeerTube from start to finish.
-2. [Write a client integration](/developers/plugins/client-integration): the Kodi add-on.
-3. [Protocol reference](/developers/plugins/protocol), generated from the server code.
-4. [Errors](/developers/plugins/errors): the codes and what each person sees.
-5. [Testing](/developers/plugins/testing) with the `typetype-plugin` tool.
-6. [Publishing](/developers/plugins/publishing): release, attestation and the index.
-7. [With an AI agent](/developers/plugins/ai-agents): the template and its skill.
+2. [Plugins linked to accounts](/developers/plugins/account-plugins): act for each user who turns it on.
+3. [Write a client integration](/developers/plugins/client-integration): the Kodi add-on.
+4. [Protocol reference](/developers/plugins/protocol), generated from the server code.
+5. [Errors](/developers/plugins/errors): the codes and what each person sees.
+6. [Testing](/developers/plugins/testing) with the `typetype-plugin` tool.
+7. [Publishing](/developers/plugins/publishing): release, attestation and the index.
+8. [With an AI agent](/developers/plugins/ai-agents): the template and its skill.
 
 Admins: [Plugins](/self-hosting/plugins) explains how to install and run them.

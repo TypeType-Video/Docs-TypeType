@@ -1,0 +1,187 @@
+# Kontogebundene Plugins
+
+Die meisten Plugins fügen einen Dienst hinzu. Ein kontogebundenes Plugin macht etwas anderes: Jede Person schaltet es
+für sich ein, gibt ihm, was es braucht (eine Einstellung, ein Token), und der Server teilt ihm mit, was sie abspielt.
+Das Plugin handelt dann für sie bei einem externen Dienst, zum Beispiel um auf einer Statusseite zu zeigen, was sie
+schaut.
+
+Die [Vorlage](https://github.com/TypeType-Video/TypeType-Plugin-Template) enthält ein vollständiges Beispiel: Bauen
+Sie es mit `--features account`. Diese Seite folgt ihm.
+
+## Was sich für wen ändert {#people}
+
+| Wer | Was er tut |
+| --- | --- |
+| Admin | Installiert das Plugin, gibt die Hosts frei, die es erreichen darf, und erlaubt ihm, zu erfahren, was Personen abspielen. Vorher kann niemand es einschalten. |
+| Person | Öffnet **Einstellungen > Plugins**, liest, was das Plugin bekommt und welche Seiten es erreicht, füllt seine Felder aus und schaltet es ein. |
+| Plugin | Bekommt die Wiedergabe-Ereignisse der Person, mit den Feldern, die sie ausgefüllt hat, und sonst nichts. |
+
+Ändert die Person die Felder, schließen sich die Sockets und Timer, die das Plugin für sie offen hatte; schaltet sie
+es aus, wird auch gelöscht, was sie ihm gegeben hat. Gastkonten können diese Plugins nicht einschalten.
+
+## Was das Plugin sieht {#data}
+
+Jeder Aufruf enthält ein `account`:
+
+| Feld | Inhalt |
+| --- | --- |
+| `id` | Ein undurchsichtiger Wert, stabil für diese Person und dieses Plugin. Ein anderes Plugin bekommt einen anderen Wert; das Plugin erfährt nie Name, E-Mail oder Server-Kennung der Person. |
+| `settings` | Die Felder vom Typ `string` und `bool`, die die Person ausgefüllt hat, als Zeichenketten (`"true"` für ein bool). |
+| `secrets` | Die Felder vom Typ `secret`. |
+
+Ein Geheimnis wird auf dem Server mit `PLUGIN_SECRET_ENCRYPTION_KEY` verschlüsselt, niemandem mehr angezeigt und nur
+diesem Plugin für diese Person übergeben. Ohne diesen Schlüssel lehnt der Server das Speichern von Geheimnissen ab
+(`plugin_secrets_unavailable`). Das Plugin sieht nie den Verlauf der Person, andere Konten, Cookies oder
+TypeType-Tokens.
+
+## Das Manifest {#manifest}
+
+```json
+{
+  "id": "org.example.status",
+  "version": "0.1.0",
+  "api": 1,
+  "name": "Example status",
+  "description": "Shows what you play on a status page, as an example of a plugin linked to accounts.",
+  "license": "MIT-0",
+  "capabilities": ["playback"],
+  "network": { "fetch": ["status.example.org"] },
+  "account": {
+    "settings": [
+      { "key": "token", "label": "Status token", "description": "The token your status page gives you.", "type": "secret" },
+      { "key": "show_channel", "label": "Show the channel", "type": "bool", "default": true }
+    ]
+  }
+}
+```
+
+- `"capabilities": ["playback"]` macht es zu einem kontogebundenen Plugin. Es deklariert keine Dienstfunktion.
+- `account.settings` listet höchstens 8 Felder vom Typ `string`, `bool` oder `secret`. Schlüssel bestehen aus
+  Kleinbuchstaben, Ziffern und `_`.
+- `network.fetch` listet die Hosts, die es aufruft. Für diese Plugins akzeptiert `tt_http_fetch` auch `PUT`, `PATCH`
+  und `DELETE`. `network.sockets` listet die Hosts, zu denen es einen WebSocket offen halten darf.
+
+## Wiedergabe-Ereignisse {#events}
+
+Der Server ruft `playback` mit `{account, event}` auf, wenn die Person startet, pausiert, springt, das Video wechselt
+oder stoppt, und einmal pro Minute, solange sich nichts ändert. Aufrufe für eine Person kommen einzeln und in
+Reihenfolge an.
+
+| Feld von `event` | Bedeutung |
+| --- | --- |
+| `state` | `playing`, `paused` oder `stopped` |
+| `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl` | Was läuft; fehlt beim Stopp |
+| `positionMs`, `durationMs` | Position und Länge; keine Länge bei einem Live |
+| `isLive` | Ein Livestream |
+| `speed` | Die Wiedergabegeschwindigkeit, wenn die App sie meldet |
+| `at` | Wann der Server es empfangen hat, in Millisekunden seit der Epoche |
+
+Die Ereignisse stammen aus dem, was die Web-, Android-, TV- und Kodi-Apps dem Server während der Wiedergabe melden.
+Eine App, die 2 Minuten lang nichts meldet, gilt als gestoppt. Das Ergebnis von `playback` wird ignoriert; ein
+Fehlerbericht wird nur für den Admin festgehalten.
+
+## Das Beispiel in Rust {#example}
+
+Die Statuszeile, aus dem Ereignis und den Einstellungen der Person:
+
+```rust
+pub fn status(acct: &AccountRef, ev: &PlaybackEvent) -> Option<String> {
+    if ev.state == STOPPED || ev.title.is_empty() {
+        return None;
+    }
+    let mut line = ev.title.clone();
+    if acct.settings.get(SHOW_CHANNEL).is_none_or(|v| v == "true") && !ev.channel_name.is_empty() {
+        line = format!("{line} - {}", ev.channel_name);
+    }
+    if ev.state == PAUSED {
+        line.push_str(" (paused)");
+    }
+    Some(line)
+}
+```
+
+Die Anfrage, die sie sendet. Das Token steht in einem Header und nirgends sonst:
+
+```rust
+pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Report> {
+    let token = acct.secrets.get(TOKEN).filter(|t| !t.is_empty())
+        .ok_or_else(|| Report::new(BAD_INPUT, "no token in the account settings"))?;
+    Ok(FetchRequest {
+        method: "PUT".into(),
+        url: format!("https://{HOST}/api/status"),
+        headers: BTreeMap::from([
+            ("Authorization".into(), format!("Bearer {token}")),
+            ("Content-Type".into(), "application/json".into()),
+        ]),
+        body: serde_json::json!({ "text": status(acct, ev) }).to_string(),
+        ..Default::default()
+    })
+}
+```
+
+Der Export, den der Server aufruft:
+
+```rust
+#[plugin_fn]
+pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Value>>> {
+    let done = update(&req.account, &req.event).and_then(|fetch| {
+        let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }
+            .map_err(|_| Report::new(UNAVAILABLE, "tt_http_fetch failed"))?;
+        outcome(&resp)
+    });
+    Ok(Json(done.map(|()| serde_json::json!({})).into()))
+}
+```
+
+`outcome` übersetzt die Antwort: 2xx ist in Ordnung, 401 und 403 ergeben `blocked`, alles andere `unavailable`. Das
+Detail nennt den Status, nie die Anfrage, die das Token enthält.
+
+## Sockets und Timer {#sockets}
+
+Manche Dienste brauchen eine Verbindung, die offen bleibt. Solange das Plugin für eine Person läuft, kann es diese
+Host-Funktionen aus dem Namensraum `extism:host/user` aufrufen. Sie antworten `{"ok": true}` oder
+`{"ok": false, "error": {code, detail}}`.
+
+| Import | Eingabe | Grenzen |
+| --- | --- | --- |
+| `tt_socket_open` | `{id, url, headers}` | Eine `wss://`-URL auf Port 443 eines Hosts aus `network.sockets`; 2 pro Person, 200 pro Plugin |
+| `tt_socket_send` | `{id, text}` | 64 KiB pro Nachricht, 120 pro Minute |
+| `tt_socket_close` | `{id}` | |
+| `tt_timer_set` | `{id, delayMs}` | Löst einmal aus, nach 1 s bis 15 min; 8 pro Person |
+| `tt_timer_clear` | `{id}` | |
+
+Nachrichten kommen in `socket_message` an (`{account, socket, text, tooLarge, dropped, closed, reason}`), höchstens
+256 KiB pro Nachricht und 120 pro Minute. Timer rufen `timer` auf (`{account, timer}`). Wenn die Gegenseite einen
+Socket trennt, wartet das nächste Öffnen 1 Sekunde, verdoppelt bis zu 5 Minuten; bis dahin antwortet
+`tt_socket_open` mit `too_soon`, setzen Sie also einen Timer, statt sofort neu zu versuchen. Sockets und Timer gehören
+der Person: Sie schließen sich, wenn sie das Plugin ausschaltet, seine Felder ändert oder 10 Minuten untätig ist, ohne
+dass etwas offen ist.
+
+## Testen {#test}
+
+```sh
+cargo test --features account
+cargo build --release --target wasm32-unknown-unknown --features account
+```
+
+Geben Sie dem Werkzeug die Felder, die eine Person ausfüllen würde, in einer Datei:
+
+```json
+{ "settings": { "show_channel": "true" }, "secrets": { "token": "test-token" } }
+```
+
+```sh
+./typetype-plugin run -account account.json plugin.wasm playback playing https://example.org/watch/1 "A video"
+./typetype-plugin session -account account.json -wait 1m plugin.wasm playing https://example.org/watch/1 "A video"
+```
+
+`run` sendet ein Ereignis. `session` lässt das Plugin für eine Person weiterlaufen, damit Sie seine Sockets und Timer
+beobachten können; `-gateway host=127.0.0.1:port` leitet die Sockets eines freigegebenen Hosts an einen einfachen
+WebSocket-Server auf Ihrem Rechner. Das Werkzeug gibt die Protokolle von Aufrufen für ein Konto nie aus, auch nicht
+mit `-v`.
+
+## Veröffentlichen {#ship}
+
+Setzen Sie `default = ["account"]` unter `[features]` in `Cargo.toml`, damit CI und Release dieses Plugin bauen, und
+löschen Sie dann das Dienst-Beispiel. Das Veröffentlichen läuft wie bei jedem Plugin:
+[Veröffentlichen](/de/developers/plugins/publishing).
