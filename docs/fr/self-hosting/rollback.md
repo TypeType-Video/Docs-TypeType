@@ -5,6 +5,10 @@ supprimer ses volumes de données. Préparez les informations de retour arrière
 **avant** chaque mise à jour ; l'étiquette `latest` avance et n'est pas une référence
 de retour utilisable.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/04-update-rollback.svg-->
+</div>
+
 ::: danger Ne supprimez jamais les volumes
 Ne lancez pas `docker compose down -v` et ne retirez pas les volumes de PostgreSQL, de
 Garage ou des secrets. Un `docker compose down` normal les conserve.

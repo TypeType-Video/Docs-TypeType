@@ -4,6 +4,10 @@ La plupart des plugins ajoutent un service. Un plugin lié à un compte fait aut
 elle-même, lui donne ce qu'il lui faut (un réglage, un jeton), et le serveur lui dit ce qu'elle regarde. Le plugin
 agit alors pour elle sur un service externe, par exemple pour afficher ce qu'elle regarde sur une page de statut.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/06-account-plugins.svg-->
+</div>
+
 Le [modèle](https://github.com/TypeType-Video/TypeType-Plugin-Template) contient un exemple complet : compilez-le
 avec `--features account`. Cette page le suit.
 

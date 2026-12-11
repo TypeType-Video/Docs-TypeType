@@ -6,6 +6,10 @@ les lives, catégories et tags de Twitch, regardent les lives, les rediffusions 
 écrivent dans le chat, et peuvent lier leur compte Twitch. Les rediffusions gardent leur position comme
 n'importe quelle vidéo. Twitch ne voit jamais leur adresse IP, et leur navigateur ne contacte jamais Twitch.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/10-twitch-live.svg-->
+</div>
+
 Une stack sans ce service fonctionne exactement comme avant et n'affiche aucune section Twitch.
 
 ## Avant de commencer {#requirements}

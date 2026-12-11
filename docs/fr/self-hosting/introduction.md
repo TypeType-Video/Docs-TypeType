@@ -29,17 +29,9 @@ auto-hébergé peut donc servir plus que l'application web.
 
 ## Comment ils s'assemblent {#how-they-fit-together}
 
-```mermaid
-flowchart TD
-    user([Browser / clients]) -->|HTTP| web[Web app<br/>nginx + SPA]
-    web -->|/api| server[API server]
-    web -->|MSE playback| player[Player package]
-    server --> pg[(postgres)]
-    server --> df[(dragonfly cache)]
-    server --> token[Token and browser service]
-    server --> dl[Downloader]
-    dl --> garage[(garage S3)]
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/01-overview.svg-->
+</div>
 
 Seule l'**application web** doit être joignable par vos utilisateurs. En production,
 vous placez un proxy inverse devant elle et la servez en HTTPS, comme décrit dans

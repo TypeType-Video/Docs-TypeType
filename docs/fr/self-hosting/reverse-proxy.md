@@ -6,6 +6,10 @@ HTTPS sur votre propre domaine. Vous n'exposez jamais que le conteneur **web**
 interne, y compris les passages en WebSocket, les médias SABR, les téléchargements et
 les gros envois.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/03-reverse-proxy.svg-->
+</div>
+
 ## Avant de commencer {#before-you-start}
 
 1. Faites pointer un enregistrement DNS (par exemple `watch.example.com`) vers votre

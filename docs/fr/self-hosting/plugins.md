@@ -70,6 +70,10 @@ Certains plugins agissent pour chaque personne qui les active, par exemple pour 
 Quand vous en installez un, l'approbation ajoute **Les utilisateurs qui l'activent lui envoient ce qu'ils regardent**,
 et les hôtes avec lesquels il garde des connexions ouvertes.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/06-account-plugins.svg-->
+</div>
+
 L'installer ne l'active pour personne. Chaque utilisateur l'active dans **Paramètres > Plugins**, après un avertissement
 qui dit ce qu'il entend et les sites qu'il peut joindre. Dès lors, il entend ce que cet utilisateur lit sur tous ses
 appareils : le titre, la chaîne, la position, et quand il met en pause ou arrête. Le désactiver, supprimer le plugin

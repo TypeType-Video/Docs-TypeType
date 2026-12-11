@@ -4,6 +4,10 @@ L'exploitation au quotidien une fois la stack en marche.
 
 ## Mettre à jour {#updating}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/04-update-rollback.svg-->
+</div>
+
 Si vous avez installé TypeType avec l'installateur recommandé, relancez-le. Il met à
 jour les fichiers de la stack qu'il gère, conserve `.env`, les overrides Compose et
 les volumes de données, tire les images de la version, attend les services, vérifie
@@ -162,6 +166,10 @@ l'API se comportent mal.
 
 Deux stockages contiennent tout ce qui compte : la base de données et le stockage
 objet.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/11-storage.svg-->
+</div>
 
 ### Base de données {#database}
 

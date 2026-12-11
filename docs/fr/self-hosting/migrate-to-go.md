@@ -4,6 +4,10 @@ Cette page passe une instance qui tourne encore avec le serveur Kotlin au [serve
 répond à la même API avec la même base de données, les mêmes réglages et les mêmes secrets : comptes, bibliothèques
 et sessions de connexion restent tels quels, et chaque application continue de marcher sans changement.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/05-migrate-to-go.svg-->
+</div>
+
 ## Vérifier ce qui tourne {#check}
 
 ```sh
