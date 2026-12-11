@@ -10,6 +10,10 @@ TypeType 的各个组件独立开发，然后由中心部署组装在一起。�
 
 ## 开发线、staging 线与稳定线 {#development-staging-and-stable-lines}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/12-releases.svg-->
+</div>
+
 | 线 | 分支 | 镜像标签 | 用途 |
 | --- | --- | --- | --- |
 | 开发 | `dev` | `typetype-beta:latest`、`typetype-beta:1.15.0-beta.N`、... | 集成与 beta 部署，可能出问题 |

@@ -25,3 +25,7 @@ These actions are immediate and cannot be undone, so the app asks you to confirm
 Your account holds your subscriptions, playlists, history, watch later, favorites, and
 settings, nothing more, and all on the instance you (or your admin) run. Nothing is
 shared with a third party.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/07-privacy.svg-->
+</div>

@@ -6,6 +6,10 @@ ihn über HTTPS unter Ihrer eigenen Domain aus. Sie geben immer nur den
 intern bereits an den Server weiter, einschließlich WebSocket-Upgrades, SABR-Medien,
 Downloads und großer Uploads.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/03-reverse-proxy.svg-->
+</div>
+
 ## Bevor Sie beginnen {#before-you-start}
 
 1. Richten Sie einen DNS-Eintrag (zum Beispiel `watch.example.com`) auf Ihren Server.

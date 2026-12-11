@@ -17,6 +17,10 @@ möchten oder jeden Teil verstehen wollen.
 curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash
 ```
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/02-install.svg-->
+</div>
+
 Der Installer:
 
 - legt `~/typetype-stack` mit der Compose-Datei und den Stack-Skripten an,

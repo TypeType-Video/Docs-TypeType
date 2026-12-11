@@ -4,6 +4,10 @@ Day-to-day operation once the stack is running.
 
 ## Updating
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/04-update-rollback.svg-->
+</div>
+
 If you installed TypeType with the recommended installer, run it again. It updates
 the managed stack files, preserves `.env`, Compose overrides, and the data volumes,
 pulls the release images, waits for the services, verifies the component versions,
@@ -155,6 +159,10 @@ The server logs are the place to look when extraction, accounts, or the API misb
 ## Backups
 
 Two stores hold everything that matters: the database and the object store.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/11-storage.svg-->
+</div>
 
 ### Database
 

@@ -29,17 +29,9 @@ Installation kann also mehr als die Web-App bedienen.
 
 ## Wie sie zusammenpassen {#how-they-fit-together}
 
-```mermaid
-flowchart TD
-    user([Browser / clients]) -->|HTTP| web[Web app<br/>nginx + SPA]
-    web -->|/api| server[API server]
-    web -->|MSE playback| player[Player package]
-    server --> pg[(postgres)]
-    server --> df[(dragonfly cache)]
-    server --> token[Token and browser service]
-    server --> dl[Downloader]
-    dl --> garage[(garage S3)]
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/01-overview.svg-->
+</div>
 
 Nur die **Web-App** muss für Ihre Nutzer erreichbar sein. Im Produktivbetrieb stellen
 Sie einen Reverse-Proxy davor und liefern sie über HTTPS aus, wie in

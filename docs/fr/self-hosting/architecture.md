@@ -4,6 +4,10 @@ Cette page explique comment les services se parlent et où vivent vos données. 
 n'en avez pas besoin pour installer TypeType, mais elle rend l'exploitation et le
 débogage de la stack bien plus faciles.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/01-overview.svg-->
+</div>
+
 ## Réseau {#networking}
 
 Compose place tous les services sur un réseau privé et donne à chacun un nom DNS égal
@@ -96,6 +100,10 @@ L'état est conservé dans des volumes Docker nommés : `docker compose down` (s
 | `postgres_data` | comptes, historique, playlists, paramètres |
 | `garage_meta`, `garage_data` | le stockage objet (téléchargements) |
 | `typetype_secrets` | les secrets générés automatiquement |
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/11-storage.svg-->
+</div>
 
 Sauvegardez-les pour préserver un déploiement. Voir
 [Maintenance](./maintenance#backups).

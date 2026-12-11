@@ -2,6 +2,10 @@
 
 你保存的一切都在你的实例上、你的账号里，而不是在第三方那里。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/08-sync.svg-->
+</div>
+
 ## 订阅 {#subscriptions}
 
 订阅频道后，你的 **订阅** 信息流会把它们的最新视频集中在一处。你可以在[设置](./settings#what-you-see)中把订阅设为默认着陆页，也可以在[隐私与屏蔽](./privacy)中一次性取消所有订阅。

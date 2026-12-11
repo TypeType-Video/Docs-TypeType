@@ -4,6 +4,10 @@ Esta página explica cómo se comunican los servicios entre sí y dónde viven t
 No la necesitas para instalar TypeType, pero hace mucho más fácil operar y depurar la
 pila.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/01-overview.svg-->
+</div>
+
 ## Red {#networking}
 
 Compose coloca todos los servicios en una red privada y da a cada uno un nombre DNS
@@ -97,6 +101,10 @@ El estado se guarda en volúmenes de Docker con nombre, así que `docker compose
 | `postgres_data` | cuentas, historial, listas de reproducción, ajustes |
 | `garage_meta`, `garage_data` | el almacén de objetos (descargas) |
 | `typetype_secrets` | los secretos generados automáticamente |
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/11-storage.svg-->
+</div>
 
 Haz copias de seguridad de ellos para conservar un despliegue. Consulta
 [Mantenimiento](./maintenance#backups).

@@ -4,6 +4,10 @@ Esta página pasa una instancia que todavía usa el servidor Kotlin al [servidor
 responde a la misma API con la misma base de datos, los mismos ajustes y los mismos secretos: cuentas, bibliotecas y
 sesiones siguen como estaban, y cada app sigue funcionando sin cambios.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/05-migrate-to-go.svg-->
+</div>
+
 ## Comprobar lo que funciona {#check}
 
 ```sh

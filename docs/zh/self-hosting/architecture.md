@@ -2,6 +2,10 @@
 
 本页说明各个服务之间如何通信，以及你的数据存放在哪里。安装 TypeType 并不需要了解这些，但它会让运维和排查问题容易得多。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/01-overview.svg-->
+</div>
+
 ## 网络 {#networking}
 
 Compose 把所有服务放在同一个私有网络中，并给每个服务一个与其服务名相同的 DNS 名称（`typetype-server`、`postgres`、`garage` 等）。服务之间通过这些名称互相访问，从不经过主机端口。
@@ -76,6 +80,10 @@ flowchart LR
 | `postgres_data` | 账号、历史记录、播放列表、设置 |
 | `garage_meta`、`garage_data` | 对象存储（下载内容） |
 | `typetype_secrets` | 自动生成的密钥 |
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/11-storage.svg-->
+</div>
 
 备份这些卷就能保住整套部署。见[维护](./maintenance#backups)。
 

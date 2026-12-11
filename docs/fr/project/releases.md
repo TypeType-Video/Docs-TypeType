@@ -17,6 +17,10 @@ Le serveur Go (`typetype-server-go`) a lui aussi la version de TypeType depuis l
 
 ## Lignes de développement, staging et stable {#development-staging-and-stable-lines}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/12-releases.svg-->
+</div>
+
 | Ligne | Branche | Étiquettes d'images | Rôle |
 | --- | --- | --- | --- |
 | Développement | `dev` | `typetype-beta:latest`, `typetype-beta:1.15.0-beta.N`, ... | Intégration et déploiement beta, peut casser |

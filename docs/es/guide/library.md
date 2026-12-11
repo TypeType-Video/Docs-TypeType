@@ -2,6 +2,10 @@
 
 Todo lo que guardas vive en tu instancia, tu cuenta, no en un tercero.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/08-sync.svg-->
+</div>
+
 ## Suscripciones {#subscriptions}
 
 Suscríbete a canales y tu feed de **Suscripciones** reúne sus últimos vídeos en un

@@ -33,5 +33,9 @@ bun test
 - garde une seule connexion anonyme au chat par chaîne et la partage avec chaque spectateur ; écrire demande un compte
   lié, lié avec un code sur twitch.tv/activate.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/10-twitch-live.svg-->
+</div>
+
 Il partage un secret avec le serveur (`LIVE_SECRET`) et n'est jamais publié sur un port. Son `check.sh` lance les tests
 et les linters. [Twitch](/fr/self-hosting/twitch) explique comment l'activer.

@@ -16,7 +16,7 @@ Everything about TypeType in one place: how to use it, how to host it, and how t
 
 - **[Use TypeType](https://typetype-video.github.io/Docs-TypeType/guide/)**: watching, search, accounts, libraries, settings, privacy and content controls.
 - **[Host your instance](https://typetype-video.github.io/Docs-TypeType/self-hosting/introduction)**: install, configure, update and troubleshoot your own server.
-- **[Move to the Go server](https://typetype-video.github.io/Docs-TypeType/self-hosting/migrate-to-go)**: the Kotlin server no longer gets fixes and will be archived with the next release.
+- **[Move to the Go server](https://typetype-video.github.io/Docs-TypeType/self-hosting/migrate-to-go)**: the Kotlin server no longer gets fixes and will be archived with 1.23.0.
 - **[Add plugins](https://typetype-video.github.io/Docs-TypeType/self-hosting/plugins)**: extend an instance with new services and account plugins.
 - **[Build on TypeType](https://typetype-video.github.io/Docs-TypeType/developers/)**: local setup, server internals, API reference, apps and plugin guides.
 - **[Project](https://typetype-video.github.io/Docs-TypeType/project/)**: architecture, repositories, releases and community acknowledgements.

@@ -6,6 +6,10 @@ Twitch lives, categories and tags, watch lives, past broadcasts and clips, read 
 the chat, and can link their Twitch account. Past broadcasts keep their position like any
 other video. Twitch never sees their IP address, and their browser never contacts Twitch.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/10-twitch-live.svg-->
+</div>
+
 A stack without it behaves exactly as before and shows no Twitch section.
 
 ## Before you start {#requirements}

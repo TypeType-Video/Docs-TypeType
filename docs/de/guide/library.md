@@ -3,6 +3,10 @@
 Alles, was Sie behalten, liegt auf Ihrer Instanz, in Ihrem Konto, nicht bei einem
 Dritten.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/08-sync.svg-->
+</div>
+
 ## Abonnements {#subscriptions}
 
 Abonnieren Sie Kanäle, und Ihr Feed **Abonnements** sammelt deren neueste Videos an

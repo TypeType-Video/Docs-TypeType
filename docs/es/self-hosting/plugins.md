@@ -71,6 +71,10 @@ Algunos plugins actúan por cada persona que los activa, por ejemplo para mostra
 instala uno, la aprobación añade **Users who turn it on send it what they play**, y los hosts con los que mantiene
 conexiones abiertas.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/06-account-plugins.svg-->
+</div>
+
 Instalarlo no lo activa para nadie. Cada usuario lo activa en **Settings > Plugins**, tras un aviso que indica lo que
 recibe y los sitios a los que puede llegar. Desde entonces recibe lo que ese usuario reproduce en todos sus
 dispositivos: el título, el canal, la posición, y cuándo pausa o se detiene. Desactivarlo, quitar el plugin o borrar

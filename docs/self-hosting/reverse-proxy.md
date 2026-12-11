@@ -5,6 +5,10 @@ HTTPS on your own domain. You only ever expose the **web** container
 (`HOST_PORT_WEB`, default `8082`); it already proxies `/api/` to the server
 internally, including WebSocket upgrades, SABR media, downloads, and large uploads.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/03-reverse-proxy.svg-->
+</div>
+
 ## Before you start
 
 1. Point a DNS record (for example `watch.example.com`) at your server.

@@ -12,6 +12,10 @@
 curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash
 ```
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/02-install.svg-->
+</div>
+
 安装脚本会：
 
 - 创建 `~/typetype-stack`，其中包含 Compose 文件和部署脚本，

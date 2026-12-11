@@ -4,6 +4,10 @@ La operación del día a día una vez que la pila está en marcha.
 
 ## Actualizar {#updating}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/04-update-rollback.svg-->
+</div>
+
 Si instalaste TypeType con el instalador recomendado, vuelve a ejecutarlo. Actualiza
 los archivos de la pila que gestiona, conserva `.env`, los overrides de Compose y los
 volúmenes de datos, descarga las imágenes de la versión, espera a los servicios,
@@ -162,6 +166,10 @@ o la API se comportan mal.
 ## Copias de seguridad {#backups}
 
 Dos almacenes contienen todo lo importante: la base de datos y el almacén de objetos.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/11-storage.svg-->
+</div>
 
 ### Base de datos {#database}
 

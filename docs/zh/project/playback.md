@@ -4,27 +4,9 @@
 
 ## YouTube 的播放路径 {#youtube-playback-path}
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Frontend
-    participant S as Server
-    participant T as Token
-    participant P as Player
-    participant Y as YouTube
-
-    B->>F: open watch page
-    F->>S: request stream metadata
-    S->>T: request SABR metadata and token data
-    T->>Y: visitor, player, and BotGuard requests
-    T-->>S: formats, session metadata, PO-token material
-    S-->>F: playback choices and session entry point
-    F->>P: create player with selected formats
-    P->>S: manifest, init segments, and media windows
-    S->>Y: stateful SABR media requests
-    S-->>P: audio and video segments
-    P->>B: append through Media Source Extensions
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/09-youtube-playback.svg-->
+</div>
 
 浏览器既拿不到上游的 SABR 地址，也不与 Token 通信。Server 持有与上游之间的有状态会话、格式选择、播放位置、缓存的分段以及用于恢复的代次。Player 只请求属于 TypeType 的清单路径和媒体路径。
 

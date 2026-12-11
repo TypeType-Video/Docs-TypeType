@@ -27,3 +27,7 @@ demande donc de confirmer d'abord.
 Votre compte contient vos abonnements, playlists, historique, à regarder plus tard,
 favoris, et paramètres, rien de plus, et le tout sur l'instance que vous (ou votre
 administrateur) gérez. Rien n'est partagé avec un tiers.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/07-privacy.svg-->
+</div>

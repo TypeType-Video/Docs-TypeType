@@ -21,3 +21,7 @@ TypeType 把你的数据保存在你自己的实例上，并提供管理这些�
 ## 保存了什么 {#what-is-stored}
 
 你的账号保存你的订阅、播放列表、历史记录、稍后再看、收藏和设置，仅此而已，而且全部在你（或你的管理员）运行的实例上。不会与任何第三方共享。
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/07-privacy.svg-->
+</div>

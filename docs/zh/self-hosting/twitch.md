@@ -5,6 +5,10 @@ Twitch 支持是一个可选服务，以 [TypeType-Live](https://github.com/Type
 并可关联自己的 Twitch 账号。往期直播会像其他视频一样记住播放位置。Twitch 永远看不到他们的 IP 地址，
 他们的浏览器也永远不会联系 Twitch。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/10-twitch-live.svg-->
+</div>
+
 没有该服务的实例与以前完全相同，不会显示任何 Twitch 栏目。
 
 ## 开始之前 {#requirements}

@@ -2,6 +2,10 @@
 
 Tout ce que vous conservez vit sur votre instance, votre compte, pas chez un tiers.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/08-sync.svg-->
+</div>
+
 ## Abonnements {#subscriptions}
 
 Abonnez-vous à des chaînes et votre fil **Abonnements** rassemble leurs dernières

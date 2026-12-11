@@ -15,6 +15,10 @@ also Go server 1.21.0. Its earlier releases had their own numbers, `0.0.1` to `0
 
 ## Development, staging and stable lines
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/12-releases.svg-->
+</div>
+
 | Line | Branch | Image tags | Purpose |
 | --- | --- | --- | --- |
 | Development | `dev` | `typetype-beta:latest`, `typetype-beta:1.15.0-beta.N`, ... | Integration and beta deployment, can break |

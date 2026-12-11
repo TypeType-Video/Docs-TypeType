@@ -4,6 +4,10 @@ Diese Seite erklärt, wie die Dienste miteinander sprechen und wo Ihre Daten lie
 Zum Installieren von TypeType brauchen Sie sie nicht, aber sie macht Betrieb und
 Fehlersuche im Stack deutlich einfacher.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/01-overview.svg-->
+</div>
+
 ## Netzwerk {#networking}
 
 Compose legt alle Dienste in ein privates Netzwerk und gibt jedem einen DNS-Namen, der
@@ -97,6 +101,10 @@ behält also alles:
 | `postgres_data` | Konten, Verlauf, Wiedergabelisten, Einstellungen |
 | `garage_meta`, `garage_data` | der Objektspeicher (Downloads) |
 | `typetype_secrets` | die automatisch erzeugten Geheimnisse |
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/11-storage.svg-->
+</div>
 
 Sichern Sie diese, um eine Installation zu erhalten. Siehe
 [Wartung](./maintenance#backups).

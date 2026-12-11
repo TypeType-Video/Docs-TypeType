@@ -31,5 +31,9 @@ bun test
 - 在 Twitch 提供无广告备用流时切换过去以跳过广告，否则剪掉广告分段；
 - 每个频道只保持一个匿名聊天连接，并与所有观看者共享；发言需要关联账号，在 twitch.tv/activate 用代码关联。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/10-twitch-live.svg-->
+</div>
+
 它与服务器共享一个密钥（`LIVE_SECRET`），从不对外开放端口。它的 `check.sh` 会运行测试和 linter。
 [Twitch](/zh/self-hosting/twitch) 介绍了如何启用它。

@@ -2,6 +2,10 @@
 
 Everything you keep lives on your instance, your account, not a third party.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/08-sync.svg-->
+</div>
+
 ## Subscriptions
 
 Subscribe to channels and your **Subscriptions** feed collects their latest videos in

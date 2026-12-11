@@ -2,6 +2,10 @@
 
 真正部署时，你要在整套部署前面放一个反向代理，并在自己的域名上通过 HTTPS 提供服务。你始终只需要暴露**网页**容器（`HOST_PORT_WEB`，默认 `8082`）；它已经在内部把 `/api/` 代理给服务器，包括 WebSocket 升级、SABR 媒体、下载和大文件上传。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/03-reverse-proxy.svg-->
+</div>
+
 ## 开始之前 {#before-you-start}
 
 1. 把一条 DNS 记录（例如 `watch.example.com`）指向你的服务器。

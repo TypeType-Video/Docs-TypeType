@@ -20,17 +20,9 @@ TypeType 不是单个应用，而是一个**可以自托管的生态**。一套�
 
 ## 它们如何配合 {#how-they-fit-together}
 
-```mermaid
-flowchart TD
-    user([Browser / clients]) -->|HTTP| web[Web app<br/>nginx + SPA]
-    web -->|/api| server[API server]
-    web -->|MSE playback| player[Player package]
-    server --> pg[(postgres)]
-    server --> df[(dragonfly cache)]
-    server --> token[Token and browser service]
-    server --> dl[Downloader]
-    dl --> garage[(garage S3)]
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/01-overview.svg-->
+</div>
 
 只有**网页应用**需要能被你的用户访问到。在生产环境中，你要在它前面放一个反向代理并通过 HTTPS 提供服务，见[反向代理与 HTTPS](./reverse-proxy)。
 

@@ -28,3 +28,7 @@ die App vorher nach einer Bestätigung.
 Ihr Konto enthält Ihre Abonnements, Wiedergabelisten, Ihren Verlauf, Später ansehen,
 Favoriten und Einstellungen, nicht mehr, und alles auf der Instanz, die Sie (oder Ihr
 Administrator) betreiben. Nichts wird mit Dritten geteilt.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/07-privacy.svg-->
+</div>

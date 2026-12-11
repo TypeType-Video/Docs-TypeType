@@ -6,6 +6,10 @@ Kategorien und Tags, schauen Lives, vergangene Übertragungen und Clips, lesen u
 können ihr Twitch-Konto verknüpfen. Vergangene Übertragungen merken sich ihre Position wie jedes andere
 Video. Twitch sieht nie ihre IP-Adresse, und ihr Browser kontaktiert Twitch nie.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/10-twitch-live.svg-->
+</div>
+
 Ein Stack ohne diesen Dienst verhält sich genau wie vorher und zeigt keinen Twitch-Bereich.
 
 ## Bevor du beginnst {#requirements}
