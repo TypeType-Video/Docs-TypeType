@@ -34,5 +34,9 @@ bun test
 - hält pro Kanal eine einzige anonyme Chat-Verbindung und teilt sie mit allen Zuschauern; Schreiben braucht ein
   verknüpftes Konto, verknüpft mit einem Code auf twitch.tv/activate.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/10-twitch-live.svg-->
+</div>
+
 Er teilt ein Geheimnis mit dem Server (`LIVE_SECRET`) und wird nie auf einem Port veröffentlicht. Sein `check.sh` führt
 die Tests und Linter aus. [Twitch](/de/self-hosting/twitch) erklärt, wie man ihn einschaltet.

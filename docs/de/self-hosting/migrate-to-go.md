@@ -4,6 +4,10 @@ Diese Seite stellt eine Instanz, die noch den Kotlin-Server nutzt, auf den [Go-S
 beantwortet dieselbe API mit derselben Datenbank, denselben Einstellungen und Geheimnissen: Konten, Bibliotheken und
 Anmeldesitzungen bleiben, wie sie sind, und jede App funktioniert ohne Änderung weiter.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/05-migrate-to-go.svg-->
+</div>
+
 ## Prüfen, was läuft {#check}
 
 ```sh

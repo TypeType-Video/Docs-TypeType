@@ -70,6 +70,10 @@ Manche Plugins handeln für jede Person, die sie einschaltet, etwa um anderswo z
 solches Plugin installieren, enthält die Freigabe zusätzlich **Nutzer, die es einschalten, senden ihm, was sie
 abspielen**, und die Hosts, zu denen es Verbindungen offen hält.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/06-account-plugins.svg-->
+</div>
+
 Die Installation schaltet es für niemanden ein. Jeder Nutzer schaltet es unter **Einstellungen > Plugins** ein, nach
 einem Hinweis, der nennt, was es erfährt und welche Seiten es erreichen kann. Ab dann erfährt es, was dieser Nutzer auf
 jedem Gerät abspielt: Titel, Kanal, Position und wann er pausiert oder stoppt. Ausschalten, Entfernen des Plugins oder

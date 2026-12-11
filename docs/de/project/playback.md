@@ -8,27 +8,9 @@ eine Datei für die Offline-Nutzung anfordert.
 
 ## Weg der YouTube-Wiedergabe {#youtube-playback-path}
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Frontend
-    participant S as Server
-    participant T as Token
-    participant P as Player
-    participant Y as YouTube
-
-    B->>F: open watch page
-    F->>S: request stream metadata
-    S->>T: request SABR metadata and token data
-    T->>Y: visitor, player, and BotGuard requests
-    T-->>S: formats, session metadata, PO-token material
-    S-->>F: playback choices and session entry point
-    F->>P: create player with selected formats
-    P->>S: manifest, init segments, and media windows
-    S->>Y: stateful SABR media requests
-    S-->>P: audio and video segments
-    P->>B: append through Media Source Extensions
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/09-youtube-playback.svg-->
+</div>
 
 Der Browser erhält die SABR-URL des Anbieters nicht und spricht nicht mit Token.
 Server behält die zustandsbehaftete Sitzung beim Anbieter, die Formatauswahl, die

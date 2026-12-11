@@ -5,6 +5,10 @@ Daten-Volumes zu löschen. Bereiten Sie die Angaben für das Rollback **vor** je
 Aktualisierung vor; der Tag `latest` wandert weiter und taugt nicht als Referenz für
 ein Rollback.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/04-update-rollback.svg-->
+</div>
+
 ::: danger Löschen Sie nie die Volumes
 Führen Sie nicht `docker compose down -v` aus und entfernen Sie nicht die Volumes von
 PostgreSQL, Garage oder den Geheimnissen. Ein normales `docker compose down` behält

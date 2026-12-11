@@ -5,6 +5,10 @@ für sich ein, gibt ihm, was es braucht (eine Einstellung, ein Token), und der S
 Das Plugin handelt dann für sie bei einem externen Dienst, zum Beispiel um auf einer Statusseite zu zeigen, was sie
 schaut.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/06-account-plugins.svg-->
+</div>
+
 Die [Vorlage](https://github.com/TypeType-Video/TypeType-Plugin-Template) enthält ein vollständiges Beispiel: Bauen
 Sie es mit `--features account`. Diese Seite folgt ihm.
 

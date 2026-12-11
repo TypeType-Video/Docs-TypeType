@@ -4,6 +4,10 @@ Der tägliche Betrieb, sobald der Stack läuft.
 
 ## Aktualisieren {#updating}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/04-update-rollback.svg-->
+</div>
+
 Wenn Sie TypeType mit dem empfohlenen Installer installiert haben, führen Sie ihn
 erneut aus. Er aktualisiert die verwalteten Stack-Dateien, behält `.env`,
 Compose-Overrides und die Daten-Volumes, lädt die Images der Version, wartet auf die
@@ -164,6 +168,10 @@ oder die API sich falsch verhalten.
 ## Sicherungen {#backups}
 
 Zwei Speicher enthalten alles, was zählt: die Datenbank und der Objektspeicher.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/11-storage.svg-->
+</div>
 
 ### Datenbank {#database}
 

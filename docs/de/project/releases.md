@@ -17,6 +17,10 @@ ist auch Go-Server 1.21.0. Seine früheren Versionen hatten eigene Nummern, `0.0
 
 ## Entwicklungs-, Staging- und stabile Linie {#development-staging-and-stable-lines}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/de/12-releases.svg-->
+</div>
+
 | Linie | Branch | Image-Tags | Zweck |
 | --- | --- | --- | --- |
 | Entwicklung | `dev` | `typetype-beta:latest`, `typetype-beta:1.15.0-beta.N`, ... | Integration und Beta-Bereitstellung, kann kaputtgehen |
