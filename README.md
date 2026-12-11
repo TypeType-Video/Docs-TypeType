@@ -1,56 +1,40 @@
-<div align="center">
+<p align="center">
   <img src="assets/banner.svg" alt="TypeType" width="100%">
-</div>
+</p>
 
 You want to know the current position of TypeType about AI ? Go check [this](https://github.com/TypeType-Video/TypeType/blob/dev/AI_TRANSPARENCY.md).
 
+Want to chat with us? Go to [Discord](https://discord.gg/SqgqYRFJvW) or [Lemmy](https://blorp.lemmy.zip/home/c/TypeType@lemmy.zip), you're welcome there :)
+
 # TypeType Documentation
 
-This repository contains the user and self-hosting documentation for the TypeType ecosystem. The site is built with VitePress and published at [typetype-video.github.io/Docs-TypeType](https://typetype-video.github.io/Docs-TypeType/).
+Everything about TypeType in one place: how to use it, how to host it, and how to build on it.
 
-## Documentation sections
+**Read it at [typetype-video.github.io/Docs-TypeType](https://typetype-video.github.io/Docs-TypeType/)**, in English, Français, Deutsch, Español and 简体中文.
 
-| Section | Audience | Contents |
-| --- | --- | --- |
-| [User guide](https://typetype-video.github.io/Docs-TypeType/guide/) | People using a TypeType instance | Watching, search, accounts, libraries, settings, privacy, and content controls |
-| [Self-hosting](https://typetype-video.github.io/Docs-TypeType/self-hosting/introduction) | Instance operators | Installation, configuration, authentication, reverse proxy, updates, rollback, and troubleshooting |
-| [Project](https://typetype-video.github.io/Docs-TypeType/project/) | Contributors and integrators | Architecture, repository ownership, playback, releases, source references, and community acknowledgements |
+## Start here
 
-The [central TypeType repository](https://github.com/TypeType-Video/TypeType) owns the Docker Compose stack, installer, releases, and project issue tracker. This repository explains how those supported workflows are used.
+- **[Use TypeType](https://typetype-video.github.io/Docs-TypeType/guide/)**: watching, search, accounts, libraries, settings, privacy and content controls.
+- **[Host your instance](https://typetype-video.github.io/Docs-TypeType/self-hosting/introduction)**: install, configure, update and troubleshoot your own server.
+- **[Move to the Go server](https://typetype-video.github.io/Docs-TypeType/self-hosting/migrate-to-go)**: the Kotlin server no longer gets fixes and will be archived with the next release.
+- **[Add plugins](https://typetype-video.github.io/Docs-TypeType/self-hosting/plugins)**: extend an instance with new services and account plugins.
+- **[Build on TypeType](https://typetype-video.github.io/Docs-TypeType/developers/)**: local setup, server internals, API reference, apps and plugin guides.
+- **[Project](https://typetype-video.github.io/Docs-TypeType/project/)**: architecture, repositories, releases and community acknowledgements.
 
-## Development
+Found something wrong or missing? Open an issue in the [main TypeType repository](https://github.com/TypeType-Video/TypeType/issues).
 
-Requirements:
+## Run it locally
 
-- Bun
+You need [Bun](https://bun.sh).
 
 ```sh
 bun install
 bun run docs:dev
 ```
 
-The local documentation server starts at `http://localhost:5173`.
+The site opens at `http://localhost:5173`. Run `bun run docs:build` to check the production build.
 
-Build and preview the production site with:
-
-```sh
-bun run docs:build
-bun run docs:preview
-```
-
-## Project structure
-
-| Path | Contents |
-| --- | --- |
-| `docs/guide` | User-facing guides |
-| `docs/self-hosting` | Installation and operator guides |
-| `docs/project` | Architecture and contributor-facing project guides |
-| `docs/.vitepress/config.mts` | Navigation, sidebars, search, and site metadata |
-| `docs/.vitepress/theme` | TypeType documentation theme |
-| `docs/public` | Screenshots, images, and public site assets |
-| `assets` | README banner and repository widgets |
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing the documentation. Report inaccurate or missing documentation in the [central issue tracker](https://github.com/TypeType-Video/TypeType/issues). Community reports and discussions used as documentation sources are credited on the [acknowledgements page](https://typetype-video.github.io/Docs-TypeType/project/community).
+Pages live in `docs/`, with one folder per language (`docs/fr`, `docs/de`, `docs/es`, `docs/zh`). Navigation and sidebars are in `docs/.vitepress/config.mts`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing.
 
 ## License
 
