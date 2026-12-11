@@ -6,6 +6,10 @@ categorías y etiquetas de Twitch, ven directos, emisiones pasadas y clips, leen
 vincular su cuenta de Twitch. Las emisiones pasadas guardan su posición como cualquier otro vídeo. Twitch nunca
 ve su dirección IP, y su navegador nunca contacta con Twitch.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/10-twitch-live.svg-->
+</div>
+
 Una instancia sin él funciona exactamente igual que antes y no muestra ninguna sección de Twitch.
 
 ## Antes de empezar {#requirements}

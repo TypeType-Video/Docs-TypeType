@@ -28,17 +28,9 @@ autoalojado puede servir a algo más que la aplicación web.
 
 ## Cómo encajan {#how-they-fit-together}
 
-```mermaid
-flowchart TD
-    user([Browser / clients]) -->|HTTP| web[Web app<br/>nginx + SPA]
-    web -->|/api| server[API server]
-    web -->|MSE playback| player[Player package]
-    server --> pg[(postgres)]
-    server --> df[(dragonfly cache)]
-    server --> token[Token and browser service]
-    server --> dl[Downloader]
-    dl --> garage[(garage S3)]
-```
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/01-overview.svg-->
+</div>
 
 Solo la **aplicación web** tiene que ser accesible para tus usuarios. En producción
 pones un proxy inverso delante y la sirves por HTTPS, como se describe en

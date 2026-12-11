@@ -5,6 +5,10 @@ borrar sus volúmenes de datos. Prepara la información para revertir **antes** 
 actualización; la etiqueta `latest` avanza y no sirve como referencia para volver
 atrás.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/04-update-rollback.svg-->
+</div>
+
 ::: danger Nunca borres los volúmenes
 No ejecutes `docker compose down -v` ni elimines los volúmenes de PostgreSQL, Garage o
 secretos. Un `docker compose down` normal los conserva.

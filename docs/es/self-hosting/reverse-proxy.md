@@ -5,6 +5,10 @@ en tu propio dominio. Solo expones el contenedor **web** (`HOST_PORT_WEB`, `8082
 defecto); este ya redirige `/api/` al servidor internamente, incluidas las
 actualizaciones a WebSocket, los medios SABR, las descargas y las subidas grandes.
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/03-reverse-proxy.svg-->
+</div>
+
 ## Antes de empezar {#before-you-start}
 
 1. Apunta un registro DNS (por ejemplo `watch.example.com`) a tu servidor.

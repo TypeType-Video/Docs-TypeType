@@ -27,3 +27,7 @@ confirmar primero.
 Tu cuenta contiene tus suscripciones, listas de reproducción, historial, ver más
 tarde, favoritos, y configuración, nada más, y todo en la instancia que tú (o tu
 administrador) gestionáis. Nada se comparte con terceros.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/07-privacy.svg-->
+</div>
