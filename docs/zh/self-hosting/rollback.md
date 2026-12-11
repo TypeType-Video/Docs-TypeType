@@ -2,6 +2,10 @@
 
 TypeType 可以回到之前运行的应用镜像，而不必删除它的数据卷。请在每次更新**之前**准备好回滚所需的信息；`latest` 标签会不断前移，不能用作回滚的依据。
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/04-update-rollback.svg-->
+</div>
+
 ::: danger 绝不要删除数据卷
 不要运行 `docker compose down -v`，也不要删除 PostgreSQL、Garage 或密钥的卷。普通的 `docker compose down` 会保留它们。
 :::

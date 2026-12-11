@@ -4,6 +4,10 @@
 
 ## 更新 {#updating}
 
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/04-update-rollback.svg-->
+</div>
+
 如果你是用推荐的安装脚本安装的 TypeType，再运行它一次即可。它会更新自己管理的部署文件，保留 `.env`、Compose 覆盖文件和数据卷，拉取发布版镜像，等待各个服务就绪，检查各组件的版本，并配置新增的 Garage 资源：
 
 ```sh
@@ -119,6 +123,10 @@ docker compose logs                         # 全部
 ## 备份 {#backups}
 
 所有重要的东西都在两个地方：数据库和对象存储。
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/zh/11-storage.svg-->
+</div>
 
 ### 数据库 {#database}
 
