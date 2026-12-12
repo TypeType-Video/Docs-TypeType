@@ -15,6 +15,9 @@ El servidor Go (`typetype-server-go`) también lleva la versión de TypeType des
 1.21.0 es también el servidor Go 1.21.0. Sus versiones anteriores tenían sus propios números, de
 `0.0.1` a `0.0.4`.
 
+El servicio de recomendaciones opcional (`typetype-signals`) sigue la versión de TypeType desde
+1.23.0, versiones candidatas incluidas.
+
 ## Líneas de desarrollo, staging y estable {#development-staging-and-stable-lines}
 
 <div class="tt-diagram" tabindex="0">
@@ -27,8 +30,8 @@ El servidor Go (`typetype-server-go`) también lleva la versión de TypeType des
 | Staging | `staging` | `typetype:1.16.0-rc.N`, `typetype:rc`, ... | Versiones candidatas de la próxima versión |
 | Estable | `main` | `typetype:1.16.0`, `typetype:latest`, ... | Stack autoalojado publicado |
 
-Las mismas etiquetas existen para `typetype-server`, `typetype-server-go`, `typetype-token` y
-`typetype-downloader`, todas bajo `ghcr.io/typetype-video/`. Una imagen beta lleva el
+Las mismas etiquetas existen para `typetype-server`, `typetype-server-go`, `typetype-token`,
+`typetype-downloader` y `typetype-signals`, todas bajo `ghcr.io/typetype-video/`. Una imagen beta lleva el
 número de la última versión y su número de compilación: `1.15.0-beta.N` es una
 compilación hecha después de la 1.15.0.
 

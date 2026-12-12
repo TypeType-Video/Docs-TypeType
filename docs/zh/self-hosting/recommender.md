@@ -1,8 +1,4 @@
-# 推荐服务（实验性）
-
-::: warning 实验性功能
-推荐服务处于 0.0.1 版本。它的算法、设置和资源需求在各次更新之间仍可能变化。
-:::
+# 推荐服务
 
 推荐服务是可选的，以 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) 的名称发布。它让每位用户用自己选择并调整的算法来生成首页。用户能得到什么，请见[选择你的算法](/zh/guide/algorithm)。
 
@@ -50,15 +46,15 @@ STACK_DIR=~/typetype-stack
    不加 `--recommender` 时，安装脚本会询问；如果你直接按回车，答案为否：
 
    ```text
-   [install] Optional: the recommender (experimental) lets each user pick the algorithm of their home page.
+   [install] Optional: the recommender lets each user pick the algorithm of their home page.
    [install] It needs about 2 GB of memory and 1 GB of disk, and downloads a language model on first start.
-   Add the experimental recommender? [y/N]:
+   Add the recommender? [y/N]:
    ```
 
 2. 安装脚本确认这一选择，然后在启动任何东西之前再问一次：
 
    ```text
-   [install] Recommender (experimental) added to the stack.
+   [install] Recommender added to the stack.
    [install] Validating the resolved Compose stack...
    Proceed with Docker pull + startup in <你的部署目录>? [y/N]:
    ```
@@ -244,7 +240,7 @@ cd "$STACK_DIR"
    ```
 
    ```json
-   {"service":"recommender","version":"0.0.1","revision":"...","shortRevision":"...","buildTime":"..."}
+   {"service":"recommender","version":"1.23.0","revision":"...","shortRevision":"...","buildTime":"..."}
    ```
 
    如果返回为空或报错，说明 Server 看不到这个服务：见[故障排查](#troubleshooting)。
@@ -258,12 +254,12 @@ cd "$STACK_DIR"
    返回内容中包含：
 
    ```json
-   "recommender":{"installed":true,"enabled":true,"experimental":true}
+   "recommender":{"installed":true,"enabled":true,"experimental":false}
    ```
 
    只要 Server 知道这个服务，`installed` 就为真。`enabled` 是实例级的开关，下一节会说明。
 
-5. 在网页应用中，**设置**，然后 **关于**，会显示一行 **算法**，版本为 `0.0.1`。
+5. 在网页应用中，**设置**，然后 **关于**，会显示一行 **算法**，版本为 `1.23.0`。
 
 ## 开启 {#enable}
 
@@ -271,7 +267,7 @@ cd "$STACK_DIR"
 
 1. 以管理员身份登录并打开管理控制台。
 2. 打开 **推荐服务** 一节。
-3. 开启 **提供实验性首页**。如果 `.env` 中有 `RECOMMENDER_ENABLED=true`，它已经是开启的。
+3. 开启 **提供算法首页**。如果 `.env` 中有 `RECOMMENDER_ENABLED=true`，它已经是开启的。
 4. 重新加载网页应用：菜单中会出现 **算法**。
 
 然后用你自己的账号试一下：
@@ -287,7 +283,7 @@ cd "$STACK_DIR"
 
 | 控件 | 作用 |
 | --- | --- |
-| **提供实验性首页** | 关闭时，所有人保持标准首页，算法页面消失。开启时，由每位用户自己选择是否开启。 |
+| **提供算法首页** | 关闭时，所有人保持标准首页，算法页面消失。开启时，由每位用户自己选择是否开启。 |
 | **默认对所有人开启** | 默认关闭。开启后，每位用户立即获得算法首页，并且可以把它关掉。 |
 | **提供的算法** | 用户可以选择哪些算法。一个都不选表示全部提供。 |
 | **预选算法** | 用户在自己选择之前使用的算法。**由服务自行选择** 遵循 `RECOMMENDER_DEFAULT_ALGORITHM`。 |
@@ -457,7 +453,7 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 | `no such service: typetype-recommender` | 命令只写了 `docker-compose.yml` | 加上 `-f docker-compose.recommender.yml`。 |
 | 容器被杀掉并重启，`docker inspect` 中显示 `OOMKilled` | 它达到了 `RECOMMENDER_MEMORY_LIMIT` | 调高上限，或者保持[内存与速度的取舍](#memory)中的默认值。 |
 | `/version/recommender` 没有任何返回 | Server 没有带着服务的文件重新创建，或者缺少共享密钥 | 重新执行[C. 手动操作](#manual)中第 3 步和第 4 步的两条命令。 |
-| 菜单中没有 **算法** | 实例没有提供该功能 | 管理控制台，**推荐服务**，**提供实验性首页**；然后重新加载页面。 |
+| 菜单中没有 **算法** | 实例没有提供该功能 | 管理控制台，**推荐服务**，**提供算法首页**；然后重新加载页面。 |
 | 首页仍然是标准首页 | 页面没有及时准备好，或者账号没有数据 | 几秒钟后重新加载。管理控制台中的 **退回标准首页的次数** 统计了这种情况发生的次数。 |
 | **服务状态** 显示 **无响应** | 服务已停止或仍在启动 | 按上面的方法检查它的状态和日志。在此期间，首页都是标准首页。 |
 

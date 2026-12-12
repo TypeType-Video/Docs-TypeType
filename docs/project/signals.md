@@ -1,10 +1,5 @@
 # Signals, the recommender
 
-::: warning Experimental
-Signals is at version 0.0.1. Its contract with Server and its algorithms can still
-change.
-:::
-
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) is the optional
 service that holds the home page algorithms. This page explains how it fits with
 Server and how an algorithm is written. For what users see, read

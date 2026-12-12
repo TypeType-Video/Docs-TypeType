@@ -52,7 +52,7 @@ export default defineConfig({
                             text: "Après l'installation",
                             items: [
                                 { text: "Importer vos données", link: "/fr/self-hosting/importing-data" },
-                                { text: "Service de recommandations (expérimental)", link: "/fr/self-hosting/recommender" },
+                                { text: "Service de recommandations", link: "/fr/self-hosting/recommender" },
                                 { text: "Twitch (optionnel)", link: "/fr/self-hosting/twitch" },
                                 { text: "Serveur Go (bêta)", link: "/fr/self-hosting/go-server" },
                                 { text: "Migrer vers le serveur Go", link: "/fr/self-hosting/migrate-to-go" },
@@ -208,7 +208,7 @@ export default defineConfig({
                             text: "Nach der Einrichtung",
                             items: [
                                 { text: "Ihre Daten importieren", link: "/de/self-hosting/importing-data" },
-                                { text: "Empfehlungsdienst (experimentell)", link: "/de/self-hosting/recommender" },
+                                { text: "Empfehlungsdienst", link: "/de/self-hosting/recommender" },
                                 { text: "Twitch (optional)", link: "/de/self-hosting/twitch" },
                                 { text: "Go-Server (Beta)", link: "/de/self-hosting/go-server" },
                                 { text: "Zum Go-Server wechseln", link: "/de/self-hosting/migrate-to-go" },
@@ -364,7 +364,7 @@ export default defineConfig({
                             text: "安装之后",
                             items: [
                                 { text: "导入你的数据", link: "/zh/self-hosting/importing-data" },
-                                { text: "推荐服务（实验性）", link: "/zh/self-hosting/recommender" },
+                                { text: "推荐服务", link: "/zh/self-hosting/recommender" },
                                 { text: "Twitch（可选）", link: "/zh/self-hosting/twitch" },
                                 { text: "Go 服务器（测试版）", link: "/zh/self-hosting/go-server" },
                                 { text: "插件", link: "/zh/self-hosting/plugins" },
@@ -512,7 +512,7 @@ export default defineConfig({
                             text: "Después de instalar",
                             items: [
                                 { text: "Importar tus datos", link: "/es/self-hosting/importing-data" },
-                                { text: "Servicio de recomendaciones (experimental)", link: "/es/self-hosting/recommender" },
+                                { text: "Servicio de recomendaciones", link: "/es/self-hosting/recommender" },
                                 { text: "Twitch (opcional)", link: "/es/self-hosting/twitch" },
                                 { text: "Servidor Go (beta)", link: "/es/self-hosting/go-server" },
                                 { text: "Migrar al servidor Go", link: "/es/self-hosting/migrate-to-go" },
@@ -699,7 +699,7 @@ export default defineConfig({
                     text: "After setup",
                     items: [
                         { text: "Importing your data", link: "/self-hosting/importing-data" },
-                        { text: "Recommender (experimental)", link: "/self-hosting/recommender" },
+                        { text: "Recommender", link: "/self-hosting/recommender" },
                         { text: "Twitch (optional)", link: "/self-hosting/twitch" },
                         { text: "Go server (beta)", link: "/self-hosting/go-server" },
                         { text: "Migrate to the Go server", link: "/self-hosting/migrate-to-go" },

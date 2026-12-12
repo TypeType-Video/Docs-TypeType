@@ -8114,6 +8114,8 @@ components:
           description: True when installed and the administrator switched it on for the instance.
         experimental:
           type: boolean
+          deprecated: true
+          description: Always false since 1.23.0, kept for older apps.
     RecommenderDataCategory:
       type: object
       required:

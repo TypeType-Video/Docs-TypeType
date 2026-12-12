@@ -1,9 +1,4 @@
-# Servicio de recomendaciones (experimental)
-
-::: warning Experimental
-El servicio de recomendaciones está en la versión 0.0.1. Sus algoritmos, sus ajustes y
-los recursos que necesita todavía pueden cambiar entre actualizaciones.
-:::
+# Servicio de recomendaciones
 
 El servicio de recomendaciones es opcional. Se publica con el nombre
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals). Permite que
@@ -70,15 +65,15 @@ Elige una de las tres formas siguientes.
    Intro:
 
    ```text
-   [install] Optional: the recommender (experimental) lets each user pick the algorithm of their home page.
+   [install] Optional: the recommender lets each user pick the algorithm of their home page.
    [install] It needs about 2 GB of memory and 1 GB of disk, and downloads a language model on first start.
-   Add the experimental recommender? [y/N]:
+   Add the recommender? [y/N]:
    ```
 
 2. El instalador confirma la elección y pregunta antes de arrancar nada:
 
    ```text
-   [install] Recommender (experimental) added to the stack.
+   [install] Recommender added to the stack.
    [install] Validating the resolved Compose stack...
    Proceed with Docker pull + startup in <tu directorio de la pila>? [y/N]:
    ```
@@ -286,7 +281,7 @@ cd "$STACK_DIR"
    ```
 
    ```json
-   {"service":"recommender","version":"0.0.1","revision":"...","shortRevision":"...","buildTime":"..."}
+   {"service":"recommender","version":"1.23.0","revision":"...","shortRevision":"...","buildTime":"..."}
    ```
 
    Una respuesta vacía o un error significa que Server no ve el servicio: consulta
@@ -301,14 +296,14 @@ cd "$STACK_DIR"
    La respuesta contiene:
 
    ```json
-   "recommender":{"installed":true,"enabled":true,"experimental":true}
+   "recommender":{"installed":true,"enabled":true,"experimental":false}
    ```
 
    `installed` es verdadero en cuanto Server conoce el servicio. `enabled` es el
    interruptor de la instancia, descrito a continuación.
 
 5. En la aplicación web, **Settings** y después **About** muestra una línea
-   **Algorithm** con la versión `0.0.1`.
+   **Algorithm** con la versión `1.23.0`.
 
 ## Activarlo {#enable}
 
@@ -316,7 +311,7 @@ Instalar el servicio no muestra nada a los usuarios hasta que la instancia lo of
 
 1. Inicia sesión como administrador y abre la consola de administración.
 2. Abre la sección **Recommender**.
-3. Activa **Offer the experimental home page**. Ya está activado si `.env` contiene
+3. Activa **Offer the home page by algorithm**. Ya está activado si `.env` contiene
    `RECOMMENDER_ENABLED=true`.
 4. Recarga la aplicación web: **Algorithm** aparece en el menú.
 
@@ -337,7 +332,7 @@ un administrador:
 
 | Control | Efecto |
 | --- | --- |
-| **Offer the experimental home page** | Desactivado, todos conservan la página de inicio habitual y la página Algorithm desaparece. Activado, cada usuario elige activarlo. |
+| **Offer the home page by algorithm** | Desactivado, todos conservan la página de inicio habitual y la página Algorithm desaparece. Activado, cada usuario elige activarlo. |
 | **On for everyone by default** | Desactivado por defecto. Activado, cada usuario obtiene de inmediato la página de inicio por algoritmo y puede desactivarla. |
 | **Algorithms offered** | Los algoritmos que los usuarios pueden elegir. Ninguno marcado significa todos. |
 | **Preselected algorithm** | El que tiene un usuario antes de elegir. **The service's own choice** sigue `RECOMMENDER_DEFAULT_ALGORITHM`. |
@@ -535,7 +530,7 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 | `no such service: typetype-recommender` | El comando solo nombra `docker-compose.yml` | Añade `-f docker-compose.recommender.yml`. |
 | El contenedor muere y se reinicia, `OOMKilled` en `docker inspect` | Alcanzó `RECOMMENDER_MEMORY_LIMIT` | Sube el límite, o conserva los valores por defecto de [Memoria frente a velocidad](#memory). |
 | `/version/recommender` no responde nada | Server no se volvió a crear con el archivo del servicio, o falta el secreto compartido | Repite los dos comandos de [C. A mano](#manual), pasos 3 y 4. |
-| **Algorithm** no está en el menú | La instancia no lo ofrece | Consola de administración, **Recommender**, **Offer the experimental home page**; después recarga la página. |
+| **Algorithm** no está en el menú | La instancia no lo ofrece | Consola de administración, **Recommender**, **Offer the home page by algorithm**; después recarga la página. |
 | La página de inicio sigue siendo la habitual | La página no estuvo lista a tiempo, o la cuenta no tiene datos | Recarga pasados unos segundos. En la consola de administración, **Returns to the standard home page** cuenta cuántas veces ocurre. |
 | **State of the service** dice **Not answering** | El servicio está parado o todavía arranca | Comprueba su estado y su registro como arriba. Mientras tanto, las páginas de inicio son las habituales. |
 

@@ -1,9 +1,8 @@
 # Elegir tu algoritmo
 
-::: warning Experimental
-Los algoritmos descritos aquí están en la versión 0.0.1. Lo que muestran, sus ajustes
-y sus nombres todavía pueden cambiar. La página solo existe en una instancia cuyo
-administrador instaló el servicio de recomendaciones y lo activó.
+::: info Dónde encontrarla
+Esta página solo existe en una instancia cuyo administrador instaló el servicio de
+recomendaciones y lo activó.
 :::
 
 TypeType puede construir tu página de inicio con un algoritmo que eliges, que puedes
@@ -65,6 +64,10 @@ En la guía, cada algoritmo lleva tres medidores, de ninguno a alto:
 Todos los algoritmos leen además lo que marcaste **Not for me**, para descartarlo, y
 todos menos Subscriptions leen lo que se mostró hace poco en tu página de inicio, para
 no repetirlo.
+
+Un «No me gusta» también cuenta. El vídeo no vuelve nunca, y la familia Signals deja
+menos espacio a su creador y a los vídeos del mismo tema. Discovery muestra a ese creador
+al final. Quítalo y todo vuelve a ser como antes.
 
 Un algoritmo solo recibe los datos que anuncia en **Data used**. El que no lee tu
 historial nunca lo recibe.

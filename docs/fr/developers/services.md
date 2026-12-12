@@ -33,8 +33,8 @@ Son `docker compose up -d --build` le lance avec sa base et son stockage pour tr
 
 ## Recommender {#recommender}
 
-[TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) est un service Python optionnel et
-expérimental qui ordonne la page d'accueil. Le serveur lui envoie ce qu'il faut pour une page et garde toutes les
+[TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) est un service Python optionnel
+qui ordonne la page d'accueil. Le serveur lui envoie ce qu'il faut pour une page et garde toutes les
 décisions sur les données : il récupère les vidéos et applique les blocages et les filtres familiaux à ce qui revient.
 Le recommender choisit seulement l'ordre et les rangées, et explique chaque rangée.
 

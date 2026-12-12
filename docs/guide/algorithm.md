@@ -1,9 +1,8 @@
 # Choosing your algorithm
 
-::: warning Experimental
-The algorithms described here are at version 0.0.1. What they show, their settings and
-their names can still change. The page exists only on an instance whose operator
-installed the recommender and switched it on.
+::: info Where to find it
+This page exists only on an instance whose operator installed the recommender and switched
+it on.
 :::
 
 TypeType can build your home page with an algorithm you pick, read and tune. It says
@@ -58,6 +57,10 @@ In the guide, each algorithm carries three meters, from none to high:
 Every algorithm also reads what you marked **Not for me**, to leave it out, and all
 but Subscriptions read what was shown on your home page lately, to avoid repeating
 it.
+
+A dislike counts too. The video never comes back, and the Signals family gives less room
+to its creator and to videos on the same subject. Discovery shows that creator last.
+Remove the dislike and everything goes back to how it was.
 
 An algorithm is only ever given the data it lists under **Data used**. One that does
 not read your history never receives it.

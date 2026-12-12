@@ -157,7 +157,7 @@ Le dépôt est sous licence MIT.
 
 ## Signals {#signals}
 
-TypeType-Signals est le service de recommandations optionnel : un service Python qui contient les algorithmes d'accueil et rien d'autre. Server l'appelle, récupère les vidéos qu'il demande et filtre ce qui revient. Il est expérimental.
+TypeType-Signals est le service de recommandations optionnel : un service Python qui contient les algorithmes d'accueil et rien d'autre. Server l'appelle, récupère les vidéos qu'il demande et filtre ce qui revient.
 
 ```sh
 docker compose up -d --build

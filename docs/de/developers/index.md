@@ -19,7 +19,7 @@ wer Videos schaut, im [Benutzerhandbuch](/de/guide/).
 | iOS-App | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | iPhone- und iPad-Client |
 | tvOS-App | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Apple-TV-Client |
 | Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Download-Jobs, Muxing, Speicher |
-| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Optionale Sortierung der Startseite, experimentell |
+| Recommender | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Python | Optionale Sortierung der Startseite |
 | Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Forschung | Studien für die Empfehlungen, kein Dienst |
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Die Compose-Dateien, der Installer und das Release-Skript |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML-Index | Die Liste der Plugins, die ein Server installieren kann |

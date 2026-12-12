@@ -64,7 +64,7 @@ puede llegar al `127.0.0.1` de su ordenador. El emulador de Android llega a él 
 | --- | --- | --- |
 | Downloader | Las descargas | [Downloader](/es/developers/services#downloader) |
 | Live | Twitch | [Live y Token](/es/developers/live-and-token#live) |
-| Recommender | Las recomendaciones experimentales | [Recommender](/es/developers/services#recommender) |
+| Recommender | Las recomendaciones | [Recommender](/es/developers/services#recommender) |
 
 ## Limpiar {#clean-up}
 

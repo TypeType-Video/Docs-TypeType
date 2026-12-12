@@ -1,9 +1,8 @@
 # Den eigenen Algorithmus wählen
 
-::: warning Experimentell
-Die hier beschriebenen Algorithmen haben die Version 0.0.1. Was sie anzeigen, ihre
-Einstellungen und ihre Namen können sich noch ändern. Die Seite gibt es nur auf einer
-Instanz, deren Betreiber den Empfehlungsdienst installiert und eingeschaltet hat.
+::: info Wo sie zu finden ist
+Diese Seite gibt es nur auf einer Instanz, deren Betreiber den Empfehlungsdienst
+installiert und eingeschaltet hat.
 :::
 
 TypeType kann Ihre Startseite mit einem Algorithmus aufbauen, den Sie auswählen, lesen
@@ -63,6 +62,10 @@ Im Leitfaden trägt jeder Algorithmus drei Anzeigen, von keine bis hoch:
 Jeder Algorithmus liest außerdem, was Sie mit **Nichts für mich** markiert haben, um
 es wegzulassen, und alle außer Subscriptions lesen, was zuletzt auf Ihrer Startseite
 gezeigt wurde, um es nicht zu wiederholen.
+
+Auch ein „Mag ich nicht“ zählt. Das Video kommt nie wieder, und die Signals-Familie gibt
+seinem Ersteller und Videos zum selben Thema weniger Platz. Discovery zeigt diesen
+Ersteller zuletzt. Nehmen Sie es zurück, ist alles wieder wie zuvor.
 
 Ein Algorithmus erhält nur die Daten, die er unter **Genutzte Daten** angibt. Einer,
 der Ihren Verlauf nicht liest, bekommt ihn nie.

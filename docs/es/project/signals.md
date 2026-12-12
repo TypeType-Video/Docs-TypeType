@@ -1,10 +1,5 @@
 # Signals, el servicio de recomendaciones
 
-::: warning Experimental
-Signals está en la versión 0.0.1. Su contrato con Server y sus algoritmos todavía
-pueden cambiar.
-:::
-
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) es el servicio opcional que contiene los algoritmos de la
 página de inicio. Esta página explica cómo encaja con Server y cómo se escribe un
 algoritmo. Para lo que ven los usuarios, lee

@@ -66,7 +66,7 @@ ein Telefon erreicht `127.0.0.1` Ihres Computers nicht. Der Android-Emulator err
 | --- | --- | --- |
 | Downloader | Downloads | [Downloader](/de/developers/services#downloader) |
 | Live | Twitch | [Live und Token](/de/developers/live-and-token#live) |
-| Recommender | Die experimentellen Empfehlungen | [Recommender](/de/developers/services#recommender) |
+| Recommender | Die Empfehlungen | [Recommender](/de/developers/services#recommender) |
 
 ## Aufräumen {#clean-up}
 

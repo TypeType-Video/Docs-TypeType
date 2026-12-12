@@ -186,7 +186,7 @@ The repository is MIT licensed.
 
 TypeType-Signals is the optional recommender: a Python service that holds the home
 page algorithms and nothing else. Server calls it, fetches the videos it asks for and
-filters what comes back. It is experimental.
+filters what comes back.
 
 ```sh
 docker compose up -d --build

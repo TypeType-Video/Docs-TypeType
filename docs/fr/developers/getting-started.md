@@ -65,7 +65,7 @@ Donnez à une application l'adresse de votre machine sur le réseau local, comme
 | --- | --- | --- |
 | Downloader | Les téléchargements | [Downloader](/fr/developers/services#downloader) |
 | Live | Twitch | [Live et Token](/fr/developers/live-and-token#live) |
-| Recommender | Les recommandations expérimentales | [Recommender](/fr/developers/services#recommender) |
+| Recommender | Les recommandations | [Recommender](/fr/developers/services#recommender) |
 
 ## Nettoyer {#clean-up}
 

@@ -19,7 +19,7 @@ plugins. Operators who run an instance want [Self-hosting](/self-hosting/introdu
 | iOS app | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | iPhone and iPad client |
 | tvOS app | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Apple TV client |
 | Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Download jobs, muxing, storage |
-| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Optional home page ordering, experimental |
+| Recommender | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Python | Optional home page ordering |
 | Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Research | Studies for the recommendations, not a service |
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | The Compose files, the installer and the release script |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML index | The list of plugins a server can install |

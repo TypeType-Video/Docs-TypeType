@@ -157,7 +157,7 @@ bun run build
 
 ## Signals {#signals}
 
-TypeType-Signals 是可选的推荐服务：一个只包含首页算法、别无他物的 Python 服务。Server 调用它，取回它要求的视频，并过滤返回的结果。它是实验性的。
+TypeType-Signals 是可选的推荐服务：一个只包含首页算法、别无他物的 Python 服务。Server 调用它，取回它要求的视频，并过滤返回的结果。
 
 ```sh
 docker compose up -d --build
