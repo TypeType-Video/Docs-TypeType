@@ -367,6 +367,7 @@ export default defineConfig({
                                 { text: "推荐服务", link: "/zh/self-hosting/recommender" },
                                 { text: "Twitch（可选）", link: "/zh/self-hosting/twitch" },
                                 { text: "Go 服务器", link: "/zh/self-hosting/go-server" },
+                                { text: "迁移到 Go 服务器", link: "/zh/self-hosting/migrate-to-go" },
                                 { text: "插件", link: "/zh/self-hosting/plugins" },
                             ],
                         },
