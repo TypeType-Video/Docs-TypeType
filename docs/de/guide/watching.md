@@ -54,6 +54,26 @@ der Zeitleiste angezeigt und können automatisch **übersprungen oder nur markie
 werden. Sie bestimmen das Verhalten und welche Kategorien zählen, siehe
 [Einstellungen](./settings#sponsorblock).
 
+### Ein Segment hinzufügen oder abstimmen {#sponsorblock-contribute}
+
+Ab 1.23.0 können Sie angemeldet über die Schaltfläche **SponsorBlock** unter einem YouTube-Video mitmachen:
+
+- **Segment hinzufügen**: Legen Sie **Start** und **Ende** von Hand oder mit **Jetzt** fest, prüfen Sie es mit
+  **Vorschau**, wählen Sie eine Kategorie und senden Sie es ab.
+- Sagen Sie **Dieses Segment stimmt** oder **Dieses Segment stimmt nicht** zu einem Segment von jemand anderem.
+
+Was Sie senden, geht direkt von Ihrem Browser an [SponsorBlock](https://sponsor.ajay.app), ein öffentliches Projekt, und
+alle, die es nutzen, sehen das Ergebnis. Es ist mit einer privaten ID für Ihr Konto signiert. Wenn Sie schon die
+offizielle Erweiterung nutzen, fügen Sie deren ID unter **Private SponsorBlock-ID** in den
+[Einstellungen](./settings#sponsorblock) ein, um Ihren Verlauf zu behalten.
+
+## Mag ich, Mag ich nicht und Kommentare {#reactions}
+
+**Mag ich** fügt ein Video Ihren gemochten Videos hinzu. **Mag ich nicht** sorgt für weniger davon, siehe
+[wie das zählt](./algorithm). Beides bleibt auf Ihrer Instanz, YouTube bekommt es nie.
+
+Ab 1.23.0 zeigt **Übersetzen** unter einem fremdsprachigen Kommentar ihn in Ihrer Sprache.
+
 ## Tastenkürzel {#keyboard-shortcuts}
 
 Die üblichen Player-Tasten sind verfügbar:
@@ -96,11 +116,17 @@ ausgelastet. Neuer Versuch…** und versucht es nach der vom Server genannten
 Wartezeit erneut. Bleibt der Dienst nicht verfügbar, bittet die Meldung Sie, es
 gleich noch einmal zu versuchen.
 
+Ab 1.23.0 sagt der Player, wenn YouTube den Server blockiert. **YouTube blockiert diesen Server. Wechsel zu einer anderen
+Verbindung...** heißt, dass Sie warten können: Das Video startet von selbst. **YouTube blockiert diesen Server gerade.
+Versuche es später erneut.** heißt, dass der Server keine andere Verbindung hat.
+
 ## Livestreams {#livestreams}
 
 YouTube-Livestreams nutzen den nativen SABR-Player von TypeType. Der Player folgt
 automatisch der Live-Kante, puffert bei kurzen Netzunterbrechungen weiter voraus und
 erlaubt das Spulen innerhalb des DVR-Fensters, wenn der Stream eines bietet.
+
+Ab 1.23.0 läuft ein Livestream mit bis zu 2160p, wenn YouTube es anbietet, und Sie können über die Zeitleiste zurückspulen.
 
 ## Eingebetteter Player {#embedded-player}
 

@@ -26,7 +26,9 @@ confirmar primero.
 
 Tu cuenta contiene tus suscripciones, listas de reproducción, historial, ver más
 tarde, favoritos, y configuración, nada más, y todo en la instancia que tú (o tu
-administrador) gestionáis. Nada se comparte con terceros.
+administrador) gestionáis. Nada se comparte con terceros, con una excepción que inicias tú: un
+segmento o un voto de [SponsorBlock](./watching#sponsorblock-contribute) va de tu navegador a ese proyecto público, que ve
+tu dirección IP, la dirección de tu instancia y el vídeo.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/es/07-privacy.svg-->

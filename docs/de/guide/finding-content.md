@@ -20,6 +20,8 @@ Weiterschauen. Was dort erscheint, können Sie in
 ausblenden, und Sie können eine andere Standard-Startseite wählen, wenn Sie lieber
 direkt bei den Abonnements landen.
 
+Ab 1.23.0 nimmt **Aus „Ansehen fortsetzen“ entfernen** im Menü eines Videos es aus dieser Reihe. Im Verlauf bleibt es.
+
 ![Der Start-Feed](/screenshot-home.png)
 
 ## Kanäle {#channels}

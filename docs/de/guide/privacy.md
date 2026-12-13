@@ -27,7 +27,9 @@ die App vorher nach einer Bestätigung.
 
 Ihr Konto enthält Ihre Abonnements, Wiedergabelisten, Ihren Verlauf, Später ansehen,
 Favoriten und Einstellungen, nicht mehr, und alles auf der Instanz, die Sie (oder Ihr
-Administrator) betreiben. Nichts wird mit Dritten geteilt.
+Administrator) betreiben. Nichts wird mit Dritten geteilt, mit einer Ausnahme, die Sie selbst
+auslösen: Ein Segment oder eine Stimme für [SponsorBlock](./watching#sponsorblock-contribute) geht von Ihrem Browser an
+dieses öffentliche Projekt, das Ihre IP-Adresse, die Adresse Ihrer Instanz und das Video sieht.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/de/07-privacy.svg-->

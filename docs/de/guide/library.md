@@ -14,6 +14,12 @@ einem Ort. Sie können Abonnements in [Einstellungen](./settings#what-you-see) z
 Ihrer Standard-Startseite machen und unter
 [Datenschutz und Blockieren](./privacy) alle Abonnements auf einmal beenden.
 
+Ab 1.23.0 können Sie auch Dinge aus diesem Feed nehmen, ohne ein Abo zu beenden:
+
+- **In Abonnements ausblenden** im Menü eines Videos entfernt dieses Video.
+- **In Alle Abonnements ausblenden** im Menü einer Abo-Gruppe hält ihre Kanäle aus dem Hauptfeed heraus. In ihrer Gruppe
+  bleiben sie. **In Alle Abonnements anzeigen** holt sie zurück.
+
 Geplante Streams folgen ihrer geplanten Zeit. Ein Stream, der von geplant auf live
 wechselt, wird einmal nach oben geholt, wenn dieser Wechsel zum ersten Mal beobachtet
 wird, und kehrt dann an seinen chronologischen Platz zurück, sobald neuere Uploads

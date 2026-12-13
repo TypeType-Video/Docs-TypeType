@@ -63,3 +63,9 @@ L'onglet **BiliBili** en haut de la même page connecte un compte BiliBili.
 Depuis votre profil, vous gérez les détails de votre compte. Les administrateurs
 disposent aussi d'une zone **Admin** pour examiner les signalements de bugs et gérer
 l'instance.
+
+## Comptes suspendus {#suspended}
+
+Un administrateur peut **Suspendre** un compte. À partir de la 1.23.0, cela déconnecte partout le compte et ses profils,
+et refuse les nouvelles connexions avec **Ce compte est suspendu. Contactez l'administrateur de cette instance.** Rien
+n'est supprimé : **Réactiver** rend le compte tel qu'il était.

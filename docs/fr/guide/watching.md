@@ -55,6 +55,26 @@ sur la barre de défilement et peuvent être **passés automatiquement ou simple
 marqués**. Vous décidez du comportement et des catégories concernées, voir les
 [Paramètres](./settings#sponsorblock).
 
+### Ajouter un segment ou voter {#sponsorblock-contribute}
+
+À partir de la 1.23.0, une fois connecté, le bouton **SponsorBlock** sous une vidéo YouTube vous permet de participer :
+
+- **Ajouter un segment** : réglez **Début** et **Fin** à la main ou avec **Maintenant**, vérifiez avec **Aperçu**,
+  choisissez une catégorie, puis envoyez.
+- Dites **Ce segment est correct** ou **Ce segment est incorrect** pour un segment ajouté par quelqu'un d'autre.
+
+Ce que vous envoyez part directement de votre navigateur vers [SponsorBlock](https://sponsor.ajay.app), un projet public,
+et tous ceux qui l'utilisent voient le résultat. C'est signé avec un identifiant privé unique pour votre compte. Si vous
+utilisez déjà l'extension officielle, collez son identifiant dans **Identifiant privé SponsorBlock**, dans les
+[Paramètres](./settings#sponsorblock), pour garder votre historique.
+
+## J'aime, je n'aime pas et commentaires {#reactions}
+
+**J'aime** ajoute une vidéo à vos vidéos aimées. **Je n'aime pas** demande moins de vidéos de ce genre : voir
+[comment cela compte](./algorithm). Les deux restent sur votre instance, YouTube ne les reçoit jamais.
+
+À partir de la 1.23.0, **Traduire** sous un commentaire dans une autre langue l'affiche dans la vôtre.
+
 ## Raccourcis clavier {#keyboard-shortcuts}
 
 Les touches standard du lecteur sont disponibles :
@@ -96,12 +116,19 @@ Si YouTube limite l'instance, le lecteur affiche **Le service vidéo est saturé
 Nouvelle tentative…** et réessaie après le délai demandé par le serveur. Si le
 service reste indisponible, le message vous invite à réessayer dans un instant.
 
+À partir de la 1.23.0, quand YouTube bloque le serveur, le lecteur le dit. **YouTube bloque ce serveur. Passage à une
+autre connexion...** veut dire que vous pouvez attendre : la vidéo démarre toute seule. **YouTube bloque ce serveur en ce
+moment. Réessayez plus tard.** veut dire que le serveur n'a pas d'autre connexion à essayer.
+
 ## Lives {#livestreams}
 
 Les lives YouTube utilisent le lecteur SABR natif de TypeType. Le lecteur suit le
 direct automatiquement, continue de mettre en mémoire tampon pendant de courtes
 interruptions réseau, et permet de naviguer dans la fenêtre DVR quand le live en
 propose une.
+
+À partir de la 1.23.0, un live se lit jusqu'en 2160p quand YouTube le propose, et vous pouvez revenir en arrière depuis la
+barre de progression.
 
 ## Lecteur intégré {#embedded-player}
 
