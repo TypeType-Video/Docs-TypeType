@@ -1,7 +1,7 @@
-# Go 服务器（测试版）
+# Go 服务器
 
 TypeType Server 以 Go 运行：[TypeType-Server](https://github.com/TypeType-Video/TypeType-Server)。
-新安装默认使用它，目前处于测试版阶段。它提供与 Kotlin 服务器相同的 API，使用相同的数据库、设置和密钥，因此网页应用以及
+新安装默认使用它。它提供与 Kotlin 服务器相同的 API，使用相同的数据库、设置和密钥，因此网页应用以及
 Android 和 TV 应用无需任何改动即可使用。在它成为默认选项之前完成的安装会继续使用 Kotlin 服务器，直到你切换。
 
 ## 开始之前 {#requirements}

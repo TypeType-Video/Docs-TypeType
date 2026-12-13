@@ -1,7 +1,7 @@
-# Servidor Go (beta)
+# Servidor Go
 
 TypeType Server funciona en Go: [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server).
-Las instalaciones nuevas lo usan de forma predeterminada; está en beta. Responde a la misma API con la misma base de
+Las instalaciones nuevas lo usan de forma predeterminada. Responde a la misma API con la misma base de
 datos, los mismos ajustes y los mismos secretos que el servidor Kotlin, así que la aplicación web y las
 aplicaciones de Android y TV funcionan con él sin cambios. Las instalaciones hechas antes de que fuera el
 predeterminado conservan el servidor Kotlin hasta que usted cambie.
