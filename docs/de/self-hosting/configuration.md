@@ -216,5 +216,5 @@ Der zweite Befehl löst Variablen auf; fügen Sie seine Ausgabe also nicht öffe
 
 - [Aktuelle `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Umgebung des stabilen Compose](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Laden der Umgebung in Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [Routen der YouTube-Anmeldung](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Laden der Umgebung in Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Routen der YouTube-Anmeldung](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)

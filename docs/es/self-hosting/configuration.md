@@ -216,5 +216,5 @@ El segundo comando expande las variables, así que no pegues su salida en públi
 
 - [`.env.example` actual](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Entorno del Compose estable](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Carga del entorno de Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [Rutas de inicio de sesión de YouTube](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Carga del entorno de Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Rutas de inicio de sesión de YouTube](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)

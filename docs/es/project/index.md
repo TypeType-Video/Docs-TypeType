@@ -89,5 +89,5 @@ decidiendo qué hace la versión actual.
 
 - [Pila Compose central](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [Configuración de nginx incluida](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Conexión de la aplicación Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Conexión de la aplicación Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
 - [Árbol de código del Frontend](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

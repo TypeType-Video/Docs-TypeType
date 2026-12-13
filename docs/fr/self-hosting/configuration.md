@@ -216,5 +216,5 @@ La deuxième commande développe les variables : ne collez donc pas sa sortie en
 
 - [`.env.example` actuel](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Environnement du Compose stable](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Chargement de l'environnement de Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [Routes de connexion YouTube](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Chargement de l'environnement de Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Routes de connexion YouTube](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)

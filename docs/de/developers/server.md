@@ -1,6 +1,6 @@
 # Server
 
-Der Server ist [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go): eine einzige statische
+Der Server ist [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server): eine einzige statische
 Go-Binärdatei, die die API bereitstellt, YouTube, Bilibili und NicoNico extrahiert, die SABR-Wiedergabesitzungen
 betreibt, die Konten verwaltet und die Plugins ausführt. Sie steht unter der AGPL-3.0.
 

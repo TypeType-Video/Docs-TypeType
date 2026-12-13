@@ -71,5 +71,5 @@ flowchart LR
 
 - [中心的 Compose 部署](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [自带的 nginx 配置](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Server 应用的装配代码](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Server 应用的装配代码](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
 - [Frontend 的源码树](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

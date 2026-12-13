@@ -216,5 +216,5 @@ docker compose config
 
 - [当前的 `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [稳定版 Compose 的环境](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Server 加载环境的代码](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [YouTube 登录路由](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Server 加载环境的代码](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [YouTube 登录路由](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)

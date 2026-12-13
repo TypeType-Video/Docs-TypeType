@@ -91,5 +91,5 @@ Verhalten der aktuellen Version bleibt der zuständige Quellcode.
 
 - [Zentraler Compose-Stack](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [Mitgelieferte nginx-Konfiguration](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Verdrahtung der Server-Anwendung](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Verdrahtung der Server-Anwendung](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
 - [Quellbaum des Frontends](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

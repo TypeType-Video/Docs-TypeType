@@ -8,7 +8,7 @@ pour regarder des vidéos, le [Guide utilisateur](/fr/guide/).
 
 | Composant | Dépôt | Langage | Rôle |
 | --- | --- | --- | --- |
-| Serveur | [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go) | Go | API, extraction, sessions de lecture, comptes, plugins |
+| Serveur | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | Go | API, extraction, sessions de lecture, comptes, plugins |
 | Token | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | TypeScript (Bun) | Jetons PO YouTube, décodage du lecteur, métadonnées des sessions SABR |
 | Application web | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | TypeScript (React) | Le site, son lecteur, la console d'administration |
 | Lecteur | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | TypeScript | `@typetype/mse`, le moteur de lecture SABR de l'application web |
@@ -24,7 +24,7 @@ pour regarder des vidéos, le [Guide utilisateur](/fr/guide/).
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Les fichiers Compose, l'installateur et le script de release |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | Index TOML | La liste des plugins qu'un serveur peut installer |
 
-Le serveur Kotlin, [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server), fait encore tourner des
+Le serveur Kotlin, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), fait encore tourner des
 installations plus anciennes. Le serveur Go répond à la même API avec la même base de données, donc chaque client
 fonctionne avec les deux ; le nouveau travail se fait en Go.
 
