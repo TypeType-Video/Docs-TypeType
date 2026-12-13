@@ -8,7 +8,7 @@ Cada componente de TypeType tiene un límite de responsabilidad estrecho, sus pr
 | --- | --- | --- |
 | Docker Compose, instalador, actualización, migración o reversión | [TypeType](https://github.com/TypeType-Video/TypeType) | `docker-compose*.yml`, `scripts/` |
 | Página, ruta, nginx, control de ajustes, interfaz de cuenta o controles del reproductor | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | `apps/web/src/`, `nginx.conf` |
-| Extracción, ruta de API, datos de cuenta, importación, recomendación o sesión de reproducción | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `src/main/kotlin/dev/typetype/server/` |
+| Extracción, ruta de API, datos de cuenta, importación, recomendación o sesión de reproducción | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `internal/`, `cmd/` |
 | Token PO, decodificador del reproductor de YouTube, metadatos de subtítulos o inicio de sesión en YouTube con código | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | `src/` |
 | Cola de descargas, transferencia, multiplexado, almacenamiento o artefacto | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | `cmd/`, `internal/`, `migrations/` |
 | Búfer MSE, planificación de segmentos, salto, cambio de calidad o recuperación de la reproducción | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | `src/` |
@@ -57,25 +57,25 @@ El repositorio tiene licencia MIT.
 
 ## Server {#server}
 
-Server es una aplicación Kotlin/Ktor sobre JDK 25. Usa PipePipeExtractor para los servicios de medios compatibles, PostgreSQL mediante Exposed y HikariCP para el estado persistente, y Dragonfly mediante el protocolo Redis para el estado de la caché.
+Server es un único programa Go, compilado con Go 1.27 en un binario estático. Habla él mismo con los servicios de medios, guarda el estado persistente en PostgreSQL y usa Dragonfly como caché mediante el protocolo Redis.
 
 Puntos de entrada útiles:
 
-- `Application.kt` y `ApplicationRoutes.kt` para la conexión de servicios y rutas;
-- `routes/` para el contrato HTTP;
-- `services/` para el comportamiento de la aplicación, la extracción y la reproducción;
-- `db/` para las tablas y las migraciones;
-- `openapi.yaml` y `openapi/` para el contrato de API publicado.
+- `cmd/typetype-server` para el arranque del programa;
+- `internal/api` para las rutas HTTP, y `api/` para el contrato OpenAPI publicado;
+- `internal/youtube`, `internal/bilibili` e `internal/niconico` para los servicios de medios;
+- `internal/sabr` para las sesiones de reproducción de YouTube;
+- `internal/db` para las tablas y las migraciones;
+- `internal/portability` para importar y exportar, `internal/plugins` para los plugins.
 
 Comprobaciones:
 
 ```sh
-./gradlew test
-./gradlew shadowJar
-./gradlew validateOpenApi
+go vet ./...
+go test ./...
 ```
 
-El repositorio tiene licencia GPL-3.0 debido a su integración del extractor.
+El repositorio tiene licencia AGPL-3.0. El antiguo servidor Kotlin está archivado en [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin): la 1.22.0 es su última versión.
 
 ## Token {#token}
 

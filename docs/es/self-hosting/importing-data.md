@@ -86,7 +86,7 @@ Restaurar ahí sustituye las categorías incluidas en la copia.
 
 ## Referencias {#source-references}
 
-- [Formatos compatibles](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
-- [Importadores y exportadores registrados](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
-- [Análisis de Takeout y eliminación de duplicados](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
-- [Reparación de metadatos en segundo plano](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)
+- [Formatos compatibles](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/model.go)
+- [Importadores y exportadores registrados](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/registry.go)
+- [Análisis de Takeout y eliminación de duplicados](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/takeout.go)
+- [Reparación de metadatos en segundo plano](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/metadata_repair.go)

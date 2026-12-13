@@ -60,9 +60,8 @@ Stacks; diese liest der Server selbst:
 ## Datenbank und Migrationen {#database}
 
 `internal/db/schema.sql` legt die Tabellen einer neuen Datenbank an, und `internal/db/migrations.sql` bringt eine ältere
-bei jedem Start der Reihe nach auf den neuesten Stand. Beide hinterlassen das Schema genau so wie der Kotlin-Server,
-sodass sich beide Server eine Datenbank teilen können; der Go-Server fügt nur seine eigene Tabelle `go_schema_state`
-hinzu. Eine Schemaänderung gehört ans Ende von `migrations.sql` und muss zweimal ausführbar sein (`IF NOT EXISTS`).
+bei jedem Start der Reihe nach auf den neuesten Stand. Sie ergänzen nur, was der archivierte Kotlin-Server hinterlassen
+hat: neue Tabellen und Spalten, nie eine Änderung, mit der er die Datenbank nicht mehr lesen könnte. Eine Schemaänderung gehört ans Ende von `migrations.sql` und muss zweimal ausführbar sein (`IF NOT EXISTS`).
 
 ## Cache {#cache}
 

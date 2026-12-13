@@ -131,10 +131,10 @@ agradecimientos.
 
 ## Referencias {#source-references}
 
-- [Rutas SABR de Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/SabrRoutes.kt)
-- [Almacén de sesiones de Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-playback/src/main/kotlin/dev/typetype/server/services/SabrSessionStore.kt)
-- [Cliente SABR de Server a Token](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-token-gateway/src/main/kotlin/dev/typetype/server/services/TypetypeTokenYoutubeSessionClient.kt)
+- [Rutas SABR de Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/sabr.go)
+- [Almacén de sesiones de Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/sabr/store.go)
+- [Cliente SABR de Server a Token](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/sabr/account.go)
 - [Implementación de la sesión SABR de Token](https://github.com/TypeType-Video/TypeType-Token/blob/dev/src/youtube-sabr-session.ts)
 - [Código de Player](https://github.com/TypeType-Video/TypeType-Player/tree/dev/src)
-- [Pasarela de Downloader en Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/DownloaderGatewayRoutes.kt)
+- [Pasarela de Downloader en Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/downloader.go)
 - [Cadena de procesamiento de Downloader](https://github.com/TypeType-Video/TypeType-Downloader/tree/dev/internal/pipeline)

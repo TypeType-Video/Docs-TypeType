@@ -20,13 +20,12 @@ wer Videos schaut, im [Benutzerhandbuch](/de/guide/).
 | tvOS-App | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Apple-TV-Client |
 | Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Download-Jobs, Muxing, Speicher |
 | Recommender | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Python | Optionale Sortierung der Startseite |
-| Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Forschung | Studien für die Empfehlungen, kein Dienst |
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Die Compose-Dateien, der Installer und das Release-Skript |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML-Index | Die Liste der Plugins, die ein Server installieren kann |
 
-Der Kotlin-Server, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), betreibt noch ältere
-Installationen. Der Go-Server beantwortet dieselbe API mit derselben Datenbank, daher funktioniert jeder Client mit
-beiden; neue Arbeit landet in Go.
+Der Kotlin-Server, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), ist archiviert:
+1.22.0 ist seine letzte Version. Siehe [Zum Go-Server wechseln](/de/self-hosting/migrate-to-go), wenn eine Instanz ihn
+noch nutzt.
 
 ## Wie sie miteinander sprechen {#how-they-talk}
 

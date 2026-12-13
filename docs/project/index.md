@@ -16,7 +16,7 @@ flowchart LR
     user([Browser or API client])
     web[TypeType-Frontend<br/>React application and nginx]
     player[TypeType-Player<br/>MSE playback package]
-    server[TypeType-Server<br/>Kotlin API]
+    server[TypeType-Server<br/>Go API]
     token[TypeType-Token<br/>YouTube tokens, decoder, sessions]
     downloader[TypeType-Downloader<br/>download and mux jobs]
     pg[(PostgreSQL)]
@@ -89,5 +89,5 @@ specification; the owning source still decides what the current version does.
 
 - [Central Compose stack](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [Bundled nginx configuration](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Server application wiring](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Server application wiring](https://github.com/TypeType-Video/TypeType-Server/blob/dev/cmd/typetype-server/main.go)
 - [Frontend source tree](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

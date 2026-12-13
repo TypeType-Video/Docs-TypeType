@@ -145,4 +145,4 @@ El servicio tiene licencia GNU Affero General Public License, versión 3.
 
 - [Repositorio de Signals](https://github.com/TypeType-Video/TypeType-Signals)
 - [Modelos del contrato](https://github.com/TypeType-Video/TypeType-Signals/blob/dev/recommender/contract.py)
-- [Integración del servicio en Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)
+- [Integración del servicio en Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/client.go)

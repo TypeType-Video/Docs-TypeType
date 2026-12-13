@@ -538,4 +538,4 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 - [Dépôt de Signals](https://github.com/TypeType-Video/TypeType-Signals)
 - [Fichier Compose du service](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.recommender.yml)
 - [Installateur](https://github.com/TypeType-Video/TypeType/blob/main/scripts/install-stack.sh)
-- [Configuration du service côté Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)
+- [Configuration du service côté Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/config.go)

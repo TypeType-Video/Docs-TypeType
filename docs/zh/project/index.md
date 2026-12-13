@@ -11,7 +11,7 @@ flowchart LR
     user([Browser or API client])
     web[TypeType-Frontend<br/>React application and nginx]
     player[TypeType-Player<br/>MSE playback package]
-    server[TypeType-Server<br/>Kotlin API]
+    server[TypeType-Server<br/>Go API]
     token[TypeType-Token<br/>YouTube tokens, decoder, sessions]
     downloader[TypeType-Downloader<br/>download and mux jobs]
     pg[(PostgreSQL)]
@@ -71,5 +71,5 @@ flowchart LR
 
 - [中心的 Compose 部署](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [自带的 nginx 配置](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Server 应用的装配代码](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Server 应用的装配代码](https://github.com/TypeType-Video/TypeType-Server/blob/dev/cmd/typetype-server/main.go)
 - [Frontend 的源码树](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)
