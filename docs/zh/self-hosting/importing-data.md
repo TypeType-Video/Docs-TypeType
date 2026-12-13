@@ -55,7 +55,7 @@ Takeout 可以导入你的**订阅、观看历史、播放列表、稍后再看�
 
 ## 参考链接 {#source-references}
 
-- [支持的格式](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
-- [已注册的导入器和导出器](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
-- [Takeout 解析与去重](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
-- [后台元数据修复](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)
+- [支持的格式](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
+- [已注册的导入器和导出器](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
+- [Takeout 解析与去重](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
+- [后台元数据修复](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)

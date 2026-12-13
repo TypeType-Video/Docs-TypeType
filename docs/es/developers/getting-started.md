@@ -27,8 +27,8 @@ desde [su código](/es/developers/live-and-token#token) en el puerto 8081 en lug
 ## 2. El servidor {#server}
 
 ```sh
-git clone -b dev https://github.com/TypeType-Video/TypeType-Server-Go
-cd TypeType-Server-Go
+git clone -b dev https://github.com/TypeType-Video/TypeType-Server
+cd TypeType-Server
 go build -o bin/typetype-server ./cmd/typetype-server
 DATABASE_URL=postgres://127.0.0.1:5433/typetype DATABASE_USER=typetype DATABASE_PASSWORD=typetype \
   DRAGONFLY_URL=redis://127.0.0.1:6380 SUBTITLE_SERVICE_URL=http://127.0.0.1:8081 \

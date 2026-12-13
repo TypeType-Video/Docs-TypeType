@@ -1,6 +1,6 @@
 # 服务器
 
-服务器是 [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go)：一个静态 Go 二进制文件，
+服务器是 [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server)：一个静态 Go 二进制文件，
 提供 API，提取 YouTube、Bilibili 和 NicoNico，运行 SABR 播放会话，保存账号，并运行插件。它采用 AGPL-3.0 许可证。
 
 ## 代码结构 {#layout}

@@ -462,4 +462,4 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 - [Signals 仓库](https://github.com/TypeType-Video/TypeType-Signals)
 - [服务的 Compose 文件](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.recommender.yml)
 - [安装脚本](https://github.com/TypeType-Video/TypeType/blob/main/scripts/install-stack.sh)
-- [Server 中的服务配置](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)
+- [Server 中的服务配置](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)

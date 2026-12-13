@@ -20,7 +20,7 @@ Estas pruebas tardan milisegundos y no necesitan red.
 mismas reglas de red. Compílela desde el código del servidor:
 
 ```sh
-git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server-Go server
+git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server server
 (cd server && go build -o ../typetype-plugin ./cmd/typetype-plugin)
 ```
 

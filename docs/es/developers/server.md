@@ -1,6 +1,6 @@
 # Servidor
 
-El servidor es [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go): un único binario estático
+El servidor es [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server): un único binario estático
 de Go que sirve la API, extrae YouTube, Bilibili y NicoNico, mantiene las sesiones de reproducción SABR, guarda las
 cuentas y ejecuta los plugins. Tiene licencia AGPL-3.0.
 

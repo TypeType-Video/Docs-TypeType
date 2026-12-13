@@ -8,7 +8,7 @@ plugins. Operators who run an instance want [Self-hosting](/self-hosting/introdu
 
 | Component | Repository | Language | Role |
 | --- | --- | --- | --- |
-| Server | [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go) | Go | API, extraction, playback sessions, accounts, plugins |
+| Server | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | Go | API, extraction, playback sessions, accounts, plugins |
 | Token | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | TypeScript (Bun) | YouTube PO tokens, player decoding, SABR session metadata |
 | Web app | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | TypeScript (React) | The site, its player, the admin console |
 | Player | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | TypeScript | `@typetype/mse`, the SABR playback engine of the web app |
@@ -24,7 +24,7 @@ plugins. Operators who run an instance want [Self-hosting](/self-hosting/introdu
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | The Compose files, the installer and the release script |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML index | The list of plugins a server can install |
 
-The Kotlin server, [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server), still runs older installs.
+The Kotlin server, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), still runs older installs.
 The Go server answers the same API with the same database, so every client works with both; new work lands in Go.
 
 ## How they talk {#how-they-talk}

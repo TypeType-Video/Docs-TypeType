@@ -85,10 +85,10 @@ curl -fsS https://watch.example.com/api/version/downloader
 
 ## 参考链接 {#source-references}
 
-- [Server 的 SABR 路由](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/SabrRoutes.kt)
-- [Server 的会话存储](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-playback/src/main/kotlin/dev/typetype/server/services/SabrSessionStore.kt)
-- [Server 到 Token 的 SABR 客户端](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-token-gateway/src/main/kotlin/dev/typetype/server/services/TypetypeTokenYoutubeSessionClient.kt)
+- [Server 的 SABR 路由](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/SabrRoutes.kt)
+- [Server 的会话存储](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-playback/src/main/kotlin/dev/typetype/server/services/SabrSessionStore.kt)
+- [Server 到 Token 的 SABR 客户端](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-token-gateway/src/main/kotlin/dev/typetype/server/services/TypetypeTokenYoutubeSessionClient.kt)
 - [Token 的 SABR 会话实现](https://github.com/TypeType-Video/TypeType-Token/blob/dev/src/youtube-sabr-session.ts)
 - [Player 的源码](https://github.com/TypeType-Video/TypeType-Player/tree/dev/src)
-- [Server 中的 Downloader 网关](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/DownloaderGatewayRoutes.kt)
+- [Server 中的 Downloader 网关](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/DownloaderGatewayRoutes.kt)
 - [Downloader 的处理流程](https://github.com/TypeType-Video/TypeType-Downloader/tree/dev/internal/pipeline)

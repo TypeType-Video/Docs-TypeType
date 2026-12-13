@@ -7,7 +7,7 @@
 
 | 组件 | 仓库 | 语言 | 作用 |
 | --- | --- | --- | --- |
-| 服务器 | [TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go) | Go | API、提取、播放会话、账号、插件 |
+| 服务器 | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | Go | API、提取、播放会话、账号、插件 |
 | Token | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | TypeScript (Bun) | YouTube PO 令牌、播放器解码、SABR 会话元数据 |
 | 网页应用 | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | TypeScript (React) | 网站、播放器、管理控制台 |
 | 播放器 | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | TypeScript | `@typetype/mse`，网页应用的 SABR 播放引擎 |
@@ -17,7 +17,7 @@
 | Kodi 插件 | [TypeType-Kodi](https://github.com/TypeType-Video/TypeType-Kodi) | Python | Kodi 客户端 |
 | 插件 | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML 索引 | 服务器可以安装的插件列表 |
 
-Kotlin 服务器 [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) 仍在运行较旧的安装。Go 服务器
+Kotlin 服务器 [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin) 仍在运行较旧的安装。Go 服务器
 以相同的数据库提供相同的 API，因此每个客户端都能与两者配合使用；新的开发工作都在 Go 中进行。
 
 ## 它们如何通信 {#how-they-talk}

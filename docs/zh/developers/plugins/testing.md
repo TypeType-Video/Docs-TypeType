@@ -17,7 +17,7 @@ cargo test
 `typetype-plugin` 把 `.wasm` 加载到与服务器相同的引擎中，使用相同的限制、沙箱和网络规则。从服务器源代码构建它：
 
 ```sh
-git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server-Go server
+git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server server
 (cd server && go build -o ../typetype-plugin ./cmd/typetype-plugin)
 ```
 
