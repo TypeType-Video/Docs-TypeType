@@ -87,14 +87,20 @@ Server renvoie un statut précis au lieu d'un `502` générique :
 | Statut | Signification |
 | --- | --- |
 | `503` | YouTube refuse l'instance pour l'instant, souvent avec « Sign in to confirm you're not a bot » |
-| `429` | YouTube limite l'instance, ou la limite `YOUTUBE_OPENS_PER_MINUTE` fait patienter la vidéo |
+| `429` | YouTube limite l'instance |
 | `504` | YouTube n'a pas répondu avant le délai d'extraction |
 
 `503` et `429` portent un en-tête `Retry-After`, 60 secondes sauf si Server connaît un
 meilleur délai. Le lecteur web attend ce délai, affiche **Le service vidéo est
 saturé. Nouvelle tentative…**, puis réessaie. Tant que YouTube bloque l'adresse,
-Server met en pause ses requêtes YouTube, renouvelle sa session une fois et reprend
-quand le blocage se lève.
+Server met en pause ses requêtes YouTube et reprend quand le blocage se lève.
+
+À partir de la 1.23.0, les lecteurs disent ce qui se passe :
+
+- **YouTube bloque ce serveur. Passage à une autre connexion...** : Server change de serveur VPN, selon
+  [Changer de serveur VPN automatiquement](./configuration#youtube-egress). La vidéo démarre toute seule.
+- **YouTube bloque ce serveur en ce moment. Réessayez plus tard.** : rien ne change l'adresse à votre place. Attendez,
+  ou donnez une autre sortie à l'instance.
 
 Vérifiez que Token est prêt depuis l'hôte, en remplaçant `8081` si vous avez changé
 `HOST_PORT_TOKEN` :
@@ -105,8 +111,8 @@ curl -i http://127.0.0.1:8081/ready
 
 `/ready` répond `503` tant que Token n'a pas une session BotGuard et un jeton TV
 prêts. S'il reste à `503`, lisez les journaux de Token avant d'enquêter sur Server.
-Si les blocages reviennent, réduisez la pression avec les réglages de
-[Limites de requêtes vers YouTube](./configuration#youtube-request-limits).
+Si les blocages reviennent, voir
+[Quand YouTube refuse votre adresse](./configuration#youtube-exits).
 
 ## Déconnexions inattendues {#unexpected-sign-outs}
 

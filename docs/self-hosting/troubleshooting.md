@@ -82,13 +82,20 @@ Server answers with a specific status instead of a generic `502`:
 | Status | Meaning |
 | --- | --- |
 | `503` | YouTube refuses the instance for now, often with "Sign in to confirm you're not a bot" |
-| `429` | YouTube rate-limits the instance, or the `YOUTUBE_OPENS_PER_MINUTE` limit makes the video wait |
+| `429` | YouTube rate-limits the instance |
 | `504` | YouTube did not answer before the extraction timeout |
 
 `503` and `429` carry a `Retry-After` header, 60 seconds unless Server knows a better
 delay. The web player waits that long, shows **The video service is busy.
 Retrying…**, then tries again. While YouTube blocks the address, Server pauses its
-YouTube requests, renews its session once, and resumes when the block lifts.
+YouTube requests and resumes when the block lifts.
+
+From 1.23.0, the players say what happens instead:
+
+- **YouTube is blocking this server. Switching to another connection...**: Server is changing its VPN server, as set in
+  [Change the VPN server automatically](./configuration#youtube-egress). The video starts on its own.
+- **YouTube is blocking this server right now. Try again later.**: nothing changes the address for you. Wait, or give the
+  instance another way out.
 
 Check Token readiness from the host, replacing `8081` if you changed
 `HOST_PORT_TOKEN`:
@@ -99,8 +106,7 @@ curl -i http://127.0.0.1:8081/ready
 
 `/ready` answers `503` until Token has a warm BotGuard session and TV token. If it
 stays at `503`, read the Token logs before investigating Server. If blocks keep
-coming back, lower the pressure with the settings in
-[YouTube request limits](./configuration#youtube-request-limits).
+coming back, see [When YouTube refuses your address](./configuration#youtube-exits).
 
 ## Unexpected sign-outs {#unexpected-sign-outs}
 
