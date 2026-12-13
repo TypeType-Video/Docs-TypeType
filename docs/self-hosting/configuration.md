@@ -175,24 +175,15 @@ not pass them: set them with a Compose override on `typetype-server`.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `YOUTUBE_OPENS_PER_MINUTE` | `0` (no limit) | Videos the whole instance opens at YouTube in a minute. Over it, each video waits its turn, 30 seconds at most. A video nobody is waiting to watch never queues: it goes now or not at all. |
-| `YOUTUBE_SESSION_RENEWAL` | on | After three videos refused within a minute, Server asks Token for a new session, once, then waits two minutes. `off` disables it. |
-| `YOUTUBE_LIVE_PROBE` | live client first | `after` asks the usual client first and the live client only for what it says is live. Use it on a busy instance: the live client handles one video at a time. |
-| `STREAM_PREVIEWS` | on | `off` refuses every video asked before anyone watches it, such as a card being hovered. |
-| `SABR_INITIALIZATION_RANGE` | on | `off` skips a request that YouTube refuses on every play for some addresses. |
-| `EXTRACTOR_SIMULTANEOUS_REQUESTS_PER_HOST` | `64` | Requests the extractor may have on their way to one host at once |
-| `EXTRACTOR_HTTP_VERSION` | HTTP/2 | `1` uses one request per connection. Use it if Server stops answering under a crowd while its processor is idle. |
 | `SUBSCRIPTION_FEED_MAX_CONCURRENT_FETCHES` | `20` | Channel pages asked at once when a subscription feed is built; can only be lowered |
 | `SUBSCRIPTION_FEED_FRESHNESS_SECONDS` | `720` | How often Server refreshes the feed of a viewer who reads it, from 300 seconds to one day |
 | `SUBSCRIPTION_FEED_ACTIVE_WINDOW_SECONDS` | `3600` | How long after a viewer last opened their feed Server keeps refreshing it, from 300 seconds to seven days |
-| `YOUTUBE_REQUEST_LOG` | off | `1` writes one log line per request sent to YouTube. For diagnosis only. |
 
 ```yaml
 services:
   typetype-server:
     environment:
-      YOUTUBE_OPENS_PER_MINUTE: "120"
-      YOUTUBE_LIVE_PROBE: after
+      SUBSCRIPTION_FEED_FRESHNESS_SECONDS: "1800"
 ```
 
 Save it as `docker-compose.override.yml` in the stack directory, then recreate Server:
@@ -208,6 +199,54 @@ Reading a subscription feed does not start a refresh. Every minute, Server refre
 in the background the feeds of viewers who opened theirs within the active window,
 once they are older than the freshness value plus a small per-viewer offset. Only a
 viewer with no feed at all gets one built on the spot.
+
+## When YouTube refuses your address {#youtube-exits}
+
+YouTube can refuse the address an instance comes out of. Videos then fail for everyone until the address changes or
+YouTube relents. From 1.23.0, two optional settings help. Like the ones above, set them with a Compose override on
+`typetype-server`.
+
+### Change the VPN server automatically {#youtube-egress}
+
+If Server and Token already reach YouTube through a [gluetun](https://github.com/qdm12/gluetun) VPN
+(`YOUTUBE_OUTBOUND_PROXY_URL` on both), Server can ask gluetun to move to another VPN server when YouTube refuses the
+current one.
+
+| Variable | Purpose |
+| --- | --- |
+| `YOUTUBE_EGRESS_GLUETUN_URL` | Address of the gluetun control server, for example `http://gluetun:8000` |
+| `YOUTUBE_EGRESS_GLUETUN_API_KEY` | Its API key, or `YOUTUBE_EGRESS_GLUETUN_API_KEY_FILE` for a file |
+| `YOUTUBE_EGRESS_GLUETUN_SERVERS` | Optional, comma-separated: names of the VPN servers to choose from, as in gluetun's `SERVER_NAMES`. Empty, gluetun reconnects to one of its choice. |
+
+```yaml
+services:
+  typetype-server:
+    environment:
+      YOUTUBE_EGRESS_GLUETUN_URL: http://gluetun:8000
+      YOUTUBE_EGRESS_GLUETUN_API_KEY: your-control-server-key
+      YOUTUBE_EGRESS_GLUETUN_SERVERS: "CH#10,NL#25,SE#7"
+```
+
+gluetun must accept these four calls, in its `/gluetun/auth/config.toml`:
+
+```toml
+[[roles]]
+name = "typetype"
+routes = ["GET /v1/vpn/status", "PUT /v1/vpn/status", "PUT /v1/vpn/settings", "GET /v1/publicip/ip"]
+auth = "apikey"
+apikey = "your-control-server-key"
+```
+
+The server moves at most once every ten minutes and keeps a VPN server only when YouTube accepts it. With a list, it skips
+the ones refused within the hour and goes back to the last good one when none works. Meanwhile, players say that the
+server is switching to another connection, and videos start by themselves afterwards.
+
+Without these settings nothing moves by itself: players say that YouTube is blocking the server.
+
+### A second way out for comments {#youtube-comments-exit}
+
+YouTube sometimes refuses only the comments of an address, while videos still play. `YOUTUBE_COMMENTS_FALLBACK_PROXY_URL`
+gives Server a second proxy, used for comments when the first address is refused.
 
 ## Recommender {#recommender}
 
@@ -290,5 +329,5 @@ removing passwords and secrets.
 
 - [Current `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Stable Compose environment](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Server environment loading](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [YouTube sign-in routes](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Server environment loading](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/config/config.go)
+- [YouTube sign-in routes](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/youtube_session.go)

@@ -13,6 +13,12 @@ vidéos au même endroit. Vous pouvez faire des Abonnements votre page d'accueil
 défaut dans les [Paramètres](./settings#what-you-see), et vous désabonner de tout d'un
 coup depuis [Confidentialité et blocage](./privacy).
 
+À partir de la 1.23.0, vous pouvez aussi retirer des choses de ce fil sans vous désabonner :
+
+- **Masquer des abonnements**, dans le menu d'une vidéo, retire cette vidéo.
+- **Masquer de Tous les abonnements**, dans le menu d'un groupe d'abonnements, garde ses chaînes hors du fil principal.
+  Elles restent dans leur groupe. **Afficher dans Tous les abonnements** les fait revenir.
+
 Les lives programmés suivent leur horaire prévu. Un live qui passe de programmé à en
 direct est mis en avant une fois lorsque cette transition est observée pour la
 première fois, puis reprend sa place chronologique à mesure que de nouvelles vidéos

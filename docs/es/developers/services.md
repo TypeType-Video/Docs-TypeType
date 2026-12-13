@@ -33,8 +33,8 @@ Necesita Go, una cadena de compilación de C y las bibliotecas de desarrollo de 
 
 ## Recommender {#recommender}
 
-[TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) es un servicio Python opcional y
-experimental que ordena la portada. El servidor le envía lo que necesita para una página y se queda con toda decisión
+[TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) es un servicio Python opcional
+que ordena la portada. El servidor le envía lo que necesita para una página y se queda con toda decisión
 sobre los datos: obtiene los vídeos y aplica los bloqueos y filtros familiares a lo que vuelve. El recommender solo
 elige el orden y las filas, y explica cada fila.
 

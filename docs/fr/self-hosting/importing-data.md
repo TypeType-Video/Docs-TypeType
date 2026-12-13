@@ -87,7 +87,7 @@ Une restauration y remplace les catégories contenues dans la sauvegarde.
 
 ## Références {#source-references}
 
-- [Formats pris en charge](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
-- [Imports et exports enregistrés](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
-- [Analyse de Takeout et dédoublonnage](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
-- [Réparation des métadonnées en arrière-plan](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)
+- [Formats pris en charge](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/model.go)
+- [Imports et exports enregistrés](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/registry.go)
+- [Analyse de Takeout et dédoublonnage](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/takeout.go)
+- [Réparation des métadonnées en arrière-plan](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/metadata_repair.go)

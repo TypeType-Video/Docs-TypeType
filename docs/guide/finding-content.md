@@ -19,6 +19,8 @@ You can trim what shows up, or hide recommendations entirely, in
 [Settings](./settings#what-you-see), and choose a different default landing page if you
 prefer to open straight on Subscriptions.
 
+From 1.23.0, **Remove from Continue watching**, in the menu of a video, takes it out of that row. It stays in your history.
+
 ![The home feed](/screenshot-home.png)
 
 ## Channels

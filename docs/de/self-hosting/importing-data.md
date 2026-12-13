@@ -88,7 +88,7 @@ Sicherung enthaltenen Kategorien.
 
 ## Quellen {#source-references}
 
-- [Unterstützte Formate](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
-- [Registrierte Importer und Exporter](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
-- [Takeout-Parser und Duplikatbereinigung](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
-- [Metadaten-Reparatur im Hintergrund](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)
+- [Unterstützte Formate](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/model.go)
+- [Registrierte Importer und Exporter](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/registry.go)
+- [Takeout-Parser und Duplikatbereinigung](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/takeout.go)
+- [Metadaten-Reparatur im Hintergrund](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/metadata_repair.go)

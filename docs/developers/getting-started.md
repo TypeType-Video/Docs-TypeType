@@ -64,7 +64,7 @@ a phone cannot reach `127.0.0.1` of your computer. The Android emulator reaches 
 | --- | --- | --- |
 | Downloader | Downloads | [Downloader](/developers/services#downloader) |
 | Live | Twitch | [Live and Token](/developers/live-and-token#live) |
-| Recommender | The experimental recommendations | [Recommender](/developers/services#recommender) |
+| Recommender | The recommendations | [Recommender](/developers/services#recommender) |
 
 ## Clean up {#clean-up}
 

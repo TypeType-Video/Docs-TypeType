@@ -10,7 +10,7 @@ belongs to a component repository.
 | --- | --- | --- |
 | Docker Compose, installer, update, migration, or rollback | [TypeType](https://github.com/TypeType-Video/TypeType) | `docker-compose*.yml`, `scripts/` |
 | Page, route, nginx, settings control, account UI, or player controls | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | `apps/web/src/`, `nginx.conf` |
-| Extraction, API route, account data, import, recommendation, or playback session | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `src/main/kotlin/dev/typetype/server/` |
+| Extraction, API route, account data, import, recommendation, or playback session | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `internal/`, `cmd/` |
 | PO token, YouTube player decoder, subtitle metadata, or YouTube sign-in with a code | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | `src/` |
 | Download queue, transfer, mux, storage, or artifact | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | `cmd/`, `internal/`, `migrations/` |
 | MSE buffering, segment scheduling, seek, quality switch, or playback recovery | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | `src/` |
@@ -65,27 +65,27 @@ The repository is MIT licensed.
 
 ## Server
 
-The Server is a Kotlin/Ktor application on JDK 25. It uses PipePipeExtractor for
-supported media services, PostgreSQL through Exposed and HikariCP for persistent
-state, and Dragonfly through the Redis protocol for cache state.
+The Server is a single Go program, built with Go 1.27 into a static binary. It talks to the media services itself, keeps
+persistent state in PostgreSQL, and uses Dragonfly through the Redis protocol as a cache.
 
 Useful entry points:
 
-- `Application.kt` and `ApplicationRoutes.kt` for service and route wiring;
-- `routes/` for the HTTP contract;
-- `services/` for application, extraction, and playback behavior;
-- `db/` for tables and migrations;
-- `openapi.yaml` and `openapi/` for the published API contract.
+- `cmd/typetype-server` for the start of the program;
+- `internal/api` for the HTTP routes, and `api/` for the published OpenAPI contract;
+- `internal/youtube`, `internal/bilibili` and `internal/niconico` for the media services;
+- `internal/sabr` for YouTube playback sessions;
+- `internal/db` for tables and migrations;
+- `internal/portability` for imports and exports, `internal/plugins` for plugins.
 
 Checks:
 
 ```sh
-./gradlew test
-./gradlew shadowJar
-./gradlew validateOpenApi
+go vet ./...
+go test ./...
 ```
 
-The repository is GPL-3.0 licensed because of its extractor integration.
+The repository is AGPL-3.0 licensed. The former Kotlin server is archived in
+[TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin): 1.22.0 is its last version.
 
 ## Token
 
@@ -186,7 +186,7 @@ The repository is MIT licensed.
 
 TypeType-Signals is the optional recommender: a Python service that holds the home
 page algorithms and nothing else. Server calls it, fetches the videos it asks for and
-filters what comes back. It is experimental.
+filters what comes back.
 
 ```sh
 docker compose up -d --build

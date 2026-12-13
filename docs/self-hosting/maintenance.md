@@ -208,5 +208,5 @@ docker compose down      # remove containers, keep volumes (data safe)
 ## Resources
 
 A small instance is comfortable on ~2 GB of RAM. The heaviest components are the API
-server (JVM) and the database. The downloader does the most disk and network work
+server and the database. The downloader does the most disk and network work
 while jobs run; it is idle otherwise.

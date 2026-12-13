@@ -1,9 +1,4 @@
-# Empfehlungsdienst (experimentell)
-
-::: warning Experimentell
-Der Empfehlungsdienst hat die Version 0.0.1. Seine Algorithmen, Einstellungen und sein
-Ressourcenbedarf können sich zwischen Aktualisierungen noch ändern.
-:::
+# Empfehlungsdienst
 
 Der Empfehlungsdienst ist optional. Er wird unter dem Namen
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) veröffentlicht.
@@ -65,15 +60,15 @@ Wählen Sie einen der drei folgenden Wege.
    die Eingabetaste drücken:
 
    ```text
-   [install] Optional: the recommender (experimental) lets each user pick the algorithm of their home page.
+   [install] Optional: the recommender lets each user pick the algorithm of their home page.
    [install] It needs about 2 GB of memory and 1 GB of disk, and downloads a language model on first start.
-   Add the experimental recommender? [y/N]:
+   Add the recommender? [y/N]:
    ```
 
 2. Der Installer bestätigt die Wahl und fragt, bevor er etwas startet:
 
    ```text
-   [install] Recommender (experimental) added to the stack.
+   [install] Recommender added to the stack.
    [install] Validating the resolved Compose stack...
    Proceed with Docker pull + startup in <Ihr Stack-Verzeichnis>? [y/N]:
    ```
@@ -282,7 +277,7 @@ cd "$STACK_DIR"
    ```
 
    ```json
-   {"service":"recommender","version":"0.0.1","revision":"...","shortRevision":"...","buildTime":"..."}
+   {"service":"recommender","version":"1.23.0","revision":"...","shortRevision":"...","buildTime":"..."}
    ```
 
    Eine leere Antwort oder ein Fehler bedeutet, dass Server den Dienst nicht sieht:
@@ -297,14 +292,14 @@ cd "$STACK_DIR"
    Die Antwort enthält:
 
    ```json
-   "recommender":{"installed":true,"enabled":true,"experimental":true}
+   "recommender":{"installed":true,"enabled":true,"experimental":false}
    ```
 
    `installed` ist wahr, sobald Server den Dienst kennt. `enabled` ist der Schalter
    der Instanz, der gleich beschrieben wird.
 
 5. In der Web-App zeigt **Einstellungen**, dann **Über**, eine Zeile **Algorithmus**
-   mit der Version `0.0.1`.
+   mit der Version `1.23.0`.
 
 ## Einschalten {#enable}
 
@@ -313,7 +308,7 @@ anbietet.
 
 1. Melden Sie sich als Administrator an und öffnen Sie die Admin-Konsole.
 2. Öffnen Sie den Abschnitt **Empfehlungen**.
-3. Schalten Sie **Experimentelle Startseite anbieten** ein. Das ist bereits der Fall,
+3. Schalten Sie **Startseite per Algorithmus anbieten** ein. Das ist bereits der Fall,
    wenn `.env` `RECOMMENDER_ENABLED=true` enthält.
 4. Laden Sie die Web-App neu: **Algorithmus** erscheint im Menü.
 
@@ -334,7 +329,7 @@ entscheidet:
 
 | Bedienelement | Wirkung |
 | --- | --- |
-| **Experimentelle Startseite anbieten** | Aus: Alle behalten die gewohnte Startseite, und die Seite Algorithmus verschwindet. Ein: Jeder Nutzer entscheidet, ob er sie einschaltet. |
+| **Startseite per Algorithmus anbieten** | Aus: Alle behalten die gewohnte Startseite, und die Seite Algorithmus verschwindet. Ein: Jeder Nutzer entscheidet, ob er sie einschaltet. |
 | **Standardmäßig für alle aktiviert** | Standardmäßig aus. Ein: Jeder Nutzer bekommt sofort die Startseite per Algorithmus und kann sie ausschalten. |
 | **Angebotene Algorithmen** | Welche Algorithmen Nutzer wählen dürfen. Nichts ausgewählt bedeutet alle. |
 | **Vorausgewählter Algorithmus** | Der, den ein Nutzer hat, bevor er wählt. **Die Wahl des Dienstes** folgt `RECOMMENDER_DEFAULT_ALGORITHM`. |
@@ -534,7 +529,7 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 | `no such service: typetype-recommender` | Der Befehl nennt nur `docker-compose.yml` | Fügen Sie `-f docker-compose.recommender.yml` hinzu. |
 | Der Container wird beendet und startet neu, `OOMKilled` in `docker inspect` | Er hat `RECOMMENDER_MEMORY_LIMIT` erreicht | Erhöhen Sie die Grenze oder behalten Sie die Standardwerte aus [Mehr Speicher für mehr Geschwindigkeit](#memory). |
 | `/version/recommender` antwortet nicht | Server wurde nicht mit der Datei des Dienstes neu erstellt, oder das gemeinsame Geheimnis fehlt | Führen Sie die beiden Befehle aus [C. Von Hand](#manual), Schritte 3 und 4, erneut aus. |
-| **Algorithmus** steht nicht im Menü | Die Instanz bietet ihn nicht an | Admin-Konsole, **Empfehlungen**, **Experimentelle Startseite anbieten**; danach die Seite neu laden. |
+| **Algorithmus** steht nicht im Menü | Die Instanz bietet ihn nicht an | Admin-Konsole, **Empfehlungen**, **Startseite per Algorithmus anbieten**; danach die Seite neu laden. |
 | Die Startseite bleibt die gewohnte | Die Seite war nicht rechtzeitig fertig, oder das Konto hat keine Daten | Laden Sie nach einigen Sekunden neu. In der Admin-Konsole zählt **Rückfälle auf die gewohnte Startseite**, wie oft das vorkommt. |
 | **Zustand des Dienstes** zeigt **Antwortet nicht** | Der Dienst ist gestoppt oder startet noch | Prüfen Sie Status und Protokoll wie oben. Bis dahin sind die Startseiten die gewohnten. |
 
@@ -543,4 +538,4 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 - [Signals-Repository](https://github.com/TypeType-Video/TypeType-Signals)
 - [Compose-Datei des Dienstes](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.recommender.yml)
 - [Installer](https://github.com/TypeType-Video/TypeType/blob/main/scripts/install-stack.sh)
-- [Konfiguration des Dienstes in Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)
+- [Konfiguration des Dienstes in Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/config.go)

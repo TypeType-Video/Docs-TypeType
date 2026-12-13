@@ -60,3 +60,9 @@ Der Reiter **BiliBili** oben auf derselben Seite verbindet ein BiliBili-Konto.
 
 In Ihrem Profil verwalten Sie Ihre Kontodaten. Administratoren haben außerdem einen
 Bereich **Admin**, um Fehlerberichte zu prüfen und die Instanz zu verwalten.
+
+## Gesperrte Konten {#suspended}
+
+Ein Administrator kann ein Konto **Ausschließen**. Ab 1.23.0 meldet das das Konto und seine Profile überall ab und lehnt
+neue Anmeldungen ab: **Dieses Konto ist gesperrt. Wende dich an den Administrator dieser Instanz.** Gelöscht wird nichts:
+**Ausschluss aufheben** gibt das Konto unverändert zurück.

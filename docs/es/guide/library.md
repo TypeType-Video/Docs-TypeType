@@ -13,6 +13,12 @@ solo lugar. Puedes hacer que Suscripciones sea tu página de inicio predetermina
 [Configuración](./settings#what-you-see), y darte de baja de todo a la vez desde
 [Privacidad y bloqueo](./privacy).
 
+Desde la 1.23.0, también puedes quitar cosas de este feed sin darte de baja:
+
+- **Hide from subscriptions**, en el menú de un vídeo, quita ese vídeo.
+- **Hide from All subscriptions**, en el menú de un grupo de suscripciones, deja sus canales fuera del feed principal.
+  Siguen en su grupo. **Show in All subscriptions** los devuelve.
+
 Las transmisiones programadas siguen su horario previsto. Una transmisión que pasa de
 programada a en directo se destaca una vez cuando esa transición se observa por
 primera vez, y luego vuelve a su lugar cronológico a medida que llegan nuevas

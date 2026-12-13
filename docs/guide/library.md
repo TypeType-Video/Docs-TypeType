@@ -13,6 +13,12 @@ one place. You can make Subscriptions your default landing page in
 [Settings](./settings#what-you-see), and unsubscribe from everything at once from
 [Privacy & blocking](./privacy).
 
+From 1.23.0, you can also keep things out of this feed without unsubscribing:
+
+- **Hide from subscriptions**, in the menu of a video, removes that video.
+- **Hide from All subscriptions**, in the menu of a subscription group, keeps its channels out of the main feed. They stay
+  in their group. **Show in All subscriptions** brings them back.
+
 Scheduled streams follow their scheduled time. A stream that changes from scheduled
 to live is promoted once when that transition is first observed, then returns to its
 chronological place as newer uploads arrive. This keeps long-running 24/7 streams

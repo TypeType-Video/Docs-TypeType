@@ -54,9 +54,8 @@ DATABASE_URL=jdbc:postgresql://127.0.0.1:5432/typetype DRAGONFLY_URL=redis://127
 
 ## 数据库与迁移 {#database}
 
-`internal/db/schema.sql` 为新数据库创建表，`internal/db/migrations.sql` 在每次启动时按顺序升级旧数据库。它们让
-数据库结构与 Kotlin 服务器完全一致，因此两种服务器可以共用一个数据库；Go 服务器只额外添加自己的
-`go_schema_state` 表。结构变更写在 `migrations.sql` 末尾，并且必须可以重复执行（`IF NOT EXISTS`）。
+`internal/db/schema.sql` 为新数据库创建表，`internal/db/migrations.sql` 在每次启动时按顺序升级旧数据库。它们只在
+已归档的 Kotlin 服务器留下的结构上添加新的表和列，绝不做会让它无法读取数据库的改动。结构变更写在 `migrations.sql` 末尾，并且必须可以重复执行（`IF NOT EXISTS`）。
 
 ## API 与认证 {#api}
 

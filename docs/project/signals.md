@@ -1,10 +1,5 @@
 # Signals, the recommender
 
-::: warning Experimental
-Signals is at version 0.0.1. Its contract with Server and its algorithms can still
-change.
-:::
-
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) is the optional
 service that holds the home page algorithms. This page explains how it fits with
 Server and how an algorithm is written. For what users see, read
@@ -150,4 +145,4 @@ The service is licensed under the GNU Affero General Public License, version 3.
 
 - [Signals repository](https://github.com/TypeType-Video/TypeType-Signals)
 - [Contract models](https://github.com/TypeType-Video/TypeType-Signals/blob/dev/recommender/contract.py)
-- [Server's recommender integration](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)
+- [Server's recommender integration](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/client.go)

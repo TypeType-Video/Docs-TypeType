@@ -85,7 +85,7 @@ there replaces the categories included in the backup.
 
 ## Source references
 
-- [Supported formats](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityFormat.kt)
-- [Registered importers and exporters](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-portability/src/main/kotlin/dev/typetype/server/portability/PortabilityEngineFactory.kt)
-- [Takeout parser and deduplication](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/YoutubeTakeoutParserService.kt)
-- [Background metadata repair](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/UserVideoMetadataRepairService.kt)
+- [Supported formats](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/model.go)
+- [Registered importers and exporters](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/registry.go)
+- [Takeout parser and deduplication](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/portability/takeout.go)
+- [Background metadata repair](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/metadata_repair.go)

@@ -1,9 +1,5 @@
 # Signals，推荐服务
 
-::: warning 实验性功能
-Signals 处于 0.0.1 版本。它与 Server 之间的约定以及它的算法都还可能变化。
-:::
-
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) 是一个可选的服务，其中包含各种首页算法。本页说明它如何与 Server 配合，以及算法是怎样编写的。用户能看到什么，请读[选择你的算法](/zh/guide/algorithm)；如何运行它，请读[推荐服务](/zh/self-hosting/recommender)。
 
 ## 各自负责什么 {#roles}
@@ -103,4 +99,4 @@ Signals 遵循[语义化版本](https://semver.org)。补丁版本不改变任�
 
 - [Signals 仓库](https://github.com/TypeType-Video/TypeType-Signals)
 - [约定的模型](https://github.com/TypeType-Video/TypeType-Signals/blob/dev/recommender/contract.py)
-- [Server 中的服务集成](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)
+- [Server 中的服务集成](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/client.go)

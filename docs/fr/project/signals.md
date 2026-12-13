@@ -1,10 +1,5 @@
 # Signals, le service de recommandations
 
-::: warning Expérimental
-Signals est en version 0.0.1. Son contrat avec Server et ses algorithmes peuvent
-encore changer.
-:::
-
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals) est le service optionnel qui contient les algorithmes
 d'accueil. Cette page explique comment il s'articule avec Server et comment un
 algorithme est écrit. Pour ce que voient les utilisateurs, lisez
@@ -153,4 +148,4 @@ Le service est sous licence GNU Affero General Public License, version 3.
 
 - [Dépôt de Signals](https://github.com/TypeType-Video/TypeType-Signals)
 - [Modèles du contrat](https://github.com/TypeType-Video/TypeType-Signals/blob/dev/recommender/contract.py)
-- [Intégration du service dans Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)
+- [Intégration du service dans Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/client.go)

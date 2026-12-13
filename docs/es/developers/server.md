@@ -59,8 +59,8 @@ los que el servidor lee por sí mismo son:
 ## Base de datos y migraciones {#database}
 
 `internal/db/schema.sql` crea las tablas de una base nueva e `internal/db/migrations.sql` actualiza una más antigua, en
-orden, en cada arranque. Ambos dejan el esquema exactamente como el servidor Kotlin, así que los dos servidores pueden
-compartir una base; el servidor Go solo añade su propia tabla `go_schema_state`. Un cambio de esquema va al final de
+orden, en cada arranque. Solo añaden a lo que dejó el servidor Kotlin archivado: tablas y columnas nuevas, nunca un cambio
+que le impida leer la base. Un cambio de esquema va al final de
 `migrations.sql` y debe poder ejecutarse dos veces (`IF NOT EXISTS`).
 
 ## Caché {#cache}

@@ -1,53 +1,27 @@
-# Servidor Go (beta)
+# Servidor Go
 
-TypeType Server funciona en Go: [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server).
-Las instalaciones nuevas lo usan de forma predeterminada; está en beta. Responde a la misma API con la misma base de
-datos, los mismos ajustes y los mismos secretos que el servidor Kotlin, así que la aplicación web y las
-aplicaciones de Android y TV funcionan con él sin cambios. Las instalaciones hechas antes de que fuera el
-predeterminado conservan el servidor Kotlin hasta que usted cambie.
+TypeType Server está escrito en Go: [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server).
+Todas las instalaciones nuevas lo usan.
+
+Sustituye al servidor Kotlin, que está [archivado](https://github.com/TypeType-Video/TypeType-Server-Kotlin): la 1.22.0 es
+la última versión Kotlin y ya no recibe actualizaciones, tampoco de seguridad. El servidor Go responde a la misma API con
+la misma base de datos, los mismos ajustes y los mismos secretos, así que la aplicación web y las aplicaciones de Android
+y TV funcionan con él sin cambios.
 
 ## Antes de empezar {#requirements}
 
 | Recurso | Cantidad |
 | --- | --- |
 | Memoria | Unos 200 MB |
-| Disco | Unos 30 MB para la imagen |
+| Disco | De 30 a 45 MB para la imagen |
 
-Qué cambia en su stack: el contenedor `typetype-server` usa la imagen Go. En su primer arranque añade
-una tabla, `go_schema_state`, a la base de datos y deja todo lo demás como está.
+## ¿Todavía usa el servidor Kotlin? {#install}
 
-Haga primero una copia de la base de datos ([Copias de seguridad](./maintenance#database)) si la instancia está en uso.
-
-## Pasar una instalación anterior al servidor Go {#install}
-
-Si su instancia todavía usa el servidor Kotlin, le recomiendo empezar la migración ahora: el servidor
-Go es más rápido, y sus comentarios ayudan a terminarlo.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash -s -- --server go
-```
-
-El instalador conserva esta elección en las actualizaciones siguientes. El servidor Go sigue `--version`
-y `--rc` como las demás imágenes. Sus imágenes llevan la versión de TypeType desde 1.21.0, así que un stack
-fijado en una versión anterior conserva el servidor Kotlin. Con `--beta`, sigue sus imágenes beta.
-
-## Usar el servidor Kotlin {#switch-back}
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash -s -- --server kotlin
-```
-
-Sirve tanto para una instalación nueva como para una existente, y el instalador conserva la elección en
-las actualizaciones siguientes. Lo que el servidor Go escribió sigue siendo legible por el servidor Kotlin.
-
-## A mano {#install-by-hand}
-
-Añada `docker-compose.go.yml` a los archivos de Compose que ya usa:
-
-```sh
-docker compose -f docker-compose.yml -f docker-compose.go.yml --env-file .env up -d typetype-server
-```
+Cambie ahora: [Migrar al servidor Go](./migrate-to-go) explica cada caso paso a paso, con el instalador, con los archivos
+Compose oficiales o con su propio archivo.
 
 ## Conviene saber {#differences}
 
 - Los registros del servidor van a la salida del contenedor (`docker compose logs typetype-server`), no a archivos.
+- La imagen contiene un solo programa y ningún shell. `docker exec` con `sh`, `wget` o `curl` no funciona en ella.
+- El healthcheck es `["CMD", "/ko-app/typetype-server", "health"]`. Desde fuera, use `GET /health` en el puerto 8080.

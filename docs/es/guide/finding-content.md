@@ -19,6 +19,8 @@ viendo. Puedes ajustar lo que aparece, u ocultar las recomendaciones por complet
 [Configuración](./settings#what-you-see), y elegir una página de inicio
 predeterminada distinta si prefieres abrir directamente en Suscripciones.
 
+Desde la 1.23.0, **Remove from Continue watching**, en el menú de un vídeo, lo quita de esa fila. Sigue en tu historial.
+
 ![El feed de inicio](/screenshot-home.png)
 
 ## Canales {#channels}

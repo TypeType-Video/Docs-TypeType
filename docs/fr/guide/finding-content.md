@@ -19,6 +19,9 @@ regarder. Vous pouvez ajuster ce qui s'affiche, ou masquer entièrement les
 recommandations, dans les [Paramètres](./settings#what-you-see), et choisir une page
 d'accueil par défaut différente si vous préférez ouvrir directement sur Abonnements.
 
+À partir de la 1.23.0, **Retirer de « Continuer à regarder »**, dans le menu d'une vidéo, l'enlève de cette rangée. Elle
+reste dans votre historique.
+
 ![Le fil d'accueil](/screenshot-home.png)
 
 ## Chaînes {#channels}

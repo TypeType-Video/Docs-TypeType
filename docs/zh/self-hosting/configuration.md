@@ -120,24 +120,15 @@ Server 从它自己的环境中读取这些值。受支持的 Compose 文件不�
 
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
-| `YOUTUBE_OPENS_PER_MINUTE` | `0`（不限制） | 整个实例每分钟在 YouTube 打开的视频数。超过之后，每个视频都要排队等候，最多等 30 秒。没有人在等的视频从不排队：要么立刻发出，要么不发。 |
-| `YOUTUBE_SESSION_RENEWAL` | 开启 | 一分钟内有三个视频被拒绝后，Server 向 Token 请求一次新会话，然后等待两分钟。设为 `off` 可以关闭。 |
-| `YOUTUBE_LIVE_PROBE` | 先询问直播客户端 | 设为 `after` 时先询问普通客户端，只有它判断为直播的内容才询问直播客户端。适用于繁忙的实例：直播客户端一次只处理一个视频。 |
-| `STREAM_PREVIEWS` | 开启 | 设为 `off` 时，拒绝一切在有人观看之前发起的视频请求，例如鼠标悬停在卡片上时。 |
-| `SABR_INITIALIZATION_RANGE` | 开启 | 设为 `off` 时，跳过一个对某些地址来说每次播放都会被 YouTube 拒绝的请求。 |
-| `EXTRACTOR_SIMULTANEOUS_REQUESTS_PER_HOST` | `64` | 提取器同时发往同一主机的请求数上限 |
-| `EXTRACTOR_HTTP_VERSION` | HTTP/2 | 设为 `1` 时每个连接只发一个请求。如果 Server 在人多时停止响应而处理器却是空闲的，请使用它。 |
 | `SUBSCRIPTION_FEED_MAX_CONCURRENT_FETCHES` | `20` | 构建订阅信息流时同时请求的频道页面数；只能调低 |
 | `SUBSCRIPTION_FEED_FRESHNESS_SECONDS` | `720` | Server 为正在查看订阅动态的观众刷新动态的间隔，范围 300 秒到一天 |
 | `SUBSCRIPTION_FEED_ACTIVE_WINDOW_SECONDS` | `3600` | 观众最后一次打开动态后，Server 继续刷新它的时长，范围 300 秒到七天 |
-| `YOUTUBE_REQUEST_LOG` | 关闭 | 设为 `1` 时，每个发往 YouTube 的请求写一行日志。仅用于诊断。 |
 
 ```yaml
 services:
   typetype-server:
     environment:
-      YOUTUBE_OPENS_PER_MINUTE: "120"
-      YOUTUBE_LIVE_PROBE: after
+      SUBSCRIPTION_FEED_FRESHNESS_SECONDS: "1800"
 ```
 
 把它保存为部署目录中的 `docker-compose.override.yml`，然后重新创建 Server：
@@ -149,6 +140,47 @@ docker compose up -d --force-recreate typetype-server
 Server 从不主动向 YouTube 请求字幕轨的文本；那是 YouTube 看管得最严的地址。
 
 读取订阅动态不会再触发刷新。Server 每分钟在后台刷新那些在活跃时间窗口内打开过动态的观众的动态，条件是动态已经比新鲜度值加上每位观众各自的小偏移更旧。只有还完全没有动态的观众，才会当场为其生成。
+
+## 当 YouTube 拒绝你的地址时 {#youtube-exits}
+
+YouTube 可能会拒绝实例所使用的出口地址。这时所有人的视频都会失败，直到地址改变或 YouTube 放行。从 1.23.0 起，有两项可选设置可以缓解。和上面的设置一样，请用针对 `typetype-server` 的 Compose 覆盖文件来设置。
+
+### 自动更换 VPN 服务器 {#youtube-egress}
+
+如果 Server 和 Token 已经通过 [gluetun](https://github.com/qdm12/gluetun) VPN 访问 YouTube（两者都设置了 `YOUTUBE_OUTBOUND_PROXY_URL`），那么当 YouTube 拒绝当前 VPN 服务器时，Server 可以让 gluetun 换到另一台。
+
+| 变量 | 用途 |
+| --- | --- |
+| `YOUTUBE_EGRESS_GLUETUN_URL` | gluetun 控制服务器的地址，例如 `http://gluetun:8000` |
+| `YOUTUBE_EGRESS_GLUETUN_API_KEY` | 它的 API 密钥；用文件提供时使用 `YOUTUBE_EGRESS_GLUETUN_API_KEY_FILE` |
+| `YOUTUBE_EGRESS_GLUETUN_SERVERS` | 可选，用逗号分隔：可供选择的 VPN 服务器名称，与 gluetun 的 `SERVER_NAMES` 相同。留空时由 gluetun 自行选择并重新连接。 |
+
+```yaml
+services:
+  typetype-server:
+    environment:
+      YOUTUBE_EGRESS_GLUETUN_URL: http://gluetun:8000
+      YOUTUBE_EGRESS_GLUETUN_API_KEY: your-control-server-key
+      YOUTUBE_EGRESS_GLUETUN_SERVERS: "CH#10,NL#25,SE#7"
+```
+
+gluetun 必须在它的 `/gluetun/auth/config.toml` 中允许以下四个调用：
+
+```toml
+[[roles]]
+name = "typetype"
+routes = ["GET /v1/vpn/status", "PUT /v1/vpn/status", "PUT /v1/vpn/settings", "GET /v1/publicip/ip"]
+auth = "apikey"
+apikey = "your-control-server-key"
+```
+
+Server 最多每十分钟更换一次，并且只保留 YouTube 接受的 VPN 服务器。如果提供了列表，它会跳过一小时内被拒绝过的服务器；全都不行时，会回到最近一台可用的服务器。在此期间，播放器会提示服务器正在更换连接，之后视频会自动开始播放。
+
+没有这些设置时，什么都不会自动更换：播放器会提示 YouTube 正在封锁服务器。
+
+### 评论的第二个出口 {#youtube-comments-exit}
+
+有时 YouTube 只对某个地址拒绝评论，而视频仍能播放。`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` 为 Server 提供第二个代理，当第一个地址被拒绝时用来获取评论。
 
 ## 推荐服务 {#recommender}
 
@@ -216,5 +248,5 @@ docker compose config
 
 - [当前的 `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [稳定版 Compose 的环境](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Server 加载环境的代码](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [YouTube 登录路由](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Server 加载环境的代码](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/config/config.go)
+- [YouTube 登录路由](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/youtube_session.go)

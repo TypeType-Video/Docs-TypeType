@@ -19,14 +19,13 @@ vídeos, la [Guía del usuario](/es/guide/).
 | App de iOS | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | Cliente de iPhone y iPad |
 | App de tvOS | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Cliente de Apple TV |
 | Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Tareas de descarga, muxing, almacenamiento |
-| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Orden opcional de la portada, experimental |
-| Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Investigación | Estudios para las recomendaciones, no es un servicio |
+| Recommender | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Python | Orden opcional de la portada |
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | Los archivos Compose, el instalador y el script de release |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | Índice TOML | La lista de plugins que un servidor puede instalar |
 
-El servidor Kotlin, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), todavía hace funcionar
-instalaciones antiguas. El servidor Go responde a la misma API con la misma base de datos, así que cada cliente funciona
-con ambos; el trabajo nuevo se hace en Go.
+El servidor Kotlin, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), está archivado: la
+1.22.0 es su última versión. Consulte [Migrar al servidor Go](/es/self-hosting/migrate-to-go) si una instancia todavía lo
+usa.
 
 ## Cómo se comunican {#how-they-talk}
 

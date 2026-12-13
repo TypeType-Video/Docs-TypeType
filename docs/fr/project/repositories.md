@@ -8,7 +8,7 @@ Chaque composant de TypeType a une limite de responsabilité étroite, ses propr
 | --- | --- | --- |
 | Docker Compose, installateur, mise à jour, migration ou retour arrière | [TypeType](https://github.com/TypeType-Video/TypeType) | `docker-compose*.yml`, `scripts/` |
 | Page, route, nginx, réglage dans les paramètres, interface de compte ou commandes du lecteur | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | `apps/web/src/`, `nginx.conf` |
-| Extraction, route d'API, données de compte, import, recommandation ou session de lecture | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `src/main/kotlin/dev/typetype/server/` |
+| Extraction, route d'API, données de compte, import, recommandation ou session de lecture | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `internal/`, `cmd/` |
 | Jeton PO, décodeur du lecteur YouTube, métadonnées de sous-titres ou connexion YouTube par code | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | `src/` |
 | File de téléchargement, transfert, multiplexage, stockage ou artefact | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | `cmd/`, `internal/`, `migrations/` |
 | Mise en tampon MSE, planification des segments, déplacement, changement de qualité ou reprise de lecture | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | `src/` |
@@ -57,25 +57,25 @@ Le dépôt est sous licence MIT.
 
 ## Server {#server}
 
-Server est une application Kotlin/Ktor sur JDK 25. Il utilise PipePipeExtractor pour les services de médias pris en charge, PostgreSQL via Exposed et HikariCP pour l'état persistant, et Dragonfly via le protocole Redis pour l'état du cache.
+Server est un seul programme Go, compilé avec Go 1.27 en un binaire statique. Il parle lui-même aux services de médias, garde l'état persistant dans PostgreSQL et utilise Dragonfly comme cache, via le protocole Redis.
 
 Points d'entrée utiles :
 
-- `Application.kt` et `ApplicationRoutes.kt` pour le câblage des services et des routes ;
-- `routes/` pour le contrat HTTP ;
-- `services/` pour le comportement de l'application, de l'extraction et de la lecture ;
-- `db/` pour les tables et les migrations ;
-- `openapi.yaml` et `openapi/` pour le contrat d'API publié.
+- `cmd/typetype-server` pour le démarrage du programme ;
+- `internal/api` pour les routes HTTP, et `api/` pour le contrat OpenAPI publié ;
+- `internal/youtube`, `internal/bilibili` et `internal/niconico` pour les services de médias ;
+- `internal/sabr` pour les sessions de lecture YouTube ;
+- `internal/db` pour les tables et les migrations ;
+- `internal/portability` pour les imports et exports, `internal/plugins` pour les plugins.
 
 Vérifications :
 
 ```sh
-./gradlew test
-./gradlew shadowJar
-./gradlew validateOpenApi
+go vet ./...
+go test ./...
 ```
 
-Le dépôt est sous licence GPL-3.0 en raison de son intégration de l'extracteur.
+Le dépôt est sous licence AGPL-3.0. L'ancien serveur Kotlin est archivé dans [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin) : la 1.22.0 est sa dernière version.
 
 ## Token {#token}
 
@@ -157,7 +157,7 @@ Le dépôt est sous licence MIT.
 
 ## Signals {#signals}
 
-TypeType-Signals est le service de recommandations optionnel : un service Python qui contient les algorithmes d'accueil et rien d'autre. Server l'appelle, récupère les vidéos qu'il demande et filtre ce qui revient. Il est expérimental.
+TypeType-Signals est le service de recommandations optionnel : un service Python qui contient les algorithmes d'accueil et rien d'autre. Server l'appelle, récupère les vidéos qu'il demande et filtre ce qui revient.
 
 ```sh
 docker compose up -d --build

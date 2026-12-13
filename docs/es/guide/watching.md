@@ -52,6 +52,26 @@ muestran en la barra de progreso y pueden **omitirse o simplemente marcarse**
 automáticamente. Tú decides el comportamiento y qué categorías cuentan, consulta
 [Configuración](./settings#sponsorblock).
 
+### Añadir un segmento o votar {#sponsorblock-contribute}
+
+Desde la 1.23.0, con la sesión iniciada, el botón **SponsorBlock** bajo un vídeo de YouTube te permite participar:
+
+- **Add a segment**: pon **Start** y **End** a mano o con **Now**, compruébalo con **Preview**, elige una categoría y
+  envíalo.
+- Di **This segment is right** o **This segment is wrong** para un segmento que añadió otra persona.
+
+Lo que envías va directamente de tu navegador a [SponsorBlock](https://sponsor.ajay.app), un proyecto público, y todos los
+que lo usan ven el resultado. Va firmado con un identificador privado único de tu cuenta. Si ya usas la extensión
+oficial, pega su identificador en **SponsorBlock private ID**, en [Configuración](./settings#sponsorblock), para
+conservar tu historial.
+
+## Me gusta, no me gusta y comentarios {#reactions}
+
+**Like** añade un vídeo a tus vídeos que te gustan. **Dislike** pide menos vídeos así: mira
+[cómo cuenta](./algorithm). Ambos se quedan en tu instancia, YouTube nunca los recibe.
+
+Desde la 1.23.0, **Translate** bajo un comentario en otro idioma lo muestra en el tuyo.
+
 ## Atajos de teclado {#keyboard-shortcuts}
 
 Las teclas estándar del reproductor están disponibles:
@@ -94,12 +114,19 @@ Retrying…** y vuelve a intentarlo tras la espera que pide el servidor. Si el s
 sigue sin estar disponible, el mensaje te pide que lo intentes de nuevo en un
 momento.
 
+Desde la 1.23.0, cuando YouTube bloquea el servidor, el reproductor lo dice. **YouTube is blocking this server. Switching
+to another connection...** significa que puedes esperar: el vídeo empieza por sí solo. **YouTube is blocking this server
+right now. Try again later.** significa que el servidor no tiene otra conexión a la que pasar.
+
 ## Transmisiones en directo {#livestreams}
 
 Las transmisiones en directo de YouTube usan el reproductor SABR nativo de TypeType.
 El reproductor sigue el punto en directo automáticamente, sigue almacenando en búfer
 durante breves interrupciones de red, y permite desplazarse dentro de la ventana DVR
 cuando la transmisión la ofrece.
+
+Desde la 1.23.0, un directo se reproduce hasta en 2160p cuando YouTube lo ofrece, y puedes retroceder desde la barra de
+progreso.
 
 ## Reproductor incrustado {#embedded-player}
 

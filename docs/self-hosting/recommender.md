@@ -1,9 +1,4 @@
-# Recommender (experimental)
-
-::: warning Experimental
-The recommender is at version 0.0.1. Its algorithms, settings and resource needs can
-still change between updates.
-:::
+# Recommender
 
 The recommender is an optional service, published as
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals). It lets each
@@ -62,15 +57,15 @@ Pick one of the three ways below.
    press Enter:
 
    ```text
-   [install] Optional: the recommender (experimental) lets each user pick the algorithm of their home page.
+   [install] Optional: the recommender lets each user pick the algorithm of their home page.
    [install] It needs about 2 GB of memory and 1 GB of disk, and downloads a language model on first start.
-   Add the experimental recommender? [y/N]:
+   Add the recommender? [y/N]:
    ```
 
 2. The installer confirms the choice, then asks before starting anything:
 
    ```text
-   [install] Recommender (experimental) added to the stack.
+   [install] Recommender added to the stack.
    [install] Validating the resolved Compose stack...
    Proceed with Docker pull + startup in <your stack directory>? [y/N]:
    ```
@@ -276,7 +271,7 @@ cd "$STACK_DIR"
    ```
 
    ```json
-   {"service":"recommender","version":"0.0.1","revision":"...","shortRevision":"...","buildTime":"..."}
+   {"service":"recommender","version":"1.23.0","revision":"...","shortRevision":"...","buildTime":"..."}
    ```
 
    An empty answer or an error means Server does not see the service: see
@@ -291,14 +286,14 @@ cd "$STACK_DIR"
    The answer contains:
 
    ```json
-   "recommender":{"installed":true,"enabled":true,"experimental":true}
+   "recommender":{"installed":true,"enabled":true,"experimental":false}
    ```
 
    `installed` is true as soon as Server knows the service. `enabled` is the
    instance-wide switch described next.
 
 5. In the web app, **Settings**, then **About**, shows a line **Algorithm** with the
-   version `0.0.1`.
+   version `1.23.0`.
 
 ## Switch it on {#enable}
 
@@ -306,7 +301,7 @@ Installing the service shows nothing to users until the instance offers it.
 
 1. Sign in as an administrator and open the admin console.
 2. Open the **Recommender** section.
-3. Switch on **Offer the experimental home page**. It is already on if `.env` holds
+3. Switch on **Offer the home page by algorithm**. It is already on if `.env` holds
    `RECOMMENDER_ENABLED=true`.
 4. Reload the web app: **Algorithm** appears in the menu.
 
@@ -327,7 +322,7 @@ decides:
 
 | Control | Effect |
 | --- | --- |
-| **Offer the experimental home page** | Off, everyone keeps the standard home page and the Algorithm page disappears. On, each user chooses to turn it on. |
+| **Offer the home page by algorithm** | Off, everyone keeps the standard home page and the Algorithm page disappears. On, each user chooses to turn it on. |
 | **On for everyone by default** | Off by default. On, every user gets the home page by algorithm at once and can turn it off. |
 | **Algorithms offered** | Which algorithms users may pick. Nothing selected means all of them. |
 | **Preselected algorithm** | The one a user gets before choosing. **The service's own choice** follows `RECOMMENDER_DEFAULT_ALGORITHM`. |
@@ -558,7 +553,7 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 | `no such service: typetype-recommender` | The command names only `docker-compose.yml` | Add `-f docker-compose.recommender.yml`. |
 | The container is killed and restarts, `OOMKilled` in `docker inspect` | It reached `RECOMMENDER_MEMORY_LIMIT` | Raise the limit, or keep the defaults of [Memory against speed](#memory). |
 | `/version/recommender` answers nothing | Server was not recreated with the overlay, or the shared secret is missing | Run the two commands of [C. By hand](#manual), steps 3 and 4, again. |
-| **Algorithm** is not in the menu | The instance does not offer it | Admin console, **Recommender**, **Offer the experimental home page**; then reload the page. |
+| **Algorithm** is not in the menu | The instance does not offer it | Admin console, **Recommender**, **Offer the home page by algorithm**; then reload the page. |
 | The home page stays the standard one | The page was not ready in time, or the account has no data | Reload after a few seconds. In the admin console, **Returns to the standard home page** counts how often it happens. |
 | **State of the service** says **Not answering** | The service is down or still starting | Check its status and log as above. Home pages are the standard ones meanwhile. |
 
@@ -567,4 +562,4 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 - [Signals repository](https://github.com/TypeType-Video/TypeType-Signals)
 - [Recommender overlay](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.recommender.yml)
 - [Installer](https://github.com/TypeType-Video/TypeType/blob/main/scripts/install-stack.sh)
-- [Server's recommender configuration](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)
+- [Server's recommender configuration](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/config.go)

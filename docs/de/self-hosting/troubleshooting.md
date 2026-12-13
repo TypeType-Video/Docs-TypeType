@@ -89,14 +89,20 @@ antwortet, antwortet Server mit einem bestimmten Status statt mit einem allgemei
 | Status | Bedeutung |
 | --- | --- |
 | `503` | YouTube weist die Instanz vorerst ab, oft mit „Sign in to confirm you're not a bot“ |
-| `429` | YouTube drosselt die Instanz, oder das Limit `YOUTUBE_OPENS_PER_MINUTE` lässt das Video warten |
+| `429` | YouTube drosselt die Instanz |
 | `504` | YouTube hat nicht vor Ablauf der Extraktionszeit geantwortet |
 
 `503` und `429` tragen einen `Retry-After`-Header, 60 Sekunden, sofern Server keine
 bessere Wartezeit kennt. Der Web-Player wartet so lange, zeigt **Der Videodienst ist
 ausgelastet. Neuer Versuch…** und versucht es erneut. Solange YouTube die Adresse
-sperrt, pausiert Server seine YouTube-Anfragen, erneuert seine Sitzung einmal und
-macht weiter, sobald die Sperre aufgehoben ist.
+sperrt, pausiert Server seine YouTube-Anfragen und macht weiter, sobald die Sperre
+aufgehoben ist.
+
+Ab 1.23.0 sagen die Player, was los ist:
+
+- **YouTube blockiert diesen Server. Wechsel zu einer anderen Verbindung...**: Server wechselt seinen VPN-Server, wie unter
+  [Den VPN-Server automatisch wechseln](./configuration#youtube-egress) eingerichtet. Das Video startet von selbst.
+- **YouTube blockiert diesen Server gerade. Versuche es später erneut.**: Nichts ändert die Adresse für Sie. Warten Sie, oder geben Sie der Instanz einen anderen Weg ins Netz.
 
 Prüfen Sie vom Host aus, ob Token bereit ist; ersetzen Sie `8081`, wenn Sie
 `HOST_PORT_TOKEN` geändert haben:
@@ -107,8 +113,8 @@ curl -i http://127.0.0.1:8081/ready
 
 `/ready` antwortet mit `503`, bis Token eine bereite BotGuard-Sitzung und ein
 TV-Token hat. Bleibt es bei `503`, lesen Sie die Token-Logs, bevor Sie Server
-untersuchen. Kehren die Sperren zurück, senken Sie die Last mit den Einstellungen
-unter [Grenzen für Anfragen an YouTube](./configuration#youtube-request-limits).
+untersuchen. Kehren die Sperren zurück, siehe
+[Wenn YouTube Ihre Adresse ablehnt](./configuration#youtube-exits).
 
 ## Unerwartete Abmeldungen {#unexpected-sign-outs}
 

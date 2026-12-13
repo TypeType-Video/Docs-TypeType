@@ -16,7 +16,7 @@ flowchart LR
     user([Browser or API client])
     web[TypeType-Frontend<br/>React application and nginx]
     player[TypeType-Player<br/>MSE playback package]
-    server[TypeType-Server<br/>Kotlin API]
+    server[TypeType-Server<br/>Go API]
     token[TypeType-Token<br/>YouTube tokens, decoder, sessions]
     downloader[TypeType-Downloader<br/>download and mux jobs]
     pg[(PostgreSQL)]
@@ -91,5 +91,5 @@ Verhalten der aktuellen Version bleibt der zuständige Quellcode.
 
 - [Zentraler Compose-Stack](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [Mitgelieferte nginx-Konfiguration](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Verdrahtung der Server-Anwendung](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Verdrahtung der Server-Anwendung](https://github.com/TypeType-Video/TypeType-Server/blob/dev/cmd/typetype-server/main.go)
 - [Quellbaum des Frontends](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

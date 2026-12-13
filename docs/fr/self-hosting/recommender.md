@@ -1,9 +1,4 @@
-# Service de recommandations (expérimental)
-
-::: warning Expérimental
-Le service de recommandations est en version 0.0.1. Ses algorithmes, ses réglages et
-ses besoins en ressources peuvent encore changer d'une mise à jour à l'autre.
-:::
+# Service de recommandations
 
 Le service de recommandations est optionnel. Il est publié sous le nom
 [TypeType Signals](https://github.com/TypeType-Video/TypeType-Signals). Il permet à
@@ -64,15 +59,15 @@ Choisissez l'une des trois façons ci-dessous.
    appuyez simplement sur Entrée :
 
    ```text
-   [install] Optional: the recommender (experimental) lets each user pick the algorithm of their home page.
+   [install] Optional: the recommender lets each user pick the algorithm of their home page.
    [install] It needs about 2 GB of memory and 1 GB of disk, and downloads a language model on first start.
-   Add the experimental recommender? [y/N]:
+   Add the recommender? [y/N]:
    ```
 
 2. L'installateur confirme le choix, puis demande avant de démarrer quoi que ce soit :
 
    ```text
-   [install] Recommender (experimental) added to the stack.
+   [install] Recommender added to the stack.
    [install] Validating the resolved Compose stack...
    Proceed with Docker pull + startup in <votre dossier de stack>? [y/N]:
    ```
@@ -283,7 +278,7 @@ cd "$STACK_DIR"
    ```
 
    ```json
-   {"service":"recommender","version":"0.0.1","revision":"...","shortRevision":"...","buildTime":"..."}
+   {"service":"recommender","version":"1.23.0","revision":"...","shortRevision":"...","buildTime":"..."}
    ```
 
    Une réponse vide ou une erreur veut dire que Server ne voit pas le service : voir
@@ -298,14 +293,14 @@ cd "$STACK_DIR"
    La réponse contient :
 
    ```json
-   "recommender":{"installed":true,"enabled":true,"experimental":true}
+   "recommender":{"installed":true,"enabled":true,"experimental":false}
    ```
 
    `installed` est vrai dès que Server connaît le service. `enabled` est
    l'interrupteur de l'instance, décrit juste après.
 
 5. Dans l'application web, **Paramètres**, puis **À propos**, affiche une ligne
-   **Algorithme** avec la version `0.0.1`.
+   **Algorithme** avec la version `1.23.0`.
 
 ## L'activer {#enable}
 
@@ -314,7 +309,7 @@ pas.
 
 1. Connectez-vous en administrateur et ouvrez la console d'administration.
 2. Ouvrez la section **Recommandations**.
-3. Activez **Proposer l'accueil expérimental**. C'est déjà fait si `.env` contient
+3. Activez **Proposer l'accueil par algorithme**. C'est déjà fait si `.env` contient
    `RECOMMENDER_ENABLED=true`.
 4. Rechargez l'application web : **Algorithme** apparaît dans le menu.
 
@@ -335,7 +330,7 @@ administrateur décide :
 
 | Contrôle | Effet |
 | --- | --- |
-| **Proposer l'accueil expérimental** | Désactivé, tout le monde garde l'accueil habituel et la page Algorithme disparaît. Activé, chaque utilisateur choisit de l'activer. |
+| **Proposer l'accueil par algorithme** | Désactivé, tout le monde garde l'accueil habituel et la page Algorithme disparaît. Activé, chaque utilisateur choisit de l'activer. |
 | **Activé par défaut pour tous** | Désactivé par défaut. Activé, chaque utilisateur obtient tout de suite l'accueil par algorithme et peut le désactiver. |
 | **Algorithmes proposés** | Les algorithmes que les utilisateurs peuvent choisir. Aucun coché veut dire tous. |
 | **Algorithme présélectionné** | Celui qu'un utilisateur a avant de choisir. **Le choix du service** suit `RECOMMENDER_DEFAULT_ALGORITHM`. |
@@ -534,7 +529,7 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 | `no such service: typetype-recommender` | La commande ne nomme que `docker-compose.yml` | Ajoutez `-f docker-compose.recommender.yml`. |
 | Le conteneur est tué et redémarre, `OOMKilled` dans `docker inspect` | Il a atteint `RECOMMENDER_MEMORY_LIMIT` | Augmentez la limite, ou gardez les valeurs par défaut de [Mémoire contre vitesse](#memory). |
 | `/version/recommender` ne répond rien | Server n'a pas été recréé avec le fichier du service, ou le secret partagé manque | Relancez les deux commandes de [C. À la main](#manual), étapes 3 et 4. |
-| **Algorithme** n'est pas dans le menu | L'instance ne le propose pas | Console d'administration, **Recommandations**, **Proposer l'accueil expérimental** ; puis rechargez la page. |
+| **Algorithme** n'est pas dans le menu | L'instance ne le propose pas | Console d'administration, **Recommandations**, **Proposer l'accueil par algorithme** ; puis rechargez la page. |
 | L'accueil reste l'accueil habituel | La page n'était pas prête à temps, ou le compte n'a pas de données | Rechargez après quelques secondes. Dans la console d'administration, **Retours à l'accueil habituel** compte combien de fois cela arrive. |
 | **État du service** affiche **Ne répond pas** | Le service est arrêté ou démarre encore | Vérifiez son état et son journal comme ci-dessus. En attendant, les accueils sont les accueils habituels. |
 
@@ -543,4 +538,4 @@ docker compose -f docker-compose.yml -f docker-compose.recommender.yml logs --ta
 - [Dépôt de Signals](https://github.com/TypeType-Video/TypeType-Signals)
 - [Fichier Compose du service](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.recommender.yml)
 - [Installateur](https://github.com/TypeType-Video/TypeType/blob/main/scripts/install-stack.sh)
-- [Configuration du service côté Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/services/RecommenderConfig.kt)
+- [Configuration du service côté Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/recommender/config.go)

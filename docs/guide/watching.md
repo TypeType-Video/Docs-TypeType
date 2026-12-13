@@ -50,6 +50,25 @@ Community-marked segments (sponsors, self-promotion, and more) are shown on the
 seek bar and can be **skipped or just marked** automatically. You decide the behavior
 and which categories count, see [Settings](./settings#sponsorblock).
 
+### Add a segment or vote {#sponsorblock-contribute}
+
+From 1.23.0, once you are signed in, the **SponsorBlock** button under a YouTube video lets you take part:
+
+- **Add a segment**: set **Start** and **End** by hand or with **Now**, check it with **Preview**, choose a category, then
+  send it.
+- Say **This segment is right** or **This segment is wrong** for a segment someone else added.
+
+What you send goes straight from your browser to [SponsorBlock](https://sponsor.ajay.app), a public project, and everyone
+who uses it sees the result. It is signed with one private ID for your account. If you already use the official
+extension, paste its ID under **SponsorBlock private ID** in [Settings](./settings#sponsorblock) to keep your history.
+
+## Like, dislike and comments {#reactions}
+
+**Like** adds a video to your liked videos. **Dislike** asks for less of the same: see
+[how a dislike counts](./algorithm). Both stay on your instance, and YouTube never gets them.
+
+From 1.23.0, **Translate** under a comment in another language shows it in yours.
+
 ## Keyboard shortcuts
 
 The standard player keys are available:
@@ -91,11 +110,17 @@ If YouTube limits the instance, the player shows **The video service is busy.
 Retrying…** and tries again after the delay the server asks for. If the service
 stays unavailable, the message asks you to try again in a moment.
 
+From 1.23.0, when YouTube blocks the server, the player says so. **YouTube is blocking this server. Switching to another
+connection...** means that you can wait: your video starts on its own. **YouTube is blocking this server right now. Try
+again later.** means that the server has no other connection to switch to.
+
 ## Livestreams
 
 YouTube livestreams use TypeType's native SABR player. The player follows the live
 edge automatically, keeps buffering ahead during short network interruptions, and
 allows seeking within the DVR window when the stream provides one.
+
+From 1.23.0, a livestream plays up to 2160p when YouTube offers it, and you can rewind it from the progress bar.
 
 ## Embedded player
 

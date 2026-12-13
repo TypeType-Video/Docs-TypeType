@@ -63,3 +63,9 @@ BiliBili.
 
 Desde tu perfil gestionas los detalles de tu cuenta. Los administradores también
 obtienen un área **Admin** para revisar informes de errores y gestionar la instancia.
+
+## Cuentas suspendidas {#suspended}
+
+Un administrador puede suspender una cuenta con **Suspend**. Desde la 1.23.0, esto cierra la sesión de la cuenta y de sus
+perfiles en todas partes y rechaza nuevos inicios de sesión con **This account is suspended. Contact the administrator of
+this instance.** No se borra nada: **Unsuspend** devuelve la cuenta tal como estaba.

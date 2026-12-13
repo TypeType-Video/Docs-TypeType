@@ -7,11 +7,11 @@
         "docs:preview": "vitepress preview docs"
     },
     "devDependencies": {
-        "mermaid": "^12.2.0",
+        "mermaid": "^12.4.1",
         "vitepress": "^1.6.4",
-        "vue": "^3.5.44"
+        "vue": "^3.5.47"
     },
     "overrides": {
-        "vite": "6.4.3"
+        "vite": "6.4.4"
     }
 }

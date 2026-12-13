@@ -55,3 +55,9 @@ The **BiliBili** tab at the top of the same page connects a BiliBili account.
 
 From your profile you manage your account details. Administrators also get an **Admin**
 area to review bug reports and manage the instance.
+
+## Suspended accounts {#suspended}
+
+An administrator can **Suspend** an account. From 1.23.0, this signs the account and its profiles out everywhere and
+refuses new sign-ins with **This account is suspended. Contact the administrator of this instance.** Nothing is deleted:
+**Unsuspend** gives the account back as it was.

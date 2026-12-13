@@ -17,8 +17,8 @@
 | Kodi 插件 | [TypeType-Kodi](https://github.com/TypeType-Video/TypeType-Kodi) | Python | Kodi 客户端 |
 | 插件 | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML 索引 | 服务器可以安装的插件列表 |
 
-Kotlin 服务器 [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin) 仍在运行较旧的安装。Go 服务器
-以相同的数据库提供相同的 API，因此每个客户端都能与两者配合使用；新的开发工作都在 Go 中进行。
+Kotlin 服务器 [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin) 已归档，1.22.0 是它的最后一个版本。
+如果有实例仍在使用它，见[迁移到 Go 服务器](/zh/self-hosting/migrate-to-go)。
 
 ## 它们如何通信 {#how-they-talk}
 

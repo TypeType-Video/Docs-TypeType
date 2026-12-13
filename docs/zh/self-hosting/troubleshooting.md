@@ -64,10 +64,15 @@ docker compose exec -T garage /garage key list
 | 状态码 | 含义 |
 | --- | --- |
 | `503` | YouTube 暂时拒绝该实例，常见提示是 "Sign in to confirm you're not a bot" |
-| `429` | YouTube 对实例限流，或者 `YOUTUBE_OPENS_PER_MINUTE` 限制让视频需要排队等待 |
+| `429` | YouTube 对实例限流 |
 | `504` | YouTube 没有在提取超时前响应 |
 
-`503` 和 `429` 会带上 `Retry-After` 头，默认 60 秒，除非 Server 知道更合适的等待时间。网页播放器会等待这么久，显示**视频服务繁忙，正在重试…**，然后重试。在 YouTube 封锁地址期间，Server 会暂停对 YouTube 的请求，续期一次会话，并在封锁解除后恢复。
+`503` 和 `429` 会带上 `Retry-After` 头，默认 60 秒，除非 Server 知道更合适的等待时间。网页播放器会等待这么久，显示**视频服务繁忙，正在重试…**，然后重试。在 YouTube 封锁地址期间，Server 会暂停对 YouTube 的请求，并在封锁解除后恢复。
+
+从 1.23.0 起，播放器会说明正在发生什么：
+
+- **YouTube 正在屏蔽此服务器，正在切换到其他连接...**：Server 正在按照[自动更换 VPN 服务器](./configuration#youtube-egress)的设置更换 VPN 服务器。视频会自动开始播放。
+- **YouTube 目前正在屏蔽此服务器，请稍后再试。**：没有任何机制替你更换地址。请等待，或者为实例提供另一个出口。
 
 在主机上检查 Token 是否就绪；如果改过 `HOST_PORT_TOKEN`，请替换 `8081`：
 
@@ -75,7 +80,7 @@ docker compose exec -T garage /garage key list
 curl -i http://127.0.0.1:8081/ready
 ```
 
-在 Token 准备好 BotGuard 会话和 TV 令牌之前，`/ready` 会返回 `503`。如果它一直是 `503`，请先查看 Token 日志，再排查 Server。如果封锁反复出现，请用[对 YouTube 的请求限制](./configuration#youtube-request-limits)中的设置降低压力。
+在 Token 准备好 BotGuard 会话和 TV 令牌之前，`/ready` 会返回 `503`。如果它一直是 `503`，请先查看 Token 日志，再排查 Server。如果封锁反复出现，见[当 YouTube 拒绝你的地址时](./configuration#youtube-exits)。
 
 ## 意外登出 {#unexpected-sign-outs}
 

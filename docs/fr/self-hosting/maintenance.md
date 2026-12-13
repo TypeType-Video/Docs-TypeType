@@ -216,6 +216,6 @@ docker compose down      # retirer les conteneurs, garder les volumes (données 
 ## Ressources {#resources}
 
 Une petite instance est à l'aise avec environ 2 Go de RAM. Les composants les plus
-lourds sont le serveur API (JVM) et la base de données. Le téléchargeur est celui qui
+lourds sont le serveur API et la base de données. Le téléchargeur est celui qui
 travaille le plus le disque et le réseau pendant que des tâches tournent ; il est au
 repos le reste du temps.

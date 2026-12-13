@@ -19,13 +19,12 @@ plugins. Operators who run an instance want [Self-hosting](/self-hosting/introdu
 | iOS app | [TypeType-IOS](https://github.com/TypeType-Video/TypeType-IOS) | Swift | iPhone and iPad client |
 | tvOS app | [TypeType-tvOS](https://github.com/TypeType-Video/TypeType-tvOS) | Swift | Apple TV client |
 | Downloader | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | Go | Download jobs, muxing, storage |
-| Recommender | [TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) | Python | Optional home page ordering, experimental |
-| Signals | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Research | Studies for the recommendations, not a service |
+| Recommender | [TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) | Python | Optional home page ordering |
 | Stack | [TypeType](https://github.com/TypeType-Video/TypeType) | Compose, shell | The Compose files, the installer and the release script |
 | Plugins | [TypeType-Plugins](https://github.com/TypeType-Video/TypeType-Plugins) | TOML index | The list of plugins a server can install |
 
-The Kotlin server, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), still runs older installs.
-The Go server answers the same API with the same database, so every client works with both; new work lands in Go.
+The Kotlin server, [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin), is archived: 1.22.0
+is its last version. See [Migrate to the Go server](/self-hosting/migrate-to-go) if an instance still runs it.
 
 ## How they talk {#how-they-talk}
 

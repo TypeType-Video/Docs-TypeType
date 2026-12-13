@@ -33,7 +33,7 @@ Er braucht Go, eine C-Toolchain und die Entwicklungsbibliotheken von libavformat
 
 ## Recommender {#recommender}
 
-[TypeType-Recommender](https://github.com/TypeType-Video/TypeType-Recommender) ist ein optionaler, experimenteller
+[TypeType-Signals](https://github.com/TypeType-Video/TypeType-Signals) ist ein optionaler
 Python-Dienst, der die Startseite ordnet. Der Server schickt ihm, was er für eine Seite braucht, und behält jede
 Entscheidung über Daten: Er holt die Videos und wendet Sperren und Familienfilter auf alles an, was zurückkommt. Der
 Recommender wählt nur Reihenfolge und Reihen und erklärt jede Reihe.

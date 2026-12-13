@@ -59,9 +59,9 @@ ones the server reads itself are:
 ## Database and migrations {#database}
 
 `internal/db/schema.sql` creates the tables of a fresh database and `internal/db/migrations.sql` brings an older one
-up to date, in order, on every start. They leave the schema exactly as the Kotlin server does, so both servers can
-share one database; the Go server only adds its own `go_schema_state` table. A schema change goes at the end of
-`migrations.sql` and must be safe to run twice (`IF NOT EXISTS`).
+up to date, in order, on every start. They only add to what the archived Kotlin server left: new tables and columns, never
+a change that would stop it from reading the database. A schema change goes at the end of `migrations.sql` and must be safe
+to run twice (`IF NOT EXISTS`).
 
 ## Cache {#cache}
 

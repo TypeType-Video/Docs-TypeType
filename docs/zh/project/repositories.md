@@ -8,7 +8,7 @@ TypeType 的每个组件都有明确而狭窄的职责范围、各自的检查�
 | --- | --- | --- |
 | Docker Compose、安装脚本、更新、迁移或回滚 | [TypeType](https://github.com/TypeType-Video/TypeType) | `docker-compose*.yml`, `scripts/` |
 | 页面、路由、nginx、设置项、账号界面或播放器控件 | [TypeType-Frontend](https://github.com/TypeType-Video/TypeType-Frontend) | `apps/web/src/`, `nginx.conf` |
-| 提取、API 路由、账号数据、导入、推荐或播放会话 | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `src/main/kotlin/dev/typetype/server/` |
+| 提取、API 路由、账号数据、导入、推荐或播放会话 | [TypeType-Server](https://github.com/TypeType-Video/TypeType-Server) | `internal/`, `cmd/` |
 | PO 令牌、YouTube 播放器解码器、字幕元数据或用代码登录 YouTube | [TypeType-Token](https://github.com/TypeType-Video/TypeType-Token) | `src/` |
 | 下载队列、传输、封装、存储或成品文件 | [TypeType-Downloader](https://github.com/TypeType-Video/TypeType-Downloader) | `cmd/`, `internal/`, `migrations/` |
 | MSE 缓冲、分段调度、跳转、画质切换或播放恢复 | [TypeType-Player](https://github.com/TypeType-Video/TypeType-Player) | `src/` |
@@ -57,25 +57,25 @@ bun run build
 
 ## Server {#server}
 
-Server 是一个运行在 JDK 25 上的 Kotlin/Ktor 应用。它用 PipePipeExtractor 支持各个媒体服务，通过 Exposed 和 HikariCP 使用 PostgreSQL 保存持久状态，并通过 Redis 协议使用 Dragonfly 保存缓存状态。
+Server 是一个单独的 Go 程序，用 Go 1.27 构建为静态二进制文件。它自己与各个媒体服务通信，用 PostgreSQL 保存持久状态，并通过 Redis 协议使用 Dragonfly 作为缓存。
 
 有用的入口：
 
-- `Application.kt` 和 `ApplicationRoutes.kt`：服务与路由的装配；
-- `routes/`：HTTP 约定；
-- `services/`：应用、提取和播放的行为；
-- `db/`：数据表和迁移；
-- `openapi.yaml` 和 `openapi/`：对外发布的 API 约定。
+- `cmd/typetype-server`：程序的启动；
+- `internal/api`：HTTP 路由，`api/`：对外发布的 OpenAPI 约定；
+- `internal/youtube`、`internal/bilibili` 和 `internal/niconico`：媒体服务；
+- `internal/sabr`：YouTube 播放会话；
+- `internal/db`：数据表和迁移；
+- `internal/portability`：导入和导出，`internal/plugins`：插件。
 
 检查：
 
 ```sh
-./gradlew test
-./gradlew shadowJar
-./gradlew validateOpenApi
+go vet ./...
+go test ./...
 ```
 
-由于集成了提取器，该仓库采用 GPL-3.0 许可证。
+该仓库采用 AGPL-3.0 许可证。旧的 Kotlin 服务器已归档在 [TypeType-Server-Kotlin](https://github.com/TypeType-Video/TypeType-Server-Kotlin)：1.22.0 是它的最后一个版本。
 
 ## Token {#token}
 
@@ -157,7 +157,7 @@ bun run build
 
 ## Signals {#signals}
 
-TypeType-Signals 是可选的推荐服务：一个只包含首页算法、别无他物的 Python 服务。Server 调用它，取回它要求的视频，并过滤返回的结果。它是实验性的。
+TypeType-Signals 是可选的推荐服务：一个只包含首页算法、别无他物的 Python 服务。Server 调用它，取回它要求的视频，并过滤返回的结果。
 
 ```sh
 docker compose up -d --build

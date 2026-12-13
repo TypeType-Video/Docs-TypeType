@@ -1,9 +1,8 @@
 # Choisir son algorithme
 
-::: warning Expérimental
-Les algorithmes décrits ici sont en version 0.0.1. Ce qu'ils affichent, leurs réglages
-et leurs noms peuvent encore changer. La page n'existe que sur une instance dont
-l'hébergeur a installé le service de recommandations et l'a activé.
+::: info Où la trouver
+Cette page n'existe que sur une instance dont l'hébergeur a installé le service de
+recommandations et l'a activé.
 :::
 
 TypeType peut construire votre accueil avec un algorithme que vous choisissez, que vous
@@ -60,6 +59,10 @@ Dans le guide, chaque algorithme porte trois jauges, de nulle à élevée :
 Tous les algorithmes lisent aussi ce que vous avez marqué **Pas pour moi**, pour
 l'écarter, et tous sauf Abonnements lisent ce qui a été affiché récemment sur votre
 accueil, pour ne pas le répéter.
+
+Un « Je n'aime pas » compte aussi. La vidéo ne revient jamais, et la famille Signals
+laisse moins de place à son créateur et aux vidéos sur le même sujet. Découverte montre
+ce créateur en dernier. Retirez-le et tout redevient comme avant.
 
 Un algorithme ne reçoit que les données qu'il annonce sous **Données utilisées**.
 Celui qui ne lit pas votre historique ne le reçoit jamais.
