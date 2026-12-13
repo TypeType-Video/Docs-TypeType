@@ -120,24 +120,15 @@ Server liest diese Werte aus seiner eigenen Umgebung. Die unterstützte Compose-
 
 | Variable | Standard | Zweck |
 | --- | --- | --- |
-| `YOUTUBE_OPENS_PER_MINUTE` | `0` (keine Grenze) | Videos, die die gesamte Instanz pro Minute bei YouTube öffnet. Darüber wartet jedes Video, bis es an der Reihe ist, höchstens 30 Sekunden. Ein Video, auf das niemand wartet, stellt sich nie an: Es geht sofort oder gar nicht. |
-| `YOUTUBE_SESSION_RENEWAL` | an | Nach drei abgelehnten Videos innerhalb einer Minute fordert Server einmal eine neue Sitzung bei Token an und wartet dann zwei Minuten. `off` schaltet das ab. |
-| `YOUTUBE_LIVE_PROBE` | Live-Client zuerst | `after` fragt zuerst den üblichen Client und den Live-Client nur für das, was dieser als live meldet. Für eine stark genutzte Instanz: Der Live-Client bearbeitet ein Video nach dem anderen. |
-| `STREAM_PREVIEWS` | an | `off` lehnt jedes Video ab, das angefordert wird, bevor es jemand ansieht, etwa beim Überfahren einer Karte. |
-| `SABR_INITIALIZATION_RANGE` | an | `off` überspringt eine Anfrage, die YouTube für manche Adressen bei jeder Wiedergabe ablehnt. |
-| `EXTRACTOR_SIMULTANEOUS_REQUESTS_PER_HOST` | `64` | Anfragen, die der Extraktor gleichzeitig an einen Host unterwegs haben darf |
-| `EXTRACTOR_HTTP_VERSION` | HTTP/2 | `1` verwendet eine Anfrage je Verbindung. Nutzen Sie das, wenn Server unter Ansturm nicht mehr antwortet, während sein Prozessor untätig ist. |
 | `SUBSCRIPTION_FEED_MAX_CONCURRENT_FETCHES` | `20` | Kanalseiten, die gleichzeitig abgefragt werden, wenn ein Abonnement-Feed aufgebaut wird; lässt sich nur senken |
 | `SUBSCRIPTION_FEED_FRESHNESS_SECONDS` | `720` | Wie oft Server den Feed eines Zuschauers aktualisiert, der ihn liest, von 300 Sekunden bis zu einem Tag |
 | `SUBSCRIPTION_FEED_ACTIVE_WINDOW_SECONDS` | `3600` | Wie lange Server einen Feed nach dem letzten Öffnen weiter aktualisiert, von 300 Sekunden bis zu sieben Tagen |
-| `YOUTUBE_REQUEST_LOG` | aus | `1` schreibt eine Protokollzeile je Anfrage an YouTube. Nur zur Diagnose. |
 
 ```yaml
 services:
   typetype-server:
     environment:
-      YOUTUBE_OPENS_PER_MINUTE: "120"
-      YOUTUBE_LIVE_PROBE: after
+      SUBSCRIPTION_FEED_FRESHNESS_SECONDS: "1800"
 ```
 
 Speichern Sie das als `docker-compose.override.yml` im Stack-Verzeichnis und erstellen Sie dann Server neu:
@@ -149,6 +140,56 @@ docker compose up -d --force-recreate typetype-server
 Server fordert von sich aus nie den Text einer Untertitelspur bei YouTube an; das ist die Adresse, die YouTube am strengsten überwacht.
 
 Das Lesen eines Abo-Feeds startet keine Aktualisierung mehr. Jede Minute aktualisiert Server im Hintergrund die Feeds der Zuschauer, die ihren Feed innerhalb des aktiven Zeitfensters geöffnet haben, sobald sie älter sind als der Frische-Wert plus ein kleiner Versatz pro Zuschauer. Nur wer noch gar keinen Feed hat, bekommt sofort einen erstellt.
+
+## Wenn YouTube Ihre Adresse ablehnt {#youtube-exits}
+
+YouTube kann die Adresse ablehnen, über die eine Instanz ins Netz geht. Videos scheitern dann für alle, bis sich die
+Adresse ändert oder YouTube nachgibt. Ab 1.23.0 helfen zwei optionale Einstellungen. Setzen Sie sie wie die obigen mit
+einem Compose-Override für `typetype-server`.
+
+### Den VPN-Server automatisch wechseln {#youtube-egress}
+
+Wenn Server und Token YouTube bereits über ein [gluetun](https://github.com/qdm12/gluetun)-VPN erreichen
+(`YOUTUBE_OUTBOUND_PROXY_URL` bei beiden), kann Server gluetun bitten, zu einem anderen VPN-Server zu wechseln, sobald
+YouTube den aktuellen ablehnt.
+
+| Variable | Zweck |
+| --- | --- |
+| `YOUTUBE_EGRESS_GLUETUN_URL` | Adresse des Kontrollservers von gluetun, zum Beispiel `http://gluetun:8000` |
+| `YOUTUBE_EGRESS_GLUETUN_API_KEY` | Sein API-Schlüssel, oder `YOUTUBE_EGRESS_GLUETUN_API_KEY_FILE` für eine Datei |
+| `YOUTUBE_EGRESS_GLUETUN_SERVERS` | Optional, durch Kommas getrennt: Namen der erlaubten VPN-Server, wie in `SERVER_NAMES` von gluetun. Leer verbindet sich gluetun mit einem Server seiner Wahl neu. |
+
+```yaml
+services:
+  typetype-server:
+    environment:
+      YOUTUBE_EGRESS_GLUETUN_URL: http://gluetun:8000
+      YOUTUBE_EGRESS_GLUETUN_API_KEY: your-control-server-key
+      YOUTUBE_EGRESS_GLUETUN_SERVERS: "CH#10,NL#25,SE#7"
+```
+
+gluetun muss diese vier Aufrufe erlauben, in seiner Datei `/gluetun/auth/config.toml`:
+
+```toml
+[[roles]]
+name = "typetype"
+routes = ["GET /v1/vpn/status", "PUT /v1/vpn/status", "PUT /v1/vpn/settings", "GET /v1/publicip/ip"]
+auth = "apikey"
+apikey = "your-control-server-key"
+```
+
+Server wechselt höchstens einmal in zehn Minuten und behält einen VPN-Server nur, wenn YouTube ihn akzeptiert. Mit einer
+Liste überspringt er die innerhalb der letzten Stunde abgelehnten und kehrt zum letzten guten zurück, wenn keiner
+funktioniert. Solange melden die Player, dass der Server die Verbindung wechselt, und die Videos starten danach von
+selbst.
+
+Ohne diese Einstellungen wechselt nichts von selbst: Die Player melden, dass YouTube den Server blockiert.
+
+### Ein zweiter Weg für Kommentare {#youtube-comments-exit}
+
+Manchmal verweigert YouTube einer Adresse nur die Kommentare, während Videos weiterlaufen.
+`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` gibt Server einen zweiten Proxy, der für Kommentare genutzt wird, wenn die erste
+Adresse abgelehnt wird.
 
 ## Empfehlungsdienst {#recommender}
 
@@ -216,5 +257,5 @@ Der zweite Befehl löst Variablen auf; fügen Sie seine Ausgabe also nicht öffe
 
 - [Aktuelle `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Umgebung des stabilen Compose](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Laden der Umgebung in Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [Routen der YouTube-Anmeldung](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Laden der Umgebung in Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/config/config.go)
+- [Routen der YouTube-Anmeldung](https://github.com/TypeType-Video/TypeType-Server/blob/dev/internal/api/youtube_session.go)

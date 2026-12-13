@@ -85,14 +85,20 @@ tiempo, Server responde con un estado concreto en lugar de un `502` genérico:
 | Estado | Significado |
 | --- | --- |
 | `503` | YouTube rechaza la instancia por ahora, a menudo con "Sign in to confirm you're not a bot" |
-| `429` | YouTube limita la instancia, o el límite `YOUTUBE_OPENS_PER_MINUTE` hace esperar al vídeo |
+| `429` | YouTube limita la instancia |
 | `504` | YouTube no respondió antes del tiempo límite de extracción |
 
 `503` y `429` llevan una cabecera `Retry-After`, 60 segundos salvo que Server conozca
 una espera mejor. El reproductor web espera ese tiempo, muestra **The video service
 is busy. Retrying…** y vuelve a intentarlo. Mientras YouTube bloquea la dirección,
-Server pausa sus peticiones a YouTube, renueva su sesión una vez y continúa cuando se
-levanta el bloqueo.
+Server pausa sus peticiones a YouTube y continúa cuando se levanta el bloqueo.
+
+Desde la 1.23.0, los reproductores dicen lo que pasa:
+
+- **YouTube is blocking this server. Switching to another connection...**: Server está cambiando de servidor VPN, según
+  [Cambiar de servidor VPN automáticamente](./configuration#youtube-egress). El vídeo empieza por sí solo.
+- **YouTube is blocking this server right now. Try again later.**: nada cambia la dirección por ti. Espera, o da a la
+  instancia otra salida.
 
 Comprueba desde el host que Token está listo, cambiando `8081` si modificaste
 `HOST_PORT_TOKEN`:
@@ -103,8 +109,8 @@ curl -i http://127.0.0.1:8081/ready
 
 `/ready` responde `503` hasta que Token tiene lista una sesión de BotGuard y un token
 de TV. Si sigue en `503`, lee los registros de Token antes de investigar Server. Si
-los bloqueos vuelven, reduce la presión con los ajustes de
-[Límites de peticiones a YouTube](./configuration#youtube-request-limits).
+los bloqueos vuelven, consulta
+[Cuando YouTube rechaza tu dirección](./configuration#youtube-exits).
 
 ## Cierres de sesión inesperados {#unexpected-sign-outs}
 
