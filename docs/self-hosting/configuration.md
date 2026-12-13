@@ -290,5 +290,5 @@ removing passwords and secrets.
 
 - [Current `.env.example`](https://github.com/TypeType-Video/TypeType/blob/main/.env.example)
 - [Stable Compose environment](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
-- [Server environment loading](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
-- [YouTube sign-in routes](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)
+- [Server environment loading](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [YouTube sign-in routes](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-http/src/main/kotlin/dev/typetype/server/routes/YoutubeSessionRoutes.kt)

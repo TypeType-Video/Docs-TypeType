@@ -89,5 +89,5 @@ propriétaire qui décide de ce que fait la version actuelle.
 
 - [Stack Compose centrale](https://github.com/TypeType-Video/TypeType/blob/main/docker-compose.yml)
 - [Configuration nginx intégrée](https://github.com/TypeType-Video/TypeType-Frontend/blob/dev/nginx.conf)
-- [Câblage de l'application Server](https://github.com/TypeType-Video/TypeType-Server/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
+- [Câblage de l'application Server](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/src/main/kotlin/dev/typetype/server/Application.kt)
 - [Arborescence du code du Frontend](https://github.com/TypeType-Video/TypeType-Frontend/tree/dev/apps/web/src)

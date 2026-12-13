@@ -1,7 +1,7 @@
 # API reference
 
 Every client talks to the server over HTTP and JSON. The contract is `api/openapi.yaml` in
-[TypeType-Server-Go](https://github.com/TypeType-Video/TypeType-Server-Go/tree/dev/api), maintained by hand. This
+[TypeType-Server](https://github.com/TypeType-Video/TypeType-Server/tree/dev/api), maintained by hand. This
 site serves it as one file, [`openapi.yaml`](https://typetype-video.github.io/Docs-TypeType/openapi.yaml), to open
 in Swagger UI, Redoc, Postman or a client generator. This page lists it, then the routes the server answers that
 the contract does not describe yet. Both were built from the `dev` branch at commit `b898c32`.

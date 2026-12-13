@@ -103,4 +103,4 @@ Signals 遵循[语义化版本](https://semver.org)。补丁版本不改变任�
 
 - [Signals 仓库](https://github.com/TypeType-Video/TypeType-Signals)
 - [约定的模型](https://github.com/TypeType-Video/TypeType-Signals/blob/dev/recommender/contract.py)
-- [Server 中的服务集成](https://github.com/TypeType-Video/TypeType-Server/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)
+- [Server 中的服务集成](https://github.com/TypeType-Video/TypeType-Server-Kotlin/blob/dev/server-services/src/main/kotlin/dev/typetype/server/RecommenderServices.kt)

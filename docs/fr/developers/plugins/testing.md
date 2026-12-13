@@ -20,7 +20,7 @@ Ces tests tournent en quelques millisecondes et n'ont pas besoin du réseau.
 les mêmes règles réseau. Construisez-le depuis les sources du serveur :
 
 ```sh
-git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server-Go server
+git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server server
 (cd server && go build -o ../typetype-plugin ./cmd/typetype-plugin)
 ```
 
