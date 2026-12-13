@@ -216,5 +216,5 @@ docker compose down      # eliminar los contenedores y conservar los volúmenes 
 ## Recursos {#resources}
 
 Una instancia pequeña funciona con comodidad con unos 2 GB de RAM. Los componentes más
-pesados son el servidor API (JVM) y la base de datos. El descargador es el que más
+pesados son el servidor API y la base de datos. El descargador es el que más
 disco y red usa mientras hay trabajos en curso; el resto del tiempo está inactivo.

@@ -218,5 +218,5 @@ docker compose down      # Container entfernen, Volumes behalten (Daten sicher)
 ## Ressourcen {#resources}
 
 Eine kleine Instanz läuft bequem mit etwa 2 GB RAM. Die schwersten Komponenten sind
-der API-Server (JVM) und die Datenbank. Der Downloader beansprucht Speicher und
+der API-Server und die Datenbank. Der Downloader beansprucht Speicher und
 Netzwerk am stärksten, solange Aufträge laufen; sonst ruht er.
