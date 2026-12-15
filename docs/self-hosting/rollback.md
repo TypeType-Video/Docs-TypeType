@@ -72,13 +72,10 @@ the update:
 
 ```dotenv
 TYPETYPE_WEB_IMAGE=ghcr.io/typetype-video/typetype@sha256:WEB_DIGEST
-TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server@sha256:SERVER_DIGEST
+TYPETYPE_GO_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server-go@sha256:SERVER_DIGEST
 TYPETYPE_DOWNLOADER_IMAGE=ghcr.io/typetype-video/typetype-downloader@sha256:DOWNLOADER_DIGEST
 TYPETYPE_TOKEN_IMAGE=ghcr.io/typetype-video/typetype-token@sha256:TOKEN_DIGEST
 ```
-
-With the Go server, the server reference starts with `ghcr.io/typetype-video/typetype-server-go`:
-put it in `TYPETYPE_GO_SERVER_IMAGE` instead of `TYPETYPE_SERVER_IMAGE`.
 
 Use the complete values printed by Docker, not the example placeholders. Then
 validate the restored configuration and recreate the stack:

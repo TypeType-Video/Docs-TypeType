@@ -75,13 +75,10 @@ Sinon, ouvrez `.env` et donnez à ces valeurs les quatre références notées av
 
 ```dotenv
 TYPETYPE_WEB_IMAGE=ghcr.io/typetype-video/typetype@sha256:WEB_DIGEST
-TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server@sha256:SERVER_DIGEST
+TYPETYPE_GO_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server-go@sha256:SERVER_DIGEST
 TYPETYPE_DOWNLOADER_IMAGE=ghcr.io/typetype-video/typetype-downloader@sha256:DOWNLOADER_DIGEST
 TYPETYPE_TOKEN_IMAGE=ghcr.io/typetype-video/typetype-token@sha256:TOKEN_DIGEST
 ```
-
-Avec le serveur Go, la référence du serveur commence par `ghcr.io/typetype-video/typetype-server-go` :
-mettez-la dans `TYPETYPE_GO_SERVER_IMAGE` au lieu de `TYPETYPE_SERVER_IMAGE`.
 
 Utilisez les valeurs complètes affichées par Docker, pas les textes d'exemple. Validez
 ensuite la configuration restaurée et recréez la stack :

@@ -73,12 +73,13 @@ Compose nombra los volúmenes a partir de ella.
 ## Con el instalador {#switch}
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash -s -- --server go
+curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash
 ```
 
-Si su stack no está en `~/typetype-stack`, añada `--dir /ruta/de/su/stack`. El instalador añade `docker-compose.go.yml` a
-sus archivos Compose, crea los secretos que faltan y reinicia el servidor. Conserva esta elección en las actualizaciones
-siguientes. Continúe en [Comprobar que funciona](#verify).
+Si su stack no está en `~/typetype-stack`, añada `-s -- --dir /ruta/de/su/stack` después de `bash`. El instalador
+pasa el stack al servidor Go, crea los secretos que faltan y reinicia el servidor. También anota sus archivos Compose en
+`COMPOSE_FILE` en `.env`, para que un simple `docker compose ...` use todo el stack. Continúe en
+[Comprobar que funciona](#verify).
 
 ## Archivos oficiales, a mano {#official-files}
 
@@ -96,21 +97,17 @@ a `docker-compose.override.yml`, ejecute `git checkout docker-compose.yml` y rep
 Si descargó los archivos sin git, sustituya todos los `docker-compose*.yml` salvo su override, y toda la carpeta
 `scripts`, por los de la [rama main](https://github.com/TypeType-Video/TypeType).
 
-### 2. Añada el archivo Go a su stack {#official-env}
+### 2. Indique sus archivos Compose {#official-env}
 
-El servidor Go es un archivo Compose más, `docker-compose.go.yml`. Añada estas líneas a `.env` para que todos los comandos
-`docker compose` lo usen sin `-f`:
-
-```dotenv
-COMPOSE_FILE=docker-compose.yml:docker-compose.go.yml
-TYPETYPE_SERVER=go
-```
-
-Indique todos los archivos que usa, con su override al final:
+`docker-compose.yml` arranca el servidor Go. Si usa partes opcionales o un override, indique todos sus archivos en
+`.env`, con su override al final, para que todos los comandos `docker compose` los usen sin `-f`:
 
 ```dotenv
-COMPOSE_FILE=docker-compose.yml:docker-compose.recommender.yml:docker-compose.twitch.yml:docker-compose.go.yml:docker-compose.override.yml
+COMPOSE_FILE=docker-compose.yml:docker-compose.recommender.yml:docker-compose.twitch.yml:docker-compose.override.yml
 ```
+
+Si siguió una versión anterior de esta página, quite `docker-compose.go.yml` de `COMPOSE_FILE` y borre ese archivo: ya
+no existe. Borre también `TYPETYPE_SERVER_IMAGE` de `.env` si está.
 
 Si `.env` tiene `TYPETYPE_VERSION`, ponga la versión que quiera, o deje el valor vacío para seguir la última. Después mire
 qué va a ejecutar Compose:
@@ -295,7 +292,8 @@ docker image rm ghcr.io/typetype-video/typetype-server:1.22.0
 | --- | --- | --- |
 | El servidor está `unhealthy` y la aplicación web no arranca | El healthcheck antiguo busca un shell: `exec: "/bin/sh": no such file or directory` | Use el [healthcheck nuevo](#own-image) |
 | `manifest unknown` al descargar | No hay imagen Go antes de 1.21.0 ni imagen Kotlin después de 1.22.0 | Ponga en `TYPETYPE_VERSION` una [versión](https://github.com/TypeType-Video/TypeType/releases) que exista |
-| Sigue funcionando el servidor Kotlin | Falta `docker-compose.go.yml` en el comando | Defina [`COMPOSE_FILE`](#official-env) en `.env` |
+| Sigue funcionando el servidor Kotlin | Su `docker-compose.yml` es antiguo | [Obtenga los archivos actuales](#official-update) |
+| `docker-compose.go.yml: no such file or directory` | `COMPOSE_FILE` todavía nombra el antiguo archivo Go | [Quítelo](#official-env) de `COMPOSE_FILE` |
 | TypeType pide crear la primera cuenta | Compose creó un volumen nuevo y vacío: otra carpeta u otro nombre de proyecto | Pare el stack, vuelva a la carpeta del antiguo y arranque desde ahí |
 | `unable to find user typetype` | `user:` viene de la imagen Kotlin | [Quítelo](#own-java) |
 | `ALLOWED_ORIGINS environment variable must be set` | El servidor no recibió ningún entorno | Revise `environment` en el servicio |
@@ -322,13 +320,9 @@ docker image rm ghcr.io/typetype-video/typetype-server:1.22.0
 
 ## Volver atrás en una urgencia {#go-back}
 
-El servidor Kotlin sigue pudiendo leer la base de datos después del servidor Go, así que no necesita la copia para esto.
-Úselo solo mientras espera una corrección: se queda en 1.22.0 y no recibe actualizaciones de seguridad.
-
-- **Con el instalador**: vuelva a ejecutarlo con `--server kotlin` en lugar de `--server go`.
-- **Archivos oficiales**: quite `docker-compose.go.yml` de `COMPOSE_FILE` en `.env`, ponga `TYPETYPE_SERVER=kotlin` y
-  `TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server:1.22.0`, y ejecute `docker compose up -d`.
-- **Su propio archivo**: vuelva a poner la imagen antigua, `ghcr.io/typetype-video/typetype-server:1.22.0`, y el
-  healthcheck antiguo.
+El instalador y los archivos oficiales solo arrancan el servidor Go. Con su propio archivo, puede volver a poner la
+imagen antigua, `ghcr.io/typetype-video/typetype-server:1.22.0`, y el healthcheck antiguo mientras espera una
+corrección: el servidor Kotlin sigue pudiendo leer la base de datos después del servidor Go. Se queda en 1.22.0 y no
+recibe actualizaciones de seguridad.
 
 Después, [dígame qué falló](./reporting-issues) para que pueda corregirlo.

@@ -74,13 +74,10 @@ actualización:
 
 ```dotenv
 TYPETYPE_WEB_IMAGE=ghcr.io/typetype-video/typetype@sha256:WEB_DIGEST
-TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server@sha256:SERVER_DIGEST
+TYPETYPE_GO_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server-go@sha256:SERVER_DIGEST
 TYPETYPE_DOWNLOADER_IMAGE=ghcr.io/typetype-video/typetype-downloader@sha256:DOWNLOADER_DIGEST
 TYPETYPE_TOKEN_IMAGE=ghcr.io/typetype-video/typetype-token@sha256:TOKEN_DIGEST
 ```
-
-Con el servidor Go, la referencia del servidor empieza por `ghcr.io/typetype-video/typetype-server-go`:
-póngala en `TYPETYPE_GO_SERVER_IMAGE` en lugar de `TYPETYPE_SERVER_IMAGE`.
 
 Usa los valores completos que mostró Docker, no los marcadores de ejemplo. Después
 valida la configuración restaurada y vuelve a crear la pila:
