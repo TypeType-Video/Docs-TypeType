@@ -76,13 +76,10 @@ Sie vor der Aktualisierung festgehalten haben:
 
 ```dotenv
 TYPETYPE_WEB_IMAGE=ghcr.io/typetype-video/typetype@sha256:WEB_DIGEST
-TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server@sha256:SERVER_DIGEST
+TYPETYPE_GO_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server-go@sha256:SERVER_DIGEST
 TYPETYPE_DOWNLOADER_IMAGE=ghcr.io/typetype-video/typetype-downloader@sha256:DOWNLOADER_DIGEST
 TYPETYPE_TOKEN_IMAGE=ghcr.io/typetype-video/typetype-token@sha256:TOKEN_DIGEST
 ```
-
-Mit dem Go-Server beginnt die Server-Referenz mit `ghcr.io/typetype-video/typetype-server-go`:
-Tragen Sie sie in `TYPETYPE_GO_SERVER_IMAGE` statt in `TYPETYPE_SERVER_IMAGE` ein.
 
 Verwenden Sie die vollständigen Werte, die Docker ausgegeben hat, nicht die
 Beispielplatzhalter. Prüfen Sie dann die wiederhergestellte Konfiguration und

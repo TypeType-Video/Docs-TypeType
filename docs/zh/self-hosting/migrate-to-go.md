@@ -64,10 +64,10 @@ ls -lh backup-before-go
 ## 使用安装器 {#switch}
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash -s -- --server go
+curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType/main/scripts/install-stack.sh | bash
 ```
 
-如果你的部署不在 `~/typetype-stack`，请加上 `--dir /你的/部署/路径`。安装器会把 `docker-compose.go.yml` 加入你的 Compose 文件，创建缺少的密钥，并重启服务器。之后更新时会保留这一选择。接下来请看[确认一切正常](#verify)。
+如果你的部署不在 `~/typetype-stack`，请在 `bash` 后加上 `-s -- --dir /你的/部署/路径`。安装器会把部署切换到 Go 服务器，创建缺少的密钥，并重启服务器。它还会把你的 Compose 文件写进 `.env` 的 `COMPOSE_FILE`，这样直接运行 `docker compose ...` 就会使用整个部署。接下来请看[确认一切正常](#verify)。
 
 ## 官方文件，手动操作 {#official-files}
 
@@ -83,20 +83,15 @@ git pull
 
 如果你下载文件时没有使用 git，请用 [main 分支](https://github.com/TypeType-Video/TypeType)中的文件替换除覆盖文件以外的所有 `docker-compose*.yml`，以及整个 `scripts` 目录。
 
-### 2. 把 Go 文件加入部署 {#official-env}
+### 2. 列出你的 Compose 文件 {#official-env}
 
-Go 服务器只是多了一个 Compose 文件 `docker-compose.go.yml`。把以下几行加入 `.env`，这样所有 `docker compose` 命令无需 `-f` 就会使用它：
-
-```dotenv
-COMPOSE_FILE=docker-compose.yml:docker-compose.go.yml
-TYPETYPE_SERVER=go
-```
-
-请列出你使用的所有文件，覆盖文件放在最后：
+`docker-compose.yml` 运行的就是 Go 服务器。如果你使用可选部分或覆盖文件，请在 `.env` 中列出所有文件，覆盖文件放在最后，这样所有 `docker compose` 命令无需 `-f` 就会使用它们：
 
 ```dotenv
-COMPOSE_FILE=docker-compose.yml:docker-compose.recommender.yml:docker-compose.twitch.yml:docker-compose.go.yml:docker-compose.override.yml
+COMPOSE_FILE=docker-compose.yml:docker-compose.recommender.yml:docker-compose.twitch.yml:docker-compose.override.yml
 ```
+
+如果你按照本页的旧版本操作过，请从 `COMPOSE_FILE` 中去掉 `docker-compose.go.yml` 并删除该文件：它已不再存在。如果 `.env` 中有 `TYPETYPE_SERVER_IMAGE`，也请删除。
 
 如果 `.env` 中有 `TYPETYPE_VERSION`，请设为你想要的版本，或留空以跟随最新版本。然后查看 Compose 将要运行什么：
 
@@ -267,7 +262,8 @@ docker image rm ghcr.io/typetype-video/typetype-server:1.22.0
 | --- | --- | --- |
 | 服务器为 `unhealthy`，网页应用不启动 | 旧的健康检查需要 shell：`exec: "/bin/sh": no such file or directory` | 使用[新的健康检查](#own-image) |
 | 拉取时出现 `manifest unknown` | 1.21.0 之前没有 Go 镜像，1.22.0 之后没有 Kotlin 镜像 | 把 `TYPETYPE_VERSION` 设为存在的[版本](https://github.com/TypeType-Video/TypeType/releases) |
-| 运行的仍是 Kotlin 服务器 | 命令中缺少 `docker-compose.go.yml` | 在 `.env` 中设置 [`COMPOSE_FILE`](#official-env) |
+| 运行的仍是 Kotlin 服务器 | 你的 `docker-compose.yml` 是旧版本 | [获取当前文件](#official-update) |
+| `docker-compose.go.yml: no such file or directory` | `COMPOSE_FILE` 中仍有旧的 Go 文件 | 从 `COMPOSE_FILE` 中[去掉它](#official-env) |
 | TypeType 要求创建第一个账号 | Compose 新建了空数据卷：目录或项目名不同 | 停止部署，回到原来的部署目录再启动 |
 | `unable to find user typetype` | `user:` 来自 Kotlin 镜像 | [删除它](#own-java) |
 | `ALLOWED_ORIGINS environment variable must be set` | 服务器没有收到任何环境变量 | 检查服务的 `environment` |
@@ -291,10 +287,6 @@ docker image rm ghcr.io/typetype-video/typetype-server:1.22.0
 
 ## 紧急情况下退回 {#go-back}
 
-Go 服务器用过数据库之后，Kotlin 服务器仍然可以读取它，所以退回时不需要备份。请只在等待修复期间使用：它停留在 1.22.0，不再有安全更新。
-
-- **安装器**：重新运行，把 `--server go` 换成 `--server kotlin`。
-- **官方文件**：从 `.env` 的 `COMPOSE_FILE` 中去掉 `docker-compose.go.yml`，设置 `TYPETYPE_SERVER=kotlin` 和 `TYPETYPE_SERVER_IMAGE=ghcr.io/typetype-video/typetype-server:1.22.0`，然后运行 `docker compose up -d`。
-- **你自己的文件**：换回旧镜像 `ghcr.io/typetype-video/typetype-server:1.22.0` 和旧的健康检查。
+安装器和官方文件现在只运行 Go 服务器。使用你自己的文件时，可以在等待修复期间换回旧镜像 `ghcr.io/typetype-video/typetype-server:1.22.0` 和旧的健康检查：Go 服务器用过数据库之后，Kotlin 服务器仍然可以读取它。它停留在 1.22.0，不再有安全更新。
 
 之后请[告诉我哪里出了问题](./reporting-issues)，这样我才能修复。
