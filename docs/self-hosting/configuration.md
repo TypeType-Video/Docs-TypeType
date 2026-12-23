@@ -243,10 +243,11 @@ server is switching to another connection, and videos start by themselves afterw
 
 Without these settings nothing moves by itself: players say that YouTube is blocking the server.
 
-### A second way out for comments {#youtube-comments-exit}
+### A second way out for comments and search {#youtube-comments-exit}
 
-YouTube sometimes refuses only the comments of an address, while videos still play. `YOUTUBE_COMMENTS_FALLBACK_PROXY_URL`
-gives Server a second proxy, used for comments when the first address is refused.
+YouTube sometimes refuses only the comments or the searches of an address, while videos still play.
+`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` gives Server a second proxy, used for comments and searches when the first address is
+refused.
 
 ## Recommender {#recommender}
 

@@ -184,11 +184,11 @@ dicen que el servidor está cambiando de conexión, y los vídeos empiezan despu
 
 Sin estos ajustes nada cambia por sí solo: los reproductores dicen que YouTube bloquea el servidor.
 
-### Una segunda salida para los comentarios {#youtube-comments-exit}
+### Una segunda salida para los comentarios y las búsquedas {#youtube-comments-exit}
 
-A veces YouTube rechaza solo los comentarios para una dirección, mientras los vídeos se reproducen.
-`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` da a Server un segundo proxy, usado para los comentarios cuando la primera dirección
-es rechazada.
+A veces YouTube rechaza solo los comentarios o las búsquedas para una dirección, mientras los vídeos se reproducen.
+`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` da a Server un segundo proxy, usado para los comentarios y las búsquedas cuando la
+primera dirección es rechazada.
 
 ## Servicio de recomendaciones {#recommender}
 
