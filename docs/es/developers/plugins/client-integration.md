@@ -11,6 +11,10 @@ Pida al espectador solo la dirección del servidor. Pruebe `https://<dirección>
 `https://<dirección>/instance`: la primera que responda con `"apiVersion": 1` da la base de la API. Cada ruta de abajo
 es relativa a ella.
 
+Detrás del contenedor web, la forma normal de publicar una instancia, la base es siempre `/api`. La dirección sin
+`/api` solo sirve para un cliente que llama directamente al puerto del servidor, como `http://localhost:8080`. El
+servidor responde ahí con y sin el prefijo, así que un cliente que siempre usa `/api` funciona en ambos casos.
+
 ## 2. Iniciar sesión con un código {#device-code}
 
 Escribir una contraseña con el mando es pesado, así que el complemento usa un código:

@@ -9,6 +9,10 @@ the position kept on the server. The same steps work for any player or media cen
 Ask the viewer for the server address only. Try `https://<address>/api/instance`, then `https://<address>/instance`:
 the first that answers with `"apiVersion": 1` gives the API base. Every path below is relative to it.
 
+Behind the web container, which is how instances are normally published, the base is always `/api`. The address
+without `/api` is only for a client that calls the server port directly, such as `http://localhost:8080`. The server
+answers there with and without the prefix, so a client that always uses `/api` works in both cases.
+
 ## 2. Sign in with a code {#device-code}
 
 Typing a password with a remote is painful, so the add-on uses a code:
