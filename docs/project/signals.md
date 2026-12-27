@@ -107,7 +107,7 @@ And its answer. `kind` is `taste`, `subject`, `channel`, `followed` or `discover
 {
   "videos": [
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
-      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+      "reason": { "kind": "subject", "about": "woodworking" } }
   ],
   "subjects": ["woodworking", "joinery"],
   "channels": ["https://www.youtube.com/channel/UCa"]

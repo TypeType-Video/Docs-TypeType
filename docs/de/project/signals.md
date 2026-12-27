@@ -112,7 +112,7 @@ Und ihre Antwort. `kind` ist `taste`, `subject`, `channel`, `followed` oder `dis
 {
   "videos": [
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
-      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+      "reason": { "kind": "subject", "about": "woodworking" } }
   ],
   "subjects": ["woodworking", "joinery"],
   "channels": ["https://www.youtube.com/channel/UCa"]

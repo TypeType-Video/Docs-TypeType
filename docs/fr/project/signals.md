@@ -109,7 +109,7 @@ Et sa réponse. `kind` vaut `taste`, `subject`, `channel`, `followed` ou `discov
 {
   "videos": [
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
-      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+      "reason": { "kind": "subject", "about": "woodworking" } }
   ],
   "subjects": ["woodworking", "joinery"],
   "channels": ["https://www.youtube.com/channel/UCa"]
