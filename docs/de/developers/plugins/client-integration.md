@@ -10,6 +10,10 @@ Fragen Sie den Zuschauer nur nach der Serveradresse. Versuchen Sie `https://<adr
 `https://<adresse>/instance`: Die erste, die mit `"apiVersion": 1` antwortet, liefert die API-Basis. Jeder Pfad unten
 ist relativ zu ihr.
 
+Hinter dem Web-Container, dem normalen Weg, eine Instanz zu veröffentlichen, ist die Basis immer `/api`. Die Adresse
+ohne `/api` ist nur für einen Client, der den Server-Port direkt aufruft, etwa `http://localhost:8080`. Der Server
+antwortet dort mit und ohne Präfix; ein Client, der immer `/api` nutzt, funktioniert also in beiden Fällen.
+
 ## 2. Mit einem Code anmelden {#device-code}
 
 Ein Passwort mit der Fernbedienung einzutippen ist mühsam, deshalb nutzt das Add-on einen Code:
