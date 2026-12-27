@@ -129,6 +129,56 @@ Die angesehenen Shorts werden nur für Personen behalten, die Signals nutzen und
 Shorts lesen lassen. Sie verschwinden, wenn die Person das aus Shorts Gelernte löscht oder
 Signals ausschaltet.
 
+## Eine Startseite ohne Musik {#music}
+
+Eine Person kann Musik in ihren Kontoeinstellungen von ihrer Startseite fernhalten.
+Server entscheidet, was Musik ist; Signals lässt sie aus der Seite heraus und füllt den
+Platz mit dem Rest.
+
+1. **Server sagt, was Musik ist.** Ein Titel, der wie Musik geschrieben ist (offizielles
+   Video, Lyrics, Mix, Live-Auftritt), ist Musik. Sonst entscheidet die Kategorie, die
+   YouTube nannte, als jemand auf der Instanz das Video öffnete, dann das, was YouTube
+   über die anderen Videos des Kanals sagte, dann das Künstlerabzeichen des Kanals.
+   Reaktionen, Unterricht und Dokumentationen über Musik sind keine Musik.
+2. **Die Momentaufnahme trägt die Wahl.** `overrides.hide_music` ist `true`, und jedes
+   angesehene Video des Verlaufs trägt `music: true`, wenn es Musik ist. Der
+   Signals-Algorithmus geht dann von den anderen Interessen der Person aus: keine Videos
+   neben einem angesehenen Lied, keine Suche zu einem Thema aus Musik, kein Katalog
+   eines Kanals, der wegen seiner Musik angesehen wurde.
+3. **Kandidaten sind markiert.** Jeder Kandidat, der Musik ist, trägt `music: true`. Der
+   Algorithmus lässt sie aus, bevor er die Reihen füllt, mit `music` als Grund in der
+   Spur: Die Seite ist so lang wie ohne die Einstellung.
+4. **Das Fortsetzen bleibt unberührt.** Die Reihen, die fortsetzen oder erneut
+   abspielen, was die Person angesehen hat, behalten ihre Musik.
+5. **Server hat das letzte Wort.** Er entfernt aus der Antwort jede Musik, die außerhalb
+   dieser beiden Reihen geblieben ist: Eine Version von Signals, die die Einstellung
+   nicht kennt, kann sie nicht zeigen.
+
+Ausblenden ist nicht Blockieren: Musik lässt sich weiterhin abspielen und bleibt in der
+Suche, im Abo-Feed, im Verlauf, in Playlists und in den Videos neben dem gerade
+angesehenen. Ohne Signals lässt die eingebaute Startseite dieselben Videos aus.
+
+Die Wahl in einer Momentaufnahme, ein angesehenes Video in einem Verlauf und ein
+Kandidat:
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+Die drei Felder sind optional: Ein älterer Server sendet keines davon, und Signals
+ändert dann nichts.
+
 ## Routen des Dienstes {#routes}
 
 Jede Route außer `/health` verlangt den Header `X-Internal-Token`, das mit Server
@@ -140,6 +190,7 @@ geteilte Geheimnis.
 | `GET /version` | Version, Revision und Build-Zeit, wie jeder TypeType-Dienst sie angibt |
 | `GET /v1/algorithms` | Die Algorithmen, ihre Texte, die Daten, die jeder liest, und jede Einstellung mit Grenzen und Standardwert. Die Oberfläche wird aus dieser Antwort aufgebaut: Ein neuer Algorithmus braucht keine Änderung am Frontend. |
 | `POST /v1/history` | Ein Verlauf und Likes unter einem von Server gewählten Schlüssel, in einem Aufruf oder in Teilen |
+| `POST /v1/catalogue` | Was die auf der Instanz geöffneten Videos über sich selbst sagen (Titel, Kanal, Kategorie, Schlagwörter, Anfang der Beschreibung), in Stapeln, ohne Verbindung zu der Person, die sie geöffnet hat |
 | `POST /v1/plan` | Momentaufnahme hinein, abzurufende Quellen heraus |
 | `POST /v1/rank` | Kandidaten hinein, Reihen mit Gründen heraus, und die Spur, wenn sie verlangt wird |
 | `POST /v1/shorts/next` | Zuletzt angesehene Shorts und Kandidaten hinein, die nächsten Shorts mit Gründen und das, was zu holen ist, heraus |

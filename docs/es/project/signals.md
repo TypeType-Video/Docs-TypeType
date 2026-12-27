@@ -127,6 +127,55 @@ que su elección es buena desde la primera página.
 Los Shorts vistos solo se guardan para quienes usan Signals y le permiten leer sus Shorts.
 Desaparecen cuando la persona borra lo aprendido de los Shorts o desactiva Signals.
 
+## Una página de inicio sin música {#music}
+
+Una persona puede dejar la música fuera de su página de inicio, en los ajustes de su
+cuenta. Server decide qué es música; Signals la deja fuera de la página y llena el
+espacio con lo demás.
+
+1. **Server dice qué es música.** Un título escrito como música (vídeo oficial, letra,
+   mix, actuación en directo) es música. Si no, decide la categoría que dio YouTube
+   cuando alguien de la instancia abrió el vídeo, después lo que YouTube dijo de los
+   demás vídeos de su canal, y después la insignia de artista del canal. Las reacciones,
+   las clases y los documentales sobre música no son música.
+2. **La instantánea lleva la elección.** `overrides.hide_music` vale `true`, y cada
+   vídeo visto del historial lleva `music: true` cuando es música. El algoritmo Signals
+   parte entonces de los demás intereses de la persona: ningún vídeo junto a una canción
+   vista, ninguna búsqueda sobre un tema hecho de música, ningún catálogo de un canal
+   visto por su música.
+3. **Los candidatos van marcados.** Cada candidato que es música lleva `music: true`. El
+   algoritmo los deja fuera antes de llenar las filas, con `music` como motivo en la
+   traza: la página es tan larga como sin el ajuste.
+4. **Reanudar no cambia.** Las filas que continúan o repiten lo que la persona vio
+   conservan su música.
+5. **Server tiene la última palabra.** Quita de la respuesta la música que haya quedado
+   fuera de esas dos filas: una versión de Signals que no conoce el ajuste no puede
+   mostrarla.
+
+Ocultar no es bloquear: la música sigue reproduciéndose, y sigue en la búsqueda, el feed
+de suscripciones, el historial, las listas y los vídeos junto al que se está viendo. Sin
+Signals, la página de inicio integrada deja fuera los mismos vídeos.
+
+La elección en una instantánea, un vídeo visto en un historial y un candidato:
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+Los tres campos son opcionales: un Server más antiguo no envía ninguno, y Signals
+entonces no cambia nada.
+
 ## Rutas del servicio {#routes}
 
 Todas las rutas salvo `/health` requieren la cabecera `X-Internal-Token`, el secreto
@@ -138,6 +187,7 @@ compartido con Server.
 | `GET /version` | Versión, revisión y fecha de compilación, como las da todo servicio de TypeType |
 | `GET /v1/algorithms` | Los algoritmos, sus textos, los datos que lee cada uno y cada ajuste con sus límites y su valor por defecto. La interfaz se construye a partir de esta respuesta: un algoritmo nuevo no requiere ningún cambio en el frontend. |
 | `POST /v1/history` | Un historial y los «me gusta» con una clave elegida por Server, en una llamada o en varias partes |
+| `POST /v1/catalogue` | Lo que los vídeos abiertos en la instancia dicen de sí mismos (título, canal, categoría, palabras clave, comienzo de la descripción), por lotes, sin relación con quién los abrió |
 | `POST /v1/plan` | Entra la instantánea, salen las fuentes que hay que obtener |
 | `POST /v1/rank` | Entran los candidatos, salen las filas con sus razones, y la traza cuando se pide |
 | `POST /v1/shorts/next` | Entran los últimos Shorts vistos y los candidatos, salen los siguientes Shorts con sus razones y lo que hay que obtener |

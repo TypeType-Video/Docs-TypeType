@@ -97,6 +97,37 @@ Server:    fetches what Signals asked for, for the next request
 
 只有使用 Signals 并允许它读取 Shorts 的用户，其观看记录才会被保留。当用户清除 Shorts 已了解的内容或关闭 Signals 时，这些记录会被删除。
 
+## 没有音乐的首页 {#music}
+
+用户可以在账号设置里让音乐不出现在自己的首页。由 Server 判断什么是音乐；Signals 把它排除在页面之外，并用其余内容填满空位。
+
+1. **Server 判断什么是音乐。** 标题按音乐的方式书写（官方视频、歌词、混音合集、现场演出）的就是音乐。否则，依次由以下信息决定：实例上有人打开该视频时 YouTube 给出的类别，YouTube 对该频道其他视频的归类，以及频道的音乐人标识。关于音乐的反应视频、教学和纪录片不算音乐。
+2. **快照带上这个选择。** `overrides.hide_music` 为 `true`，历史记录中每个属于音乐的已看视频带有 `music: true`。Signals 算法于是从这个人的其他兴趣出发：不取已看歌曲的相关视频，不搜索由音乐构成的主题，也不取因音乐而观看的频道的视频列表。
+3. **候选视频带有标记。** 每个属于音乐的候选视频带有 `music: true`。算法在填充各行之前就把它们排除，并在追踪中以 `music` 作为原因：页面与未开启该设置时一样长。
+4. **继续观看不受影响。** 用于继续观看或重看的那两行保留其中的音乐。
+5. **Server 说了算。** 它会从回复中移除这两行之外残留的音乐：不认识该设置的 Signals 版本也无法把音乐显示出来。
+
+隐藏不是屏蔽：音乐仍可播放，并保留在搜索、订阅信息流、历史记录、播放列表以及正在观看视频的相关视频中。没有 Signals 时，内置首页会排除同样的视频。
+
+快照中的选择、历史记录中的一个已看视频，以及一个候选视频：
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+这三个字段都是可选的：较旧的 Server 不会发送它们，Signals 此时不做任何改变。
+
 ## 服务的路由 {#routes}
 
 除 `/health` 之外的所有路由都要求带有 `X-Internal-Token` 请求头，即与 Server 共享的密钥。
@@ -107,6 +138,7 @@ Server:    fetches what Signals asked for, for the next request
 | `GET /version` | 版本、修订号和构建时间，格式与其他 TypeType 服务相同 |
 | `GET /v1/algorithms` | 各种算法、它们的文字说明、各自读取的数据，以及每一项设置及其范围和默认值。界面就是根据这个响应构建的：新增算法不需要修改 frontend。 |
 | `POST /v1/history` | 以 Server 选定的键发送的历史记录和点赞，可以一次发完，也可以分成几部分 |
+| `POST /v1/catalogue` | 实例上被打开的视频的自述信息（标题、频道、类别、关键词、简介开头），分批发送，不与打开者关联 |
 | `POST /v1/plan` | 输入快照，输出需要获取的来源 |
 | `POST /v1/rank` | 输入候选视频，输出带有原因的各行，并在要求时附上追踪信息 |
 | `POST /v1/shorts/next` | 输入最近观看的 Shorts 和候选，输出后续 Shorts 及其原因，以及需要获取的内容 |
