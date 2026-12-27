@@ -10,6 +10,10 @@ Demandez seulement l'adresse du serveur au spectateur. Essayez `https://<adresse
 `https://<adresse>/instance` : la première qui répond avec `"apiVersion": 1` donne la base de l'API. Chaque chemin
 ci-dessous est relatif à elle.
 
+Derrière le conteneur web, la façon normale de publier une instance, la base est toujours `/api`. L'adresse sans
+`/api` ne sert qu'à un client qui appelle directement le port du serveur, comme `http://localhost:8080`. Le serveur y
+répond avec et sans le préfixe : un client qui utilise toujours `/api` marche donc dans les deux cas.
+
 ## 2. Se connecter avec un code {#device-code}
 
 Taper un mot de passe à la télécommande est pénible, l'extension utilise donc un code :
