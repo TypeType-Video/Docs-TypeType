@@ -345,6 +345,7 @@ Server 一侧的集成也可以调整：
 | --- | --- | --- |
 | `RECOMMENDER_REQUEST_TIMEOUT_MS` | `2500` | 对推荐服务的一次调用最多可以花多久 |
 | `RECOMMENDER_PAGE_DEADLINE_MS` | `4000` | 访问者等待页面多久之后改为显示标准首页；页面会继续生成，供下次访问使用 |
+| `RECOMMENDER_SHORTS_TIMEOUT_MS` | `150` | 滑动 Shorts 的用户等待该服务多久之后，改由 Server 自己选择这一页 |
 | `RECOMMENDER_PAGE_TTL_SECONDS` | `1800` | 生成好的页面保存多久 |
 | `RECOMMENDER_PAGE_VARIANTS` | `3` | 为每位用户保存的页面数，这样刷新时能立即显示另一个 |
 | `RECOMMENDER_RELATED_TTL_SECONDS` | `86400` | 某个视频的相关视频保存多久 |

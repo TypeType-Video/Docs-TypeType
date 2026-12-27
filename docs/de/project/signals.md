@@ -54,6 +54,81 @@ browser ◀─ rows ────────────────────
 Eine Seite, die innerhalb der Frist von Server nicht fertig ist, wird für diesen
 Besuch durch die eingebaute Startseite ersetzt und für den nächsten weiter aufgebaut.
 
+## Die nächsten Shorts, Schritt für Schritt {#shorts}
+
+Für Shorts gibt es nur einen Hin- und Rückweg, weil gerade jemand scrollt: Server wartet
+höchstens 150 ms.
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **Eine Anfrage enthält alles.** Höchstens die letzten 300 angesehenen Shorts und bis
+   zu 300 Shorts, die Server schon vorrätig hat. Signals merkt sich zwischen zwei
+   Anfragen nichts: Ein Neustart mitten in einem Besuch ändert nichts.
+2. **Signals wählt und ordnet.** Shorts werden über ihre URL benannt, nur aus den
+   erhaltenen. Ein Short, den es nicht erhalten hat, wird ignoriert.
+3. **Signals sagt, was geholt werden soll.** Die verlangten Themen und Kanäle dienen der
+   *nächsten* Anfrage, über gemeinsame Regale und unter derselben Grenze für Anfragen an
+   den Anbieter. Beim Scrollen wartet niemand auf den Anbieter.
+4. **Server hat das letzte Wort.** Gesehenes, Blockiertes, Ausgeblendetes und
+   Unerlaubtes wird nach Signals entfernt, und die eigene Auswahl von Server füllt auf,
+   was fehlt.
+
+Eine Anfrage sieht so aus:
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": []
+}
+```
+
+Und ihre Antwort. `kind` ist `taste`, `subject`, `channel`, `followed` oder `discovery`:
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+  ],
+  "subjects": ["woodworking", "joinery"],
+  "channels": ["https://www.youtube.com/channel/UCa"]
+}
+```
+
+Fehlt Signals, ist es ausgeschaltet, zu spät oder fehlerhaft, wählt Server die Seite
+selbst. Nach drei Fehlern in Folge lässt er Signals eine Minute in Ruhe und versucht es
+dann mit einer einzigen Anfrage. Eine Version von Signals ohne diese Route bleibt zehn
+Minuten in Ruhe. Server hält währenddessen sein eigenes Bild vom Geschmack der Person
+aktuell, damit seine Auswahl ab der ersten Seite gut ist.
+
+Die angesehenen Shorts werden nur für Personen behalten, die Signals nutzen und es ihre
+Shorts lesen lassen. Sie verschwinden, wenn die Person das aus Shorts Gelernte löscht oder
+Signals ausschaltet.
+
 ## Routen des Dienstes {#routes}
 
 Jede Route außer `/health` verlangt den Header `X-Internal-Token`, das mit Server
@@ -67,6 +142,7 @@ geteilte Geheimnis.
 | `POST /v1/history` | Ein Verlauf und Likes unter einem von Server gewählten Schlüssel, in einem Aufruf oder in Teilen |
 | `POST /v1/plan` | Momentaufnahme hinein, abzurufende Quellen heraus |
 | `POST /v1/rank` | Kandidaten hinein, Reihen mit Gründen heraus, und die Spur, wenn sie verlangt wird |
+| `POST /v1/shorts/next` | Zuletzt angesehene Shorts und Kandidaten hinein, die nächsten Shorts mit Gründen und das, was zu holen ist, heraus |
 | `POST /v1/profile` | Was der Algorithmus aus einer Momentaufnahme ableitet: Interessen, Kanäle, kürzlich Angesehenes |
 | `POST /v1/topics` | Für eine Liste von Titeln das Interesse, zu dem jeder gehört |
 

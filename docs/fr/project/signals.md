@@ -52,6 +52,80 @@ browser ◀─ rows ────────────────────
 Une page qui n'est pas prête dans le délai de Server est remplacée par l'accueil
 intégré pour cette visite, et continue d'être construite pour la suivante.
 
+## Les Shorts suivants, étape par étape {#shorts}
+
+Les Shorts se font en un seul aller-retour, parce que quelqu'un est en train de
+défiler : Server attend 150 ms au plus.
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **Une demande contient tout.** Les 300 derniers Shorts regardés au plus, et jusqu'à
+   300 Shorts que Server a déjà sous la main. Signals ne retient rien entre deux
+   demandes : le redémarrer au milieu d'une visite ne change rien.
+2. **Signals choisit et ordonne.** Les Shorts sont désignés par leur URL, parmi ceux
+   qu'il a reçus. Un Short qu'il n'a pas reçu est ignoré.
+3. **Signals dit quoi aller chercher.** Les sujets et les chaînes qu'il demande servent
+   à la demande *suivante*, par des étagères communes à tous et sous la même limite de
+   demandes au fournisseur. Personne n'attend le fournisseur pendant le défilement.
+4. **Server a le dernier mot.** Ce qui est déjà vu, bloqué, masqué ou interdit est
+   retiré après Signals, et le choix de Server complète ce qui manque.
+
+Une demande ressemble à ceci :
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": []
+}
+```
+
+Et sa réponse. `kind` vaut `taste`, `subject`, `channel`, `followed` ou `discovery` :
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+  ],
+  "subjects": ["woodworking", "joinery"],
+  "channels": ["https://www.youtube.com/channel/UCa"]
+}
+```
+
+Quand Signals est absent, coupé, en retard ou en erreur, Server choisit la page
+lui-même. Après trois échecs de suite, il laisse Signals au repos une minute, puis le
+réessaie avec une seule demande. Une version de Signals sans cette route est laissée au
+repos dix minutes. Pendant ce temps, Server tient à jour sa propre idée des goûts de la
+personne : son choix est bon dès la première page.
+
+Les visionnages ne sont gardés que pour les personnes qui utilisent Signals et le
+laissent lire leurs Shorts. Ils partent quand la personne efface ce que les Shorts ont
+appris ou coupe Signals.
+
 ## Routes du service {#routes}
 
 Toutes les routes sauf `/health` exigent l'en-tête `X-Internal-Token`, le secret
@@ -65,6 +139,7 @@ partagé avec Server.
 | `POST /v1/history` | Un historique et des likes sous une clé choisie par Server, en un appel ou en plusieurs parties |
 | `POST /v1/plan` | Instantané en entrée, sources à récupérer en sortie |
 | `POST /v1/rank` | Candidates en entrée, rangées avec leurs raisons en sortie, et la trace quand elle est demandée |
+| `POST /v1/shorts/next` | Derniers Shorts regardés et candidats en entrée, Shorts suivants avec leurs raisons et ce qu'il faut aller chercher en sortie |
 | `POST /v1/profile` | Ce que l'algorithme conclut d'un instantané : centres d'intérêt, chaînes, vidéos récentes |
 | `POST /v1/topics` | Pour une liste de titres, le centre d'intérêt auquel chacun appartient |
 

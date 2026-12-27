@@ -410,6 +410,7 @@ El lado de Server de la integración también se ajusta:
 | --- | --- | --- |
 | `RECOMMENDER_REQUEST_TIMEOUT_MS` | `2500` | Cuánto puede tardar una llamada al servicio |
 | `RECOMMENDER_PAGE_DEADLINE_MS` | `4000` | Cuánto espera un visitante una página antes de que se muestre la página de inicio habitual; la página sigue construyéndose para la visita siguiente |
+| `RECOMMENDER_SHORTS_TIMEOUT_MS` | `150` | Cuánto espera al servicio quien se desplaza por los Shorts antes de que Server elija la página por sí mismo |
 | `RECOMMENDER_PAGE_TTL_SECONDS` | `1800` | Cuánto se conserva una página construida |
 | `RECOMMENDER_PAGE_VARIANTS` | `3` | Páginas conservadas por usuario, para que una actualización muestre otra al instante |
 | `RECOMMENDER_RELATED_TTL_SECONDS` | `86400` | Cuánto se conservan los vídeos relacionados con uno |

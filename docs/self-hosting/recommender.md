@@ -398,6 +398,7 @@ Server's side of the integration can be tuned too:
 | --- | --- | --- |
 | `RECOMMENDER_REQUEST_TIMEOUT_MS` | `2500` | How long one call to the recommender may take |
 | `RECOMMENDER_PAGE_DEADLINE_MS` | `4000` | How long a visitor waits for a page before the usual home page is shown; the page keeps being built for the next visit |
+| `RECOMMENDER_SHORTS_TIMEOUT_MS` | `150` | How long someone scrolling through Shorts waits for the recommender before Server chooses the page itself |
 | `RECOMMENDER_PAGE_TTL_SECONDS` | `1800` | How long a built page is kept |
 | `RECOMMENDER_PAGE_VARIANTS` | `3` | Pages kept per user, so that a refresh shows another one at once |
 | `RECOMMENDER_RELATED_TTL_SECONDS` | `86400` | How long the videos next to one are kept |

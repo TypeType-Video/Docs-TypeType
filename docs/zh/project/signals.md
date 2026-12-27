@@ -36,6 +36,67 @@ browser ◀─ rows ────────────────────
 
 如果页面没有在 Server 的时限内准备好，这次访问就改用内置的首页，页面则继续生成，供下一次访问使用。
 
+## 后续 Shorts 的生成过程 {#shorts}
+
+因为有人正在滑动，Shorts 只需一次往返：Server 最多等待 150 毫秒。
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **一次请求包含全部内容。** 最多 300 个最近观看的 Shorts，以及最多 300 个 Server 手头已有的 Shorts。Signals 在两次请求之间不保留任何内容，因此在访问途中重启它不会有任何影响。
+2. **Signals 负责选择和排序。** Shorts 用地址指代，并且只能来自它收到的候选。它没有收到的 Short 会被忽略。
+3. **Signals 说明需要获取什么。** 它请求的主题和频道用于*下一次*请求，经由所有人共享的货架获取，并遵守同样的提供方请求限额。滑动时没有人需要等待提供方。
+4. **最终由 Server 决定。** 已看过、被屏蔽、被隐藏或不被允许的内容会在 Signals 之后移除，缺少的部分由 Server 自己的选择补足。
+
+请求如下所示：
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": []
+}
+```
+
+以及它的响应。`kind` 的取值为 `taste`、`subject`、`channel`、`followed` 或 `discovery`：
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "taste", "about": "Hand cut dovetail" } }
+  ],
+  "subjects": ["woodworking", "joinery"],
+  "channels": ["https://www.youtube.com/channel/UCa"]
+}
+```
+
+当 Signals 不存在、已关闭、超时或出错时，由 Server 自己选择这一页。连续失败三次后，它会让 Signals 休息一分钟，然后只用一次请求重新尝试。没有此路由的旧版 Signals 会休息十分钟。在此期间，Server 会持续更新它自己对用户口味的了解，因此从第一页起它的选择就是合适的。
+
+只有使用 Signals 并允许它读取 Shorts 的用户，其观看记录才会被保留。当用户清除 Shorts 已了解的内容或关闭 Signals 时，这些记录会被删除。
+
 ## 服务的路由 {#routes}
 
 除 `/health` 之外的所有路由都要求带有 `X-Internal-Token` 请求头，即与 Server 共享的密钥。
@@ -48,6 +109,7 @@ browser ◀─ rows ────────────────────
 | `POST /v1/history` | 以 Server 选定的键发送的历史记录和点赞，可以一次发完，也可以分成几部分 |
 | `POST /v1/plan` | 输入快照，输出需要获取的来源 |
 | `POST /v1/rank` | 输入候选视频，输出带有原因的各行，并在要求时附上追踪信息 |
+| `POST /v1/shorts/next` | 输入最近观看的 Shorts 和候选，输出后续 Shorts 及其原因，以及需要获取的内容 |
 | `POST /v1/profile` | 算法从快照中得出的推断：兴趣、频道、最近观看的内容 |
 | `POST /v1/topics` | 对一组标题，给出每个标题所属的兴趣 |
 

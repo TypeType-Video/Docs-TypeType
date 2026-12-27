@@ -408,6 +408,7 @@ Auch die Server-Seite der Integration lässt sich einstellen:
 | --- | --- | --- |
 | `RECOMMENDER_REQUEST_TIMEOUT_MS` | `2500` | Wie lange ein Aufruf des Dienstes dauern darf |
 | `RECOMMENDER_PAGE_DEADLINE_MS` | `4000` | Wie lange ein Besucher auf eine Seite wartet, bevor die gewohnte Startseite gezeigt wird; die Seite wird für den nächsten Besuch weiter aufgebaut |
+| `RECOMMENDER_SHORTS_TIMEOUT_MS` | `150` | Wie lange jemand, der durch Shorts scrollt, auf den Dienst wartet, bevor Server die Seite selbst wählt |
 | `RECOMMENDER_PAGE_TTL_SECONDS` | `1800` | Wie lange eine aufgebaute Seite behalten wird |
 | `RECOMMENDER_PAGE_VARIANTS` | `3` | Seiten je Nutzer, damit eine Aktualisierung sofort eine andere zeigt |
 | `RECOMMENDER_RELATED_TTL_SECONDS` | `86400` | Wie lange die Videos neben einem Video behalten werden |
