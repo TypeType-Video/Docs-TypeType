@@ -50,10 +50,11 @@ app     ◀─ Shorts ───────────────────�
 Server:    fetches what Signals asked for, for the next request
 ```
 
-1. **一次请求包含全部内容。** 最多 300 个最近观看的 Shorts，以及最多 300 个 Server 手头已有的 Shorts。Signals 在两次请求之间不保留任何内容，因此在访问途中重启它不会有任何影响。
+1. **一次请求包含全部内容。** 最多 300 个最近观看的 Shorts，以及最多 300 个 Server 手头已有的 Shorts。Signals 在两次请求之间不保留任何内容：它对用户的了解放在 `memory` 中，由 Server 保存并原样送回，因此在访问途中重启它不会有任何影响。`key` 是 Server 给每个 Short 的编号。
 2. **Signals 负责选择和排序。** Shorts 用地址指代，并且只能来自它收到的候选。它没有收到的 Short 会被忽略。
-3. **Signals 说明需要获取什么。** 它请求的主题和频道用于*下一次*请求，经由所有人共享的货架获取，并遵守同样的提供方请求限额。滑动时没有人需要等待提供方。
+3. **Signals 说明需要获取什么。** 它请求的主题和频道用于*下一次*请求，经由所有人共享的货架获取，并遵守同样的提供方请求限额。对于频道，Server 还会询问 YouTube 在该频道最新的 Short 之后播放什么。滑动时没有人需要等待提供方。
 4. **最终由 Server 决定。** 已看过、被屏蔽、被隐藏或不被允许的内容会在 Signals 之后移除，缺少的部分由 Server 自己的选择补足。
+5. **部分 Shorts 会被查看画面。** 标题往往说明不了什么：Signals 在 `pictures` 中列出几个 Shorts，Server 为每个 Short 发送三张小图，对所有人只发送一次。Signals 只保留描述画面的数字，从不保留图片。`RECOMMENDER_PICTURES=0` 可关闭此功能。
 
 请求如下所示：
 
@@ -63,20 +64,22 @@ Server:    fetches what Signals asked for, for the next request
   "seed": 42,
   "limit": 6,
   "watches": [
-    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
       "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
-    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
       "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
   ],
   "finished": [],
   "recent": [],
   "candidates": [
-    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
       "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
       "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
   ],
   "interests": ["joinery"],
-  "hidden": []
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
 }
 ```
 
@@ -88,14 +91,17 @@ Server:    fetches what Signals asked for, for the next request
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
       "reason": { "kind": "subject", "about": "woodworking" } }
   ],
-  "subjects": ["woodworking", "joinery"],
-  "channels": ["https://www.youtube.com/channel/UCa"]
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
 }
 ```
 
+大约每观看二十个 Shorts，响应中还会包含新的 `memory`，用来替换旧的那一份。
+
 当 Signals 不存在、已关闭、超时或出错时，由 Server 自己选择这一页。连续失败三次后，它会让 Signals 休息一分钟，然后只用一次请求重新尝试。没有此路由的旧版 Signals 会休息十分钟。在此期间，Server 会持续更新它自己对用户口味的了解，因此从第一页起它的选择就是合适的。
 
-只有使用 Signals 并允许它读取 Shorts 的用户，其观看记录才会被保留。当用户清除 Shorts 已了解的内容或关闭 Signals 时，这些记录会被删除。
+只有使用 Signals 并允许它读取 Shorts 的用户，其观看记录和这份记忆才会被保留。当用户清除 Shorts 已了解的内容或关闭 Signals 时，这些记录会被删除。
 
 ## 没有音乐的首页 {#music}
 
@@ -142,6 +148,7 @@ Server:    fetches what Signals asked for, for the next request
 | `POST /v1/plan` | 输入快照，输出需要获取的来源 |
 | `POST /v1/rank` | 输入候选视频，输出带有原因的各行，并在要求时附上追踪信息 |
 | `POST /v1/shorts/next` | 输入最近观看的 Shorts 和候选，输出后续 Shorts 及其原因，以及需要获取的内容 |
+| `POST /v1/shorts/pictures` | 输入它所列出的 Shorts 的三张小图，不输出任何内容 |
 | `POST /v1/profile` | 算法从快照中得出的推断：兴趣、频道、最近观看的内容 |
 | `POST /v1/topics` | 对一组标题，给出每个标题所属的兴趣 |
 

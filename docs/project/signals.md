@@ -66,15 +66,22 @@ Server:    fetches what Signals asked for, for the next request
 ```
 
 1. **One request holds everything.** The last 300 Shorts played, at most, and up to 300
-   Shorts Server already has at hand. Signals remembers nothing between two requests, so
-   restarting it in the middle of a visit changes nothing.
+   Shorts Server already has at hand. Signals remembers nothing between two requests: what
+   it learned of the person is in `memory`, which Server keeps and sends back as it was. So
+   restarting it in the middle of a visit changes nothing. `key` is the number Server gives
+   a Short.
 2. **Signals chooses and orders.** Shorts are named by URL, among those it was given. A
    Short it was not given is ignored.
 3. **Signals says what to fetch.** The subjects and channels it asks for serve the
    *next* request, through shelves shared by everyone and under the same limit of
-   requests to the provider. Nobody waits for the provider while scrolling.
+   requests to the provider. For a channel, Server also asks YouTube what it plays after its
+   newest Short. Nobody waits for the provider while scrolling.
 4. **Server has the last word.** What was seen, blocked, hidden or not allowed is removed
    after Signals, and Server's own choice fills what is missing.
+5. **Some Shorts are looked at.** A title often says little, so Signals names a few Shorts
+   in `pictures`, and Server sends it three small frames of each, once for everyone. Signals
+   keeps numbers about what they look like, never the frames. `RECOMMENDER_PICTURES=0` turns
+   this off.
 
 A request looks like this:
 
@@ -84,20 +91,22 @@ A request looks like this:
   "seed": 42,
   "limit": 6,
   "watches": [
-    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
       "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
-    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
       "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
   ],
   "finished": [],
   "recent": [],
   "candidates": [
-    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
       "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
       "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
   ],
   "interests": ["joinery"],
-  "hidden": []
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
 }
 ```
 
@@ -109,10 +118,14 @@ And its answer. `kind` is `taste`, `subject`, `channel`, `followed` or `discover
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
       "reason": { "kind": "subject", "about": "woodworking" } }
   ],
-  "subjects": ["woodworking", "joinery"],
-  "channels": ["https://www.youtube.com/channel/UCa"]
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
 }
 ```
+
+Every twenty viewings or so, the answer also holds a new `memory`, to keep in place of the
+old one.
 
 When Signals is absent, turned off, late or wrong, Server chooses the page itself. After
 three failures in a row it leaves Signals alone for a minute, then tries it with a single
@@ -120,8 +133,8 @@ request. A version of Signals without this route is left alone for ten minutes. 
 keeps its own idea of the person's taste up to date meanwhile, so its choice is good from
 the first page.
 
-The viewings are kept only for people who use Signals and let it read their Shorts. They
-go when the person clears what Shorts learned or turns Signals off.
+The viewings and that memory are kept only for people who use Signals and let it read
+their Shorts. They go when the person clears what Shorts learned or turns Signals off.
 
 ## A home page without music {#music}
 
@@ -185,6 +198,7 @@ with Server.
 | `POST /v1/plan` | Snapshot in, sources to fetch out |
 | `POST /v1/rank` | Candidates in, rows with reasons out, and the trace when asked |
 | `POST /v1/shorts/next` | The last Shorts played and the candidates in, the next Shorts with reasons and what to fetch out |
+| `POST /v1/shorts/pictures` | Three small frames of the Shorts it named in, nothing out |
 | `POST /v1/profile` | What the algorithm concludes from a snapshot: interests, channels, recent watches |
 | `POST /v1/topics` | For a list of titles, the interest each belongs to |
 

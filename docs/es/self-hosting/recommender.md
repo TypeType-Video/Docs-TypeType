@@ -400,6 +400,8 @@ Estos valores de la pila se leen de `.env`:
 | `RECOMMENDER_DATABASE` | `typetype_recommender` | Nombre de la base de datos propia del servicio |
 | `RECOMMENDER_CACHE_URL` | `redis://dragonfly:6379` | Caché compartida del servicio |
 | `RECOMMENDER_THREADS` | hasta 8 | Hilos de CPU del modelo de lenguaje |
+| `RECOMMENDER_WORKERS` | `1` | Procesos que responden, desde la 1.25.0. Uno basta para unos cientos de personas que pasan Shorts en el mismo momento, dos para un millar; lee antes [Memoria frente a velocidad](#memory). |
+| `RECOMMENDER_PICTURES` | `1` | `0` deja de leer las imágenes de los Shorts, desde la 1.25.0 |
 | `TYPETYPE_RECOMMENDER_IMAGE` | imagen estable | Imagen alternativa, para un despliegue fijado o una vuelta atrás |
 | `TYPETYPE_POSTGRES_VECTOR_IMAGE` | `pgvector/pgvector:pg17` | Imagen de PostgreSQL que incluye `pgvector` |
 | `TYPETYPE_RECOMMENDER_PORT` | `8190` | Puerto en el que escucha el servicio, dentro de la red de Compose |
@@ -457,6 +459,18 @@ muchas personas nuevas a la vez, a costa de memoria:
 | `RECOMMENDER_ONNX_ARENA` | `0` | `1` deja que el modelo conserve la memoria de sus lotes más grandes: alrededor de un 10 % más rápido con mucha gente, unos 1,3 GB más. |
 
 Sube `RECOMMENDER_MEMORY_LIMIT` al mismo tiempo.
+
+`RECOMMENDER_WORKERS` también cuesta memoria, porque cada proceso carga su propia copia del
+modelo integrado. En `.env`:
+
+```dotenv
+RECOMMENDER_WORKERS=2
+RECOMMENDER_MEMORY_LIMIT=4g
+```
+
+Dos procesos llegaron a 2,6 GB bajo carga; con los `2g` por defecto, el contenedor muere una y
+otra vez. Con un [modelo servido en otro lugar](/self-hosting/recommender#openai-embeddings), dos procesos caben en
+`2g`. Comparten los historiales mediante `RECOMMENDER_CACHE_URL`: sin caché, solo arranca uno.
 
 ## Actualizarlo {#update}
 

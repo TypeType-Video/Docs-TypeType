@@ -71,15 +71,22 @@ Server:    fetches what Signals asked for, for the next request
 
 1. **Eine Anfrage enthält alles.** Höchstens die letzten 300 angesehenen Shorts und bis
    zu 300 Shorts, die Server schon vorrätig hat. Signals merkt sich zwischen zwei
-   Anfragen nichts: Ein Neustart mitten in einem Besuch ändert nichts.
+   Anfragen nichts: Was es über die Person gelernt hat, steht in `memory`, das Server
+   aufbewahrt und unverändert zurückschickt. Ein Neustart mitten in einem Besuch ändert
+   deshalb nichts. `key` ist die Nummer, die Server einem Short gibt.
 2. **Signals wählt und ordnet.** Shorts werden über ihre URL benannt, nur aus den
    erhaltenen. Ein Short, den es nicht erhalten hat, wird ignoriert.
 3. **Signals sagt, was geholt werden soll.** Die verlangten Themen und Kanäle dienen der
    *nächsten* Anfrage, über gemeinsame Regale und unter derselben Grenze für Anfragen an
-   den Anbieter. Beim Scrollen wartet niemand auf den Anbieter.
+   den Anbieter. Bei einem Kanal fragt Server YouTube auch, was es nach dessen neuestem
+   Short abspielt. Beim Scrollen wartet niemand auf den Anbieter.
 4. **Server hat das letzte Wort.** Gesehenes, Blockiertes, Ausgeblendetes und
    Unerlaubtes wird nach Signals entfernt, und die eigene Auswahl von Server füllt auf,
    was fehlt.
+5. **Manche Shorts werden angesehen.** Ein Titel sagt oft wenig: Signals nennt einige
+   Shorts in `pictures`, und Server schickt ihm von jedem drei kleine Bilder, einmal für
+   alle. Signals behält Zahlen darüber, wie sie aussehen, nie die Bilder.
+   `RECOMMENDER_PICTURES=0` schaltet das ab.
 
 Eine Anfrage sieht so aus:
 
@@ -89,20 +96,22 @@ Eine Anfrage sieht so aus:
   "seed": 42,
   "limit": 6,
   "watches": [
-    { "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
       "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
-    { "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
       "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
   ],
   "finished": [],
   "recent": [],
   "candidates": [
-    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
       "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
       "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
   ],
   "interests": ["joinery"],
-  "hidden": []
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
 }
 ```
 
@@ -114,10 +123,14 @@ Und ihre Antwort. `kind` ist `taste`, `subject`, `channel`, `followed` oder `dis
     { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
       "reason": { "kind": "subject", "about": "woodworking" } }
   ],
-  "subjects": ["woodworking", "joinery"],
-  "channels": ["https://www.youtube.com/channel/UCa"]
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
 }
 ```
+
+Etwa alle zwanzig angesehenen Shorts enthält die Antwort auch ein neues `memory`, das das alte
+ersetzt.
 
 Fehlt Signals, ist es ausgeschaltet, zu spät oder fehlerhaft, wählt Server die Seite
 selbst. Nach drei Fehlern in Folge lässt er Signals eine Minute in Ruhe und versucht es
@@ -125,7 +138,7 @@ dann mit einer einzigen Anfrage. Eine Version von Signals ohne diese Route bleib
 Minuten in Ruhe. Server hält währenddessen sein eigenes Bild vom Geschmack der Person
 aktuell, damit seine Auswahl ab der ersten Seite gut ist.
 
-Die angesehenen Shorts werden nur für Personen behalten, die Signals nutzen und es ihre
+Die angesehenen Shorts und dieses Gedächtnis werden nur für Personen behalten, die Signals nutzen und es ihre
 Shorts lesen lassen. Sie verschwinden, wenn die Person das aus Shorts Gelernte löscht oder
 Signals ausschaltet.
 
@@ -194,6 +207,7 @@ geteilte Geheimnis.
 | `POST /v1/plan` | Momentaufnahme hinein, abzurufende Quellen heraus |
 | `POST /v1/rank` | Kandidaten hinein, Reihen mit Gründen heraus, und die Spur, wenn sie verlangt wird |
 | `POST /v1/shorts/next` | Zuletzt angesehene Shorts und Kandidaten hinein, die nächsten Shorts mit Gründen und das, was zu holen ist, heraus |
+| `POST /v1/shorts/pictures` | Drei kleine Bilder der genannten Shorts hinein, nichts heraus |
 | `POST /v1/profile` | Was der Algorithmus aus einer Momentaufnahme ableitet: Interessen, Kanäle, kürzlich Angesehenes |
 | `POST /v1/topics` | Für eine Liste von Titeln das Interesse, zu dem jeder gehört |
 
