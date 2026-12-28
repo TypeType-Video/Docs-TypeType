@@ -54,6 +54,141 @@ browser ◀─ rows ────────────────────
 Una página que no está lista dentro del plazo de Server se sustituye por la página de
 inicio integrada en esa visita, y sigue construyéndose para la siguiente.
 
+## Los siguientes Shorts, paso a paso {#shorts}
+
+Los Shorts se resuelven en un solo viaje de ida y vuelta, porque alguien está
+desplazándose: Server espera 150 ms como máximo.
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **Una petición lo contiene todo.** Los últimos 300 Shorts vistos como máximo, y hasta
+   300 Shorts que Server ya tiene a mano. Signals no recuerda nada entre dos peticiones:
+   lo que aprendió de la persona está en `memory`, que Server guarda y le devuelve tal cual.
+   Reiniciarlo en mitad de una visita no cambia nada. `key` es el número que
+   Server da a un Short.
+2. **Signals elige y ordena.** Los Shorts se nombran por su URL, entre los que recibió.
+   Un Short que no recibió se ignora.
+3. **Signals dice qué obtener.** Los temas y canales que pide sirven para la petición
+   *siguiente*, mediante estantes comunes a todos y con el mismo límite de peticiones al
+   proveedor. De un canal, Server también pregunta a YouTube qué reproduce después de su
+   Short más reciente. Nadie espera al proveedor mientras se desplaza.
+4. **Server tiene la última palabra.** Lo ya visto, bloqueado, oculto o no permitido se
+   retira después de Signals, y la elección de Server completa lo que falte.
+5. **Algunos Shorts se miran.** Un título suele decir poco: Signals nombra algunos Shorts en
+   `pictures`, y Server le envía tres imágenes pequeñas de cada uno, una sola vez para
+   todos. Signals guarda números sobre lo que muestran, nunca las imágenes.
+   `RECOMMENDER_PICTURES=0` lo desactiva.
+
+Una petición tiene este aspecto:
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
+}
+```
+
+Y su respuesta. `kind` es `taste`, `subject`, `channel`, `followed` o `discovery`:
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "subject", "about": "woodworking" } }
+  ],
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
+}
+```
+
+Cada veinte Shorts vistos, más o menos, la respuesta trae también una nueva `memory`, que
+sustituye a la anterior.
+
+Cuando Signals no está, está desactivado, tarda o falla, Server elige la página por sí
+mismo. Tras tres fallos seguidos deja a Signals en reposo un minuto y luego lo prueba con
+una sola petición. Una versión de Signals sin esta ruta queda en reposo diez minutos.
+Mientras tanto, Server mantiene al día su propia idea de los gustos de la persona, de modo
+que su elección es buena desde la primera página.
+
+Los Shorts vistos y esa memoria solo se guardan para quienes usan Signals y le permiten leer sus Shorts.
+Desaparecen cuando la persona borra lo aprendido de los Shorts o desactiva Signals.
+
+## Una página de inicio sin música {#music}
+
+Una persona puede dejar la música fuera de su página de inicio, en los ajustes de su
+cuenta. Server decide qué es música; Signals la deja fuera de la página y llena el
+espacio con lo demás.
+
+1. **Server dice qué es música.** Un título escrito como música (vídeo oficial, letra,
+   mix, actuación en directo) es música. Si no, decide la categoría que dio YouTube
+   cuando alguien de la instancia abrió el vídeo, después lo que YouTube dijo de los
+   demás vídeos de su canal, y después la insignia de artista del canal. Las reacciones,
+   las clases y los documentales sobre música no son música.
+2. **La instantánea lleva la elección.** `overrides.hide_music` vale `true`, y cada
+   vídeo visto del historial lleva `music: true` cuando es música. El algoritmo Signals
+   parte entonces de los demás intereses de la persona: ningún vídeo junto a una canción
+   vista, ninguna búsqueda sobre un tema hecho de música, ningún catálogo de un canal
+   visto por su música.
+3. **Los candidatos van marcados.** Cada candidato que es música lleva `music: true`. El
+   algoritmo los deja fuera antes de llenar las filas, con `music` como motivo en la
+   traza: la página es tan larga como sin el ajuste.
+4. **Reanudar no cambia.** Las filas que continúan o repiten lo que la persona vio
+   conservan su música.
+5. **Server tiene la última palabra.** Quita de la respuesta la música que haya quedado
+   fuera de esas dos filas: una versión de Signals que no conoce el ajuste no puede
+   mostrarla.
+
+Ocultar no es bloquear: la música sigue reproduciéndose, y sigue en la búsqueda, el feed
+de suscripciones, el historial, las listas y los vídeos junto al que se está viendo. Sin
+Signals, la página de inicio integrada deja fuera los mismos vídeos.
+
+La elección en una instantánea, un vídeo visto en un historial y un candidato:
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+Los tres campos son opcionales: un Server más antiguo no envía ninguno, y Signals
+entonces no cambia nada.
+
 ## Rutas del servicio {#routes}
 
 Todas las rutas salvo `/health` requieren la cabecera `X-Internal-Token`, el secreto
@@ -65,8 +200,11 @@ compartido con Server.
 | `GET /version` | Versión, revisión y fecha de compilación, como las da todo servicio de TypeType |
 | `GET /v1/algorithms` | Los algoritmos, sus textos, los datos que lee cada uno y cada ajuste con sus límites y su valor por defecto. La interfaz se construye a partir de esta respuesta: un algoritmo nuevo no requiere ningún cambio en el frontend. |
 | `POST /v1/history` | Un historial y los «me gusta» con una clave elegida por Server, en una llamada o en varias partes |
+| `POST /v1/catalogue` | Lo que los vídeos abiertos en la instancia dicen de sí mismos (título, canal, categoría, palabras clave, comienzo de la descripción), por lotes, sin relación con quién los abrió |
 | `POST /v1/plan` | Entra la instantánea, salen las fuentes que hay que obtener |
 | `POST /v1/rank` | Entran los candidatos, salen las filas con sus razones, y la traza cuando se pide |
+| `POST /v1/shorts/next` | Entran los últimos Shorts vistos y los candidatos, salen los siguientes Shorts con sus razones y lo que hay que obtener |
+| `POST /v1/shorts/pictures` | Entran tres imágenes pequeñas de los Shorts que nombró, no sale nada |
 | `POST /v1/profile` | Lo que el algoritmo deduce de una instantánea: intereses, canales, vídeos recientes |
 | `POST /v1/topics` | Para una lista de títulos, el interés al que pertenece cada uno |
 

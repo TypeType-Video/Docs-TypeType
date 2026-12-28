@@ -36,6 +36,104 @@ browser ◀─ rows ────────────────────
 
 如果页面没有在 Server 的时限内准备好，这次访问就改用内置的首页，页面则继续生成，供下一次访问使用。
 
+## 后续 Shorts 的生成过程 {#shorts}
+
+因为有人正在滑动，Shorts 只需一次往返：Server 最多等待 150 毫秒。
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **一次请求包含全部内容。** 最多 300 个最近观看的 Shorts，以及最多 300 个 Server 手头已有的 Shorts。Signals 在两次请求之间不保留任何内容：它对用户的了解放在 `memory` 中，由 Server 保存并原样送回，因此在访问途中重启它不会有任何影响。`key` 是 Server 给每个 Short 的编号。
+2. **Signals 负责选择和排序。** Shorts 用地址指代，并且只能来自它收到的候选。它没有收到的 Short 会被忽略。
+3. **Signals 说明需要获取什么。** 它请求的主题和频道用于*下一次*请求，经由所有人共享的货架获取，并遵守同样的提供方请求限额。对于频道，Server 还会询问 YouTube 在该频道最新的 Short 之后播放什么。滑动时没有人需要等待提供方。
+4. **最终由 Server 决定。** 已看过、被屏蔽、被隐藏或不被允许的内容会在 Signals 之后移除，缺少的部分由 Server 自己的选择补足。
+5. **部分 Shorts 会被查看画面。** 标题往往说明不了什么：Signals 在 `pictures` 中列出几个 Shorts，Server 为每个 Short 发送三张小图，对所有人只发送一次。Signals 只保留描述画面的数字，从不保留图片。`RECOMMENDER_PICTURES=0` 可关闭此功能。
+
+请求如下所示：
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
+}
+```
+
+以及它的响应。`kind` 的取值为 `taste`、`subject`、`channel`、`followed` 或 `discovery`：
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "subject", "about": "woodworking" } }
+  ],
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
+}
+```
+
+大约每观看二十个 Shorts，响应中还会包含新的 `memory`，用来替换旧的那一份。
+
+当 Signals 不存在、已关闭、超时或出错时，由 Server 自己选择这一页。连续失败三次后，它会让 Signals 休息一分钟，然后只用一次请求重新尝试。没有此路由的旧版 Signals 会休息十分钟。在此期间，Server 会持续更新它自己对用户口味的了解，因此从第一页起它的选择就是合适的。
+
+只有使用 Signals 并允许它读取 Shorts 的用户，其观看记录和这份记忆才会被保留。当用户清除 Shorts 已了解的内容或关闭 Signals 时，这些记录会被删除。
+
+## 没有音乐的首页 {#music}
+
+用户可以在账号设置里让音乐不出现在自己的首页。由 Server 判断什么是音乐；Signals 把它排除在页面之外，并用其余内容填满空位。
+
+1. **Server 判断什么是音乐。** 标题按音乐的方式书写（官方视频、歌词、混音合集、现场演出）的就是音乐。否则，依次由以下信息决定：实例上有人打开该视频时 YouTube 给出的类别，YouTube 对该频道其他视频的归类，以及频道的音乐人标识。关于音乐的反应视频、教学和纪录片不算音乐。
+2. **快照带上这个选择。** `overrides.hide_music` 为 `true`，历史记录中每个属于音乐的已看视频带有 `music: true`。Signals 算法于是从这个人的其他兴趣出发：不取已看歌曲的相关视频，不搜索由音乐构成的主题，也不取因音乐而观看的频道的视频列表。
+3. **候选视频带有标记。** 每个属于音乐的候选视频带有 `music: true`。算法在填充各行之前就把它们排除，并在追踪中以 `music` 作为原因：页面与未开启该设置时一样长。
+4. **继续观看不受影响。** 用于继续观看或重看的那两行保留其中的音乐。
+5. **Server 说了算。** 它会从回复中移除这两行之外残留的音乐：不认识该设置的 Signals 版本也无法把音乐显示出来。
+
+隐藏不是屏蔽：音乐仍可播放，并保留在搜索、订阅信息流、历史记录、播放列表以及正在观看视频的相关视频中。没有 Signals 时，内置首页会排除同样的视频。
+
+快照中的选择、历史记录中的一个已看视频，以及一个候选视频：
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+这三个字段都是可选的：较旧的 Server 不会发送它们，Signals 此时不做任何改变。
+
 ## 服务的路由 {#routes}
 
 除 `/health` 之外的所有路由都要求带有 `X-Internal-Token` 请求头，即与 Server 共享的密钥。
@@ -46,8 +144,11 @@ browser ◀─ rows ────────────────────
 | `GET /version` | 版本、修订号和构建时间，格式与其他 TypeType 服务相同 |
 | `GET /v1/algorithms` | 各种算法、它们的文字说明、各自读取的数据，以及每一项设置及其范围和默认值。界面就是根据这个响应构建的：新增算法不需要修改 frontend。 |
 | `POST /v1/history` | 以 Server 选定的键发送的历史记录和点赞，可以一次发完，也可以分成几部分 |
+| `POST /v1/catalogue` | 实例上被打开的视频的自述信息（标题、频道、类别、关键词、简介开头），分批发送，不与打开者关联 |
 | `POST /v1/plan` | 输入快照，输出需要获取的来源 |
 | `POST /v1/rank` | 输入候选视频，输出带有原因的各行，并在要求时附上追踪信息 |
+| `POST /v1/shorts/next` | 输入最近观看的 Shorts 和候选，输出后续 Shorts 及其原因，以及需要获取的内容 |
+| `POST /v1/shorts/pictures` | 输入它所列出的 Shorts 的三张小图，不输出任何内容 |
 | `POST /v1/profile` | 算法从快照中得出的推断：兴趣、频道、最近观看的内容 |
 | `POST /v1/topics` | 对一组标题，给出每个标题所属的兴趣 |
 

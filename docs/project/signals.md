@@ -51,6 +51,138 @@ browser ◀─ rows ────────────────────
 A page that is not ready within Server's deadline is replaced by the built-in home
 page for that visit, and keeps being built for the next one.
 
+## The next Shorts, step by step {#shorts}
+
+Shorts take one round trip, because someone is scrolling: Server waits 150 ms at most.
+
+```text
+app     ── POST /recommendations/shorts/next (what was just played) ─▶ Server
+Server:    keeps the viewings, gathers Shorts it already has
+Server  ── POST /v1/shorts/next (viewings, candidates) ─▶ Signals
+Server  ◀─ Shorts in order, reasons, what to fetch ────── Signals
+Server:    filters them again, completes the page if some are missing
+app     ◀─ Shorts ─────────────────────────────────────── Server
+Server:    fetches what Signals asked for, for the next request
+```
+
+1. **One request holds everything.** The last 300 Shorts played, at most, and up to 300
+   Shorts Server already has at hand. Signals remembers nothing between two requests: what
+   it learned of the person is in `memory`, which Server keeps and sends back as it was. So
+   restarting it in the middle of a visit changes nothing. `key` is the number Server gives
+   a Short.
+2. **Signals chooses and orders.** Shorts are named by URL, among those it was given. A
+   Short it was not given is ignored.
+3. **Signals says what to fetch.** The subjects and channels it asks for serve the
+   *next* request, through shelves shared by everyone and under the same limit of
+   requests to the provider. For a channel, Server also asks YouTube what it plays after its
+   newest Short. Nobody waits for the provider while scrolling.
+4. **Server has the last word.** What was seen, blocked, hidden or not allowed is removed
+   after Signals, and Server's own choice fills what is missing.
+5. **Some Shorts are looked at.** A title often says little, so Signals names a few Shorts
+   in `pictures`, and Server sends it three small frames of each, once for everyone. Signals
+   keeps numbers about what they look like, never the frames. `RECOMMENDER_PICTURES=0` turns
+   this off.
+
+A request looks like this:
+
+```json
+{
+  "now": 1798365600000,
+  "seed": 42,
+  "limit": 6,
+  "watches": [
+    { "key": 101, "title": "Hand cut dovetail", "channel_url": "https://www.youtube.com/channel/UCa",
+      "subject": "woodworking", "duration_s": 32, "watched_s": 41, "at": 1798365540000 },
+    { "key": 102, "title": "Easy bread", "channel_url": "https://www.youtube.com/channel/UCb",
+      "subject": "bread", "duration_s": 25, "watched_s": 1.2, "refused": true, "at": 1798365572000 }
+  ],
+  "finished": [],
+  "recent": [],
+  "candidates": [
+    { "key": 103, "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "title": "A Japanese joint",
+      "channel_url": "https://www.youtube.com/channel/UCc", "subject": "woodworking",
+      "gain": 0.8, "views": 120000, "uploaded": 1798000000000 }
+  ],
+  "interests": ["joinery"],
+  "hidden": [],
+  "channels": ["https://www.youtube.com/channel/UCd"],
+  "memory": ""
+}
+```
+
+And its answer. `kind` is `taste`, `subject`, `channel`, `followed` or `discovery`:
+
+```json
+{
+  "videos": [
+    { "url": "https://www.youtube.com/shorts/aaaaaaaaaaa",
+      "reason": { "kind": "subject", "about": "woodworking" } }
+  ],
+  "subjects": ["woodworking", "joinery", "dovetail", "hand"],
+  "channels": ["https://www.youtube.com/channel/UCa", "https://www.youtube.com/channel/UCd"],
+  "pictures": ["https://www.youtube.com/shorts/aaaaaaaaaaa"]
+}
+```
+
+Every twenty viewings or so, the answer also holds a new `memory`, to keep in place of the
+old one.
+
+When Signals is absent, turned off, late or wrong, Server chooses the page itself. After
+three failures in a row it leaves Signals alone for a minute, then tries it with a single
+request. A version of Signals without this route is left alone for ten minutes. Server
+keeps its own idea of the person's taste up to date meanwhile, so its choice is good from
+the first page.
+
+The viewings and that memory are kept only for people who use Signals and let it read
+their Shorts. They go when the person clears what Shorts learned or turns Signals off.
+
+## A home page without music {#music}
+
+A person can keep music off their home page, in their account settings. Server decides
+what is music; Signals leaves it out of the page and fills the room with the rest.
+
+1. **Server tells what is music.** A title written the way music is (an official video,
+   lyrics, a mix, a live performance) is music. Otherwise the category YouTube gave when
+   someone on the instance opened the video decides, then what YouTube said of the other
+   videos of its channel, then the artist badge of the channel. Reactions, lessons and
+   documentaries about music are not music.
+2. **The snapshot carries the choice.** `overrides.hide_music` is `true`, and each
+   watched video of the history has `music: true` when it is music. The Signals
+   algorithm then starts from the person's other interests: no videos next to a watched
+   song, no search on a subject made of music, no catalogue of a channel watched for its
+   music.
+3. **Candidates are marked.** Each candidate that is music has `music: true`. The
+   algorithm leaves them out before it fills the rows, with `music` as the reason in the
+   trace, so the page is as long as without the setting.
+4. **Resuming is untouched.** The rows that continue or replay what the person watched
+   keep their music.
+5. **Server has the last word.** It removes from the answer any music left outside those
+   two rows: a version of Signals that does not know the setting cannot show it.
+
+Hiding is not blocking: music still plays, and stays in search, the subscription feed,
+the history, playlists and the videos next to the one being watched. Without Signals,
+the built-in home page leaves the same videos out.
+
+The choice in a snapshot, a watched video in a history, and a candidate:
+
+```json
+{ "overrides": { "hide_music": true } }
+```
+
+```json
+{ "id": "history:42", "video_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  "channel_url": "https://www.youtube.com/channel/UCa",
+  "title": "A band - A song (Official Video)", "watched_at": 1798365540000, "music": true }
+```
+
+```json
+{ "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+  "title": "A band - Another song (Lyrics)", "music": true }
+```
+
+The three fields are optional: an older Server sends none of them, and Signals then
+changes nothing.
+
 ## Routes of the service {#routes}
 
 Every route but `/health` requires the `X-Internal-Token` header, the secret shared
@@ -62,8 +194,11 @@ with Server.
 | `GET /version` | Version, revision and build time, as every TypeType service gives them |
 | `GET /v1/algorithms` | The algorithms, their texts, the data each reads and every setting with its bounds and default. The interface is built from this answer: a new algorithm needs no frontend change. |
 | `POST /v1/history` | A history and likes under a key chosen by Server, in one call or in parts |
+| `POST /v1/catalogue` | What the videos opened on the instance say about themselves (title, channel, category, keywords, start of the description), in batches, with no link to who opened them |
 | `POST /v1/plan` | Snapshot in, sources to fetch out |
 | `POST /v1/rank` | Candidates in, rows with reasons out, and the trace when asked |
+| `POST /v1/shorts/next` | The last Shorts played and the candidates in, the next Shorts with reasons and what to fetch out |
+| `POST /v1/shorts/pictures` | Three small frames of the Shorts it named in, nothing out |
 | `POST /v1/profile` | What the algorithm concludes from a snapshot: interests, channels, recent watches |
 | `POST /v1/topics` | For a list of titles, the interest each belongs to |
 

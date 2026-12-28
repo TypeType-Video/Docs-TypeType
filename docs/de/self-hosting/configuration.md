@@ -185,11 +185,11 @@ selbst.
 
 Ohne diese Einstellungen wechselt nichts von selbst: Die Player melden, dass YouTube den Server blockiert.
 
-### Ein zweiter Weg für Kommentare {#youtube-comments-exit}
+### Ein zweiter Weg für Kommentare und Suche {#youtube-comments-exit}
 
-Manchmal verweigert YouTube einer Adresse nur die Kommentare, während Videos weiterlaufen.
-`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` gibt Server einen zweiten Proxy, der für Kommentare genutzt wird, wenn die erste
-Adresse abgelehnt wird.
+Manchmal verweigert YouTube einer Adresse nur die Kommentare oder die Suche, während Videos weiterlaufen.
+`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` gibt Server einen zweiten Proxy, der für Kommentare und die Suche genutzt wird,
+wenn die erste Adresse abgelehnt wird.
 
 ## Empfehlungsdienst {#recommender}
 

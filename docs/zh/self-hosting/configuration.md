@@ -178,9 +178,9 @@ Server 最多每十分钟更换一次，并且只保留 YouTube 接受的 VPN �
 
 没有这些设置时，什么都不会自动更换：播放器会提示 YouTube 正在封锁服务器。
 
-### 评论的第二个出口 {#youtube-comments-exit}
+### 评论和搜索的第二个出口 {#youtube-comments-exit}
 
-有时 YouTube 只对某个地址拒绝评论，而视频仍能播放。`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` 为 Server 提供第二个代理，当第一个地址被拒绝时用来获取评论。
+有时 YouTube 只对某个地址拒绝评论或搜索，而视频仍能播放。`YOUTUBE_COMMENTS_FALLBACK_PROXY_URL` 为 Server 提供第二个代理，当第一个地址被拒绝时用来获取评论和搜索结果。
 
 ## 推荐服务 {#recommender}
 

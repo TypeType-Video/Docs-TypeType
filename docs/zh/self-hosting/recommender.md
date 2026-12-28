@@ -335,6 +335,8 @@ Server 会限制推荐服务能让它打开多少视频：
 | `RECOMMENDER_DATABASE` | `typetype_recommender` | 该服务自己的数据库名称 |
 | `RECOMMENDER_CACHE_URL` | `redis://dragonfly:6379` | 该服务的共享缓存 |
 | `RECOMMENDER_THREADS` | 最多 8 | 语言模型使用的 CPU 线程数 |
+| `RECOMMENDER_WORKERS` | `1` | 负责应答的进程数，自 1.25.0 起提供。一个进程足以应对同一时刻数百人滑动 Shorts，两个进程约可应对一千人；请先阅读[内存与速度的取舍](#memory)。 |
+| `RECOMMENDER_PICTURES` | `1` | 设为 `0` 时不再读取 Shorts 的画面，自 1.25.0 起提供 |
 | `TYPETYPE_RECOMMENDER_IMAGE` | 稳定版镜像 | 替换镜像，用于固定版本的部署或回滚 |
 | `TYPETYPE_POSTGRES_VECTOR_IMAGE` | `pgvector/pgvector:pg17` | 自带 `pgvector` 的 PostgreSQL 镜像 |
 | `TYPETYPE_RECOMMENDER_PORT` | `8190` | 该服务在 Compose 网络内监听的端口 |
@@ -345,6 +347,7 @@ Server 一侧的集成也可以调整：
 | --- | --- | --- |
 | `RECOMMENDER_REQUEST_TIMEOUT_MS` | `2500` | 对推荐服务的一次调用最多可以花多久 |
 | `RECOMMENDER_PAGE_DEADLINE_MS` | `4000` | 访问者等待页面多久之后改为显示标准首页；页面会继续生成，供下次访问使用 |
+| `RECOMMENDER_SHORTS_TIMEOUT_MS` | `150` | 滑动 Shorts 的用户等待该服务多久之后，改由 Server 自己选择这一页 |
 | `RECOMMENDER_PAGE_TTL_SECONDS` | `1800` | 生成好的页面保存多久 |
 | `RECOMMENDER_PAGE_VARIANTS` | `3` | 为每位用户保存的页面数，这样刷新时能立即显示另一个 |
 | `RECOMMENDER_RELATED_TTL_SECONDS` | `86400` | 某个视频的相关视频保存多久 |
@@ -387,6 +390,15 @@ services:
 | `RECOMMENDER_ONNX_ARENA` | `0` | 设为 `1` 时，模型会保留其最大批次所用的内存：人多时大约快 10%，多用约 1.3 GB。 |
 
 请同时调高 `RECOMMENDER_MEMORY_LIMIT`。
+
+`RECOMMENDER_WORKERS` 同样会占用更多内存，因为每个进程都会加载一份内置模型。在 `.env` 中设置：
+
+```dotenv
+RECOMMENDER_WORKERS=2
+RECOMMENDER_MEMORY_LIMIT=4g
+```
+
+负载之下，两个进程的内存升至 2.6 GB；若保持默认的 `2g`，容器会不断被杀掉。使用[在别处运行的模型](/self-hosting/recommender#openai-embeddings)时，`2g` 足够两个进程使用。它们通过 `RECOMMENDER_CACHE_URL` 共享历史记录：没有缓存时只会启动一个进程。
 
 ## 更新 {#update}
 
