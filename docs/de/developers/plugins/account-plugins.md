@@ -262,19 +262,26 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 }
 ```
 
+Es kann mit `tt_captions` auch die automatischen Untertitel des Videos lesen, um das Gehörte zu prüfen oder ohne den
+Dienst zu antworten. Frage sie gleich zu Beginn des Aufrufs einmal mit `waitMs: 0` an: Die erste Anfrage für ein Video
+lässt den Server sie herunterladen. `ready` bleibt false, bis sie da sind, und wenn das Video keine hat. Jedes Wort hat
+seine Zeit, und `[ __ ]` steht für ein Wort, das YouTube verbirgt.
+
 Die Antwort ist `{"mute": [{"startMs", "endMs"}]}`, auf der Uhr des Videos, mit höchstens 200 Stellen innerhalb des
 Abschnitts. Antworten lassen sich mit `tt_kv_set` aufheben: Ein Abschnitt hat bei jeder Wiedergabe dieselbe Nummer und
 dieselben Zeiten.
 
 - Vorerst nur YouTube-Videos: kein Livestream, kein Twitch.
-- Ein wartender Player bekommt nach 3 Sekunden den echten Ton. Auch ein Fehler oder eine unsinnige Antwort lässt den
-  echten Ton: Ein Plugin hält die Wiedergabe nie an.
+- Ein wartender Player bekommt nach 3 Sekunden den echten Ton. Kurz davor endet das, worauf das Plugin wartet, mit
+  `timeout`, damit es noch mit dem antworten kann, was es hat. Warten zu viele Abschnitte, geschieht das sofort. Auch
+  ein Fehler oder eine unsinnige Antwort lässt den echten Ton: Ein Plugin hält die Wiedergabe nie an.
 - Nach 3 Fehlern in Folge fragt der Server eine Minute lang nicht mehr, danach jeweils doppelt so lange, bis zu
   8 Minuten.
 - 60 Abschnitte pro Minute für eine Person, 600 für das Plugin, 2 gleichzeitig pro Sitzung.
 - Der Server schreibt den Ton weder auf die Festplatte noch in seine Protokolle.
 
-Mit einer Datei ausprobieren: `./typetype-plugin audio plugin.wasm ton.aac` gibt die Stellen aus.
+Mit einer Datei ausprobieren: `./typetype-plugin audio plugin.wasm ton.aac` gibt die Stellen aus, und
+`-captions datei.vtt` gibt dem Plugin Untertitel zum Lesen.
 
 ## Sockets und Timer {#sockets}
 

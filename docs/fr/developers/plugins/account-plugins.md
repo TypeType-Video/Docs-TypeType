@@ -261,18 +261,25 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 }
 ```
 
+Il peut aussi lire les sous-titres automatiques de la vidéo avec `tt_captions`, pour vérifier ce qu'il a entendu ou pour
+répondre sans le service. Demandez-les une fois avec `waitMs: 0` dès le début de l'appel : la première demande pour une
+vidéo fait télécharger les sous-titres par le serveur. `ready` reste à false tant qu'ils ne sont pas là, et quand la
+vidéo n'en a pas. Chaque mot a son instant, et `[ __ ]` remplace un mot que YouTube cache.
+
 La réponse est `{"mute": [{"startMs", "endMs"}]}`, sur l'horloge de la vidéo, avec au plus 200 moments à l'intérieur
 du morceau. Gardez les réponses avec `tt_kv_set` : un morceau a le même numéro et les mêmes instants à chaque lecture.
 
 - Seulement les vidéos YouTube pour l'instant : ni direct, ni Twitch.
-- Un lecteur qui attend reçoit le vrai son au bout de 3 secondes. Une erreur ou une réponse qui n'a pas de sens laisse
-  aussi le vrai son : un plugin n'arrête jamais la lecture.
+- Un lecteur qui attend reçoit le vrai son au bout de 3 secondes. Juste avant, ce que le plugin attend se termine en
+  `timeout`, pour qu'il puisse répondre avec ce qu'il a. C'est immédiat quand trop de morceaux attendent leur tour.
+  Une erreur ou une réponse qui n'a pas de sens laisse aussi le vrai son : un plugin n'arrête jamais la lecture.
 - Après 3 échecs de suite, le serveur ne demande plus rien pendant une minute, puis deux fois plus longtemps à chaque
   fois, jusqu'à 8 minutes.
 - 60 morceaux par minute pour une personne, 600 pour le plugin, 2 à la fois pour une session.
 - Le serveur n'écrit le son ni sur le disque, ni dans ses journaux.
 
-Essayez-le sur un fichier : `./typetype-plugin audio plugin.wasm son.aac` affiche les moments.
+Essayez-le sur un fichier : `./typetype-plugin audio plugin.wasm son.aac` affiche les moments, et
+`-captions fichier.vtt` donne au plugin des sous-titres à lire.
 
 ## Sockets et minuteurs {#sockets}
 

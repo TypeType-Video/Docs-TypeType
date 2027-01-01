@@ -259,17 +259,24 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 }
 ```
 
+It can also read the automatic captions of the video with `tt_captions`, to check what it heard or to answer without the
+service. Ask once with `waitMs: 0` as soon as the call starts: the first request for a video makes the server download
+them. `ready` stays false until they are there, and when the video has none. Each word has its time, and `[ __ ]`
+stands for a word YouTube hides.
+
 The answer is `{"mute": [{"startMs", "endMs"}]}`, on the clock of the video, with at most 200 moments inside the
 piece. Cached answers belong in `tt_kv_set`: a piece has the same number and the same times each time it plays.
 
 - Only YouTube videos for now: no live stream, no Twitch.
-- A player that waits gets the real sound after 3 seconds. An error, or an answer that makes no sense, also leaves
-  the real sound: playback never stops because of a plugin.
+- A player that waits gets the real sound after 3 seconds. Just before, what the plugin waits for ends with `timeout`,
+  so it can still answer with what it has. The same happens at once when too many pieces wait for their turn. An
+  error, or an answer that makes no sense, also leaves the real sound: playback never stops because of a plugin.
 - After 3 failures in a row, the server stops asking for a minute, then twice as long each time, up to 8 minutes.
 - 60 pieces a minute for a user, 600 for the plugin, 2 at once for a session.
 - The server writes the sound neither to disk nor to its logs.
 
-Try it on a file: `./typetype-plugin audio plugin.wasm sound.aac` prints the moments.
+Try it on a file: `./typetype-plugin audio plugin.wasm sound.aac` prints the moments, and `-captions file.vtt`
+gives the plugin captions to read.
 
 ## Sockets and timers {#sockets}
 
