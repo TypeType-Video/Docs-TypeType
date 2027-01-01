@@ -17,8 +17,9 @@ the tables cannot show:
 - A setting reaches the plugin through Extism's config: a string as it is, a list or a boolean as JSON.
 - `page` and `nextPage` are opaque strings; an empty `nextPage` means the last page.
 - Times are in milliseconds since the epoch (`publishedAt`) and durations in seconds (`durationSeconds`).
-- `account` and `network.sockets` are only accepted with the `playback` capability. What a user fills in reaches
-  the plugin in the `account` of each call, secrets included, and never through Extism's config.
+- `account` and `network.sockets` are only accepted with the `playback` or `audio` capability. What a user fills in
+  reaches the plugin in the `account` of each call, secrets included, and never through Extism's config.
+- `network.local` only takes `setting:<key>` of a list setting, where the admin types each address as `host:port`.
 
 ## Functions
 
@@ -34,6 +35,7 @@ Protocol version 1. Each export reads one JSON object and writes `{"ok": result}
 | `trending` | trending | [PageRequest](#pagerequest) | [VideoPage](#videopage) |
 | `resolve_url` | optional | [URLRequest](#urlrequest) | [Resolved](#resolved) |
 | `playback` | playback | [PlaybackRequest](#playbackrequest) | ignored |
+| `audio` | audio | [AudioRequest](#audiorequest) | [AudioAnswer](#audioanswer) |
 | `socket_message` | a socket it opened | [SocketMessage](#socketmessage) | ignored |
 | `timer` | a timer it set | [TimerRequest](#timerrequest) | ignored |
 
@@ -48,17 +50,20 @@ Only while the plugin runs for a user, in namespace `extism:host/user`.
 | `tt_socket_close` | [Handle](#handle) | [HostResult](#hostresult) |
 | `tt_timer_set` | [TimerSet](#timerset) | [HostResult](#hostresult) |
 | `tt_timer_clear` | [Handle](#handle) | [HostResult](#hostresult) |
+| `tt_history` | [HistoryRequest](#historyrequest) | [HistoryPage](#historypage) |
 
 ## Values
 
 | Name | Values |
 | --- | --- |
-| Capabilities | `search`, `video`, `channel`, `comments`, `trending`, `playback` |
+| Capabilities | `search`, `video`, `channel`, `comments`, `trending`, `playback`, `audio` |
 | Setting types | `string`, `list`, `bool` |
 | Account setting types | `string`, `bool`, `secret` |
 | Playback states | `playing`, `paused`, `stopped` |
 | Report codes | `not_found`, `blocked`, `unavailable`, `bad_input`, `unsupported` |
 | Stream file kinds | `muxed`, `video`, `audio` |
+| Permissions | `playback`, `history`, `audio`, `local` |
+| History errors | `permission_denied`, `rate_limited`, `bad_request`, `history_off`, `unavailable` |
 | Link kinds | `video`, `channel`, `unknown` |
 
 ## Limits
@@ -89,6 +94,12 @@ Only while the plugin runs for a user, in namespace `extism:host/user`.
 | Socket reopen | 1 s after the far end drops one, doubling up to 5 min while they keep dropping |
 | Timers per user | 8 |
 | Timer delay | 1 s to 15 min |
+| History page | 25 items by default, 50 at most |
+| History pages | 30 per user and 600 per plugin each minute |
+| Sound pieces | 60 per user and 600 per plugin each minute, 2 at once |
+| Moments per answer | 200 |
+| Pause after the sound fails | 3 failures in a row, then 1 min, doubling up to 8 min |
+| Local request body | 2 MiB |
 | Playback reminder | every 1 min while nothing changes |
 | Stopped after silence | 2 min |
 | Session idle | 10 min |
@@ -122,6 +133,7 @@ A field marked optional may be left out; every other field must be present.
 | `media` | list of string | yes |
 | `urls` | list of string | yes |
 | `sockets` | list of string | optional |
+| `local` | list of string | optional |
 
 ### Setting
 
@@ -318,7 +330,18 @@ A field marked optional may be left out; every other field must be present.
 | `url` | string | yes |
 | `headers` | object of string | optional |
 | `body` | string | optional |
+| `bodyBase64` | string | optional |
+| `form` | list of [FormField](#formfield) | optional |
 | `timeoutMs` | integer | optional |
+
+### FormField
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `name` | string | yes |
+| `value` | string | optional |
+| `fileName` | string | optional |
+| `sound` | boolean | optional |
 
 ### FetchResponse
 
@@ -342,7 +365,8 @@ A field marked optional may be left out; every other field must be present.
 
 | Field | Type | Required |
 | --- | --- | --- |
-| `settings` | list of [Setting](#setting) | yes |
+| `settings` | list of [Setting](#setting) | optional |
+| `history` | boolean | optional |
 
 ### AccountRef
 
@@ -363,6 +387,7 @@ A field marked optional may be left out; every other field must be present.
 
 | Field | Type | Required |
 | --- | --- | --- |
+| `session` | string | optional |
 | `state` | string | yes |
 | `videoUrl` | string | optional |
 | `title` | string | optional |
@@ -428,3 +453,64 @@ A field marked optional may be left out; every other field must be present.
 | --- | --- | --- |
 | `ok` | boolean | yes |
 | `error` | [PluginReport](#pluginreport) | optional |
+
+### HistoryRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `cursor` | string | optional |
+| `limit` | integer | optional |
+
+### HistoryPage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `items` | list of [HistoryItem](#historyitem) | optional |
+| `nextCursor` | string | optional |
+| `error` | [PluginReport](#pluginreport) | optional |
+
+### HistoryItem
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `videoUrl` | string | yes |
+| `title` | string | yes |
+| `channelName` | string | optional |
+| `channelUrl` | string | optional |
+| `thumbnailUrl` | string | optional |
+| `durationMs` | integer | optional |
+| `progressMs` | integer | optional |
+| `watchedAt` | integer | yes |
+
+### AudioRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `account` | [AccountRef](#accountref) | yes |
+| `clip` | [AudioClip](#audioclip) | yes |
+
+### AudioClip
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `videoUrl` | string | yes |
+| `piece` | integer | yes |
+| `startMs` | integer | yes |
+| `endMs` | integer | yes |
+| `leadMs` | integer | yes |
+| `language` | string | optional |
+| `waiting` | boolean | yes |
+| `deadlineMs` | integer | yes |
+
+### AudioAnswer
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `mute` | list of [Moment](#moment) | yes |
+
+### Moment
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `startMs` | integer | yes |
+| `endMs` | integer | yes |

@@ -42,12 +42,15 @@ A server plugin cannot harm the server or its users, even if its author wants to
   and a request budget.
 - **Network.** Its only way out is the host's `tt_http_fetch`, limited to the hosts its manifest declares and the
   admin approved; a plugin linked to accounts can also keep a WebSocket open to the hosts it declares for that.
-  Private and local addresses are always refused, redirects included. The viewer's device never contacts the site:
-  images and video go through signed links on the instance.
+  Private and local addresses are refused, redirects included, except a service address the admin typed in and
+  approved for that plugin. The viewer's device never contacts the site: images and video go through signed links on
+  the instance.
 - **Data.** It never sees accounts, history, cookies or tokens. It gets the request (a query, a link, a page) and the
   settings the admin gave it, and keeps small values in its own store. A plugin linked to accounts also gets, for
-  each user who turned it on, what that user plays and the fields they filled in, under an opaque id.
-- **Approval.** Installing, updating or changing settings asks the admin again whenever the list of hosts grows.
+  each user who turned it on, what that user accepted (what they play, and their watch history if it asks) and the
+  fields they filled in, under an opaque id.
+- **Approval.** Installing, updating or changing settings asks the admin again whenever the list of hosts
+  or permissions grows.
 - **Failure.** A plugin that keeps failing is paused, then quarantined; an update that fails most of its calls is
   rolled back by itself. Its errors name the plugin, never TypeType.
 

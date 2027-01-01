@@ -40,9 +40,10 @@ Ce que cela veut dire en pratique :
 
 - Chaque build listé vient d'un dépôt public sous licence libre, et une attestation de build prouve de quel commit il a
   été construit. Vous pouvez lire ce code par le lien **Code source**.
-- Un plugin tourne dans un bac à sable et ne peut joindre que les hôtes que vous approuvez, jamais votre réseau local.
-  Il ne voit jamais les comptes, l'historique ni les jetons de vos utilisateurs, sauf ce qu'un utilisateur donne à un
-  plugin lié aux comptes après l'avoir activé (voir [Plugins liés aux comptes](#accounts)).
+- Un plugin tourne dans un bac à sable et ne peut joindre que les hôtes que vous approuvez, jamais votre réseau local,
+  sauf une adresse que vous saisissez dans ses réglages et approuvez. Il ne voit jamais les comptes, l'historique ni les
+  jetons de vos utilisateurs, sauf ce qu'un utilisateur accepte de donner à un plugin lié aux comptes (voir
+  [Plugins liés aux comptes](#accounts)).
 - Personne ne vérifie ce qu'il fait avec les sites qu'il joint, ni si ces sites l'autorisent. N'installez que ce que
   vous feriez tourner en confiance sur votre instance.
 
@@ -67,17 +68,32 @@ Quand un changement ajoute des hôtes, vous les approuvez à nouveau avant l'enr
 ## Plugins liés aux comptes {#accounts}
 
 Certains plugins agissent pour chaque personne qui les active, par exemple pour montrer ailleurs ce qu'elle regarde.
-Quand vous en installez un, l'approbation ajoute **Les utilisateurs qui l'activent lui envoient ce qu'ils regardent**,
-et les hôtes avec lesquels il garde des connexions ouvertes.
+Quand vous en installez un, l'approbation montre une ligne par autorisation demandée, chacune avec son interrupteur, et
+les hôtes avec lesquels il garde des connexions ouvertes :
+
+| Autorisation | Ce qu'elle donne au plugin |
+| --- | --- |
+| Ce que les utilisateurs regardent | Le titre, la chaîne et la position, en direct |
+| Historique | Ce qu'ils ont déjà regardé. Il ne lit rien pour un utilisateur qui ne garde pas d'historique |
+| Le son de ce que les utilisateurs regardent | Le son des vidéos YouTube, quelques secondes à l'avance, dont il peut couper des passages. TypeType ne le conserve jamais et ne l'envoie qu'à une adresse que vous approuvez |
+| Adresses de votre réseau | Un service que vous faites tourner, comme `http://192.168.1.20:8000`, écrit en entier |
+
+Refusez-en une et le plugin marche sans elle. Pour changer d'avis plus tard, ouvrez **Autorisations** sur le plugin
+installé : un interrupteur coupé s'applique aussitôt. Le même endroit montre combien d'utilisateurs ont activé le plugin
+et combien de fois il s'est servi de chaque autorisation, jamais qui ni quoi.
+
+Une adresse de votre réseau vient d'un réglage que vous remplissez. Le serveur lui-même, les services dont TypeType se
+sert et les adresses publiques sont refusés même si vous les approuvez.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/fr/06-account-plugins.svg-->
 </div>
 
-L'installer ne l'active pour personne. Chaque utilisateur l'active dans **Paramètres > Plugins**, après un avertissement
-qui dit ce qu'il entend et les sites qu'il peut joindre. Dès lors, il entend ce que cet utilisateur lit sur tous ses
-appareils : le titre, la chaîne, la position, et quand il met en pause ou arrête. Le désactiver, supprimer le plugin
-ou supprimer le compte efface tout ce que l'utilisateur lui a donné.
+L'installer ne l'active pour personne. Chaque utilisateur l'active dans **Paramètres > Plugins**, après un
+avertissement qui dit ce qu'il reçoit et les sites qu'il peut joindre. Dès lors, il reçoit ce que cet utilisateur a
+accepté, sur tous ses appareils. Si une mise à jour demande plus, la question vous est posée d'abord, puis à chaque
+utilisateur ; tant qu'il n'a pas dit oui, le plugin ne reçoit rien de nouveau sur lui. Le désactiver, supprimer le
+plugin ou supprimer le compte efface tout ce que l'utilisateur lui a donné.
 
 Les champs secrets, comme un jeton, sont stockés chiffrés avec `PLUGIN_SECRET_ENCRYPTION_KEY`. Les scripts de la stack
 créent cette clé quand ils installent l'instance. Si vous lancez le serveur autrement, donnez-lui au moins 32
@@ -88,7 +104,8 @@ stockés ne peuvent plus être lus et les utilisateurs doivent les saisir à nou
 ## Mises à jour et retour arrière {#updates}
 
 Quand une source liste une version plus récente, le plugin affiche **Mettre à jour vers** cette version. Les mises à
-jour ne s'installent jamais d'elles-mêmes, et une mise à jour qui demande de nouveaux hôtes vous le demande d'abord.
+jour ne s'installent jamais d'elles-mêmes, et une mise à jour qui demande de nouveaux hôtes ou de nouvelles
+autorisations vous le demande d'abord.
 
 La version précédente est gardée. **Revenir à** la remet en service. Le serveur le fait aussi de lui-même quand, dans
 les 30 minutes qui suivent une mise à jour, au moins la moitié de 10 appels ou plus échouent par la faute du plugin.

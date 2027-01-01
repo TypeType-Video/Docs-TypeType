@@ -39,9 +39,9 @@ What this means in practice:
 
 - Every listed build comes from a public repository under a free license, and a build attestation proves which
   commit it was built from. You can read that code from the **Source code** link.
-- A plugin runs in a sandbox and can only reach the hosts you approve, never your local network. It never sees your
-  users' accounts, history or tokens, except what a user gives a plugin linked to accounts after turning it on (see
-  [Plugins linked to accounts](#accounts)).
+- A plugin runs in a sandbox and can only reach the hosts you approve, never your local network, except an address you
+  type in its settings and approve. It never sees your users' accounts, history or tokens, except what a user accepts to
+  give a plugin linked to accounts (see [Plugins linked to accounts](#accounts)).
 - Nobody checks what it does with the sites it reaches, or whether those sites allow it. Install only what you
   would trust to run on your instance.
 
@@ -65,17 +65,31 @@ change adds hosts, you approve them again before it is saved.
 ## Plugins linked to accounts {#accounts}
 
 Some plugins act for each person who turns them on, for example to show what they watch somewhere else. When you
-install one, the approval adds **Users who turn it on send it what they play**, and the hosts it keeps connections
-open to.
+install one, the approval shows one line per permission it asks for, each with its own switch, and the hosts it keeps
+connections open to:
+
+| Permission | What it gives the plugin |
+| --- | --- |
+| What users play | The title, the channel and the position, as it happens |
+| Watch history | What they watched before. It reads nothing for a user who keeps no history |
+| The sound of what users play | The sound of YouTube videos, a few seconds ahead, which it can silence in places. TypeType never stores it, and sends it only to an address you approve |
+| Addresses on your network | A service you run, such as `http://192.168.1.20:8000`, written in full |
+
+Refuse one and the plugin works without it. To change your mind later, open **Permissions** on the installed plugin: a
+switch turned off applies at once. The same place shows how many users turned the plugin on and how often it used each
+permission, never who or what.
+
+An address on your network comes from a setting you fill in. The server itself, the services TypeType runs on and public
+addresses are refused even if you approve them.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/en/06-account-plugins.svg-->
 </div>
 
-Installing it turns it on for nobody. Each user turns it on in **Settings > Plugins**, after a warning that lists
-what it hears and the sites it can reach. From then on it hears what that user plays on every device: the title, the
-channel, the position, and when they pause or stop. Turning it off, removing the plugin or deleting the account
-deletes everything the user gave it.
+Installing it turns it on for nobody. Each user turns it on in **Settings > Plugins**, after a warning that lists what
+it gets and the sites it can reach. From then on it gets what that user accepted, for every device. If an update asks
+for more, you are asked first, then each user; until a user says yes, it gets nothing new about them. Turning it off,
+removing the plugin or deleting the account deletes everything the user gave it.
 
 Secret fields, such as a token, are stored encrypted with `PLUGIN_SECRET_ENCRYPTION_KEY`. The stack scripts create
 this key when they set up the instance. If you run the server another way, set it to at least 32 random characters,
@@ -85,7 +99,7 @@ save secrets. Keep the key: if it changes, the stored secrets can no longer be r
 ## Updates and rollback {#updates}
 
 When a source lists a newer version, the plugin shows **Update to** that version. Updates are never installed by
-themselves, and an update that needs new hosts asks you first.
+themselves, and an update that needs new hosts or permissions asks you first.
 
 The previous version is kept. **Go back to** puts it back in service. The server also does it by itself when, in the
 30 minutes after an update, at least half of 10 or more calls fail by the plugin's own fault.

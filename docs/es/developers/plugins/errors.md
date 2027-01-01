@@ -66,7 +66,7 @@ Las acciones de administración tienen sus propios códigos:
 
 | Código | HTTP | Significado |
 | --- | --- | --- |
-| `plugin_approval_required` | 409 | Envíe la misma petición con `"approve"` igual a la política de la respuesta. |
+| `plugin_approval_required` | 409 | Envíe la misma petición con `"approve"` igual a la política de la respuesta. Ponga en su `denied` los permisos que rechaza. |
 | `plugin_host_taken` | 409 | Otro plugin activo ya posee los enlaces de `host`. |
 | `community_warning_not_acknowledged` | 400 | Activar una fuente de la comunidad exige aceptar la advertencia. |
 | `plugin_not_installed` | 404 | No hay ningún plugin con ese id. |

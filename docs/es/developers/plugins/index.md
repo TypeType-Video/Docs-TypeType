@@ -41,14 +41,16 @@ Un plugin de servidor no puede dañar al servidor ni a sus usuarios, aunque su a
   necesitan, sin carpetas ni sockets: sin sistema de archivos y sin red propia. Cada llamada tiene un límite de tiempo,
   un límite de memoria y un presupuesto de peticiones.
 - **Red.** Su única salida es `tt_http_fetch` del host, limitada a los hosts que declara su manifiesto y que aprobó el
-  administrador. Un plugin vinculado a cuentas también puede mantener un WebSocket abierto con los hosts que declara para ello. Las
-  direcciones privadas y locales se rechazan siempre, también tras redirecciones. El dispositivo del
-  espectador nunca contacta con el sitio: imágenes y vídeo pasan por enlaces firmados de la instancia.
+  administrador. Un plugin vinculado a cuentas también puede mantener un WebSocket abierto con los
+  hosts que declara para ello. Las direcciones privadas y locales se rechazan, también tras redirecciones, salvo la
+  dirección de un servicio que el administrador escribió y aprobó para ese plugin. El dispositivo del espectador nunca
+  contacta con el sitio: imágenes y vídeo pasan por enlaces firmados de la instancia.
 - **Datos.** Nunca ve cuentas, historial, cookies ni tokens. Recibe la petición (una búsqueda, un enlace, una página) y
-  los ajustes que le dio el administrador, y guarda valores pequeños en su propio almacén. Un plugin vinculado a cuentas recibe además, por cada persona que lo
-  activó, lo que reproduce y los campos que rellenó, bajo un identificador opaco.
+  los ajustes que le dio el administrador, y guarda valores pequeños en su propio almacén. Un plugin vinculado a cuentas
+  recibe además, por cada persona que lo activó, lo que ella aceptó (lo que reproduce, y su historial si lo pide) y los
+  campos que rellenó, bajo un identificador opaco.
 - **Aprobación.** Instalar, actualizar o cambiar los ajustes vuelve a pedir permiso al administrador cada vez que crece
-  la lista de hosts.
+  la lista de hosts o de permisos.
 - **Fallos.** Un plugin que falla sin parar se pausa y luego se pone en cuarentena; una actualización que falla en la
   mayoría de sus llamadas vuelve sola a la versión anterior. Sus errores nombran al plugin, nunca a TypeType.
 

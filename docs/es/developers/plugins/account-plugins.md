@@ -15,9 +15,9 @@ La [plantilla](https://github.com/TypeType-Video/TypeType-Plugin-Template) inclu
 
 | Quién | Qué hace |
 | --- | --- |
-| Admin | Instala el plugin, aprueba los hosts a los que puede llegar y le permite recibir lo que reproducen las personas. Hasta entonces nadie puede activarlo. |
-| Persona | Abre **Ajustes > Plugins**, lee lo que recibe el plugin y los sitios a los que llega, rellena sus campos y lo activa. |
-| Plugin | Recibe los eventos de reproducción de la persona, con los campos que rellenó, y nada más. |
+| Admin | Instala el plugin, aprueba los hosts a los que puede llegar y responde a cada [permiso](#permissions) que pide. |
+| Persona | Abre **Ajustes > Plugins**, lee lo que recibe el plugin y los sitios a los que llega, rellena sus campos y lo activa. Vuelve a aceptar cuando una actualización pide más. |
+| Plugin | Recibe lo que el admin y la persona han permitido, con los campos que rellenó, y nada más. |
 
 Cambiar sus campos cierra los sockets y temporizadores que tenía abiertos para esa persona; desactivarlo también borra
 lo que ella le dio. Las cuentas de invitado no pueden activar estos plugins.
@@ -34,8 +34,24 @@ Cada llamada lleva un `account`:
 
 Un secreto se cifra en el servidor con `PLUGIN_SECRET_ENCRYPTION_KEY`, nunca se vuelve a mostrar a nadie y solo se da
 a este plugin para esta persona. Sin esa clave, el servidor se niega a guardar secretos
-(`plugin_secrets_unavailable`). El plugin nunca ve el historial de la persona, otras cuentas, cookies ni tokens de
-TypeType.
+(`plugin_secrets_unavailable`). El plugin nunca ve otras cuentas, cookies ni tokens de TypeType, y solo lee el
+historial de la persona con el permiso de abajo.
+
+## Permisos {#permissions}
+
+| Permiso | Cómo lo pide el manifiesto | Qué da |
+| --- | --- | --- |
+| `playback` | `"capabilities": ["playback"]` | Lo que la persona reproduce, en el momento |
+| `history` | `"history": true` en `account` | Lo que ya vio, [página a página](#history) |
+| `audio` | `"capabilities": ["audio"]` | El [sonido de lo que la persona reproduce](#sound), unos segundos antes |
+| `local` | `network.local` | Un servicio de la [red del admin](#local) |
+
+El admin responde a cada uno al instalar, y puede retirarlo después desde la fila del plugin: se detiene al instante.
+Cada persona acepta luego lo que le concierne. Cuando una actualización pide más, se pregunta primero al admin y luego
+a cada persona; hasta que acepta, el plugin no recibe nada nuevo sobre ella.
+
+Cualquiera puede rechazarse, así que el resto debe seguir funcionando: sin el historial, el ejemplo sigue mostrando el
+estado.
 
 ## El manifiesto {#manifest}
 
@@ -45,11 +61,12 @@ TypeType.
   "version": "0.1.0",
   "api": 1,
   "name": "Example status",
-  "description": "Shows what you play on a status page, as an example of a plugin linked to accounts.",
+  "description": "Shows what you play and what you watched this week on a status page, as an example of a plugin linked to accounts.",
   "license": "MIT-0",
   "capabilities": ["playback"],
   "network": { "fetch": ["status.example.org"] },
   "account": {
+    "history": true,
     "settings": [
       { "key": "token", "label": "Status token", "description": "The token your status page gives you.", "type": "secret" },
       { "key": "show_channel", "label": "Show the channel", "type": "bool", "default": true }
@@ -62,6 +79,7 @@ TypeType.
   servicio.
 - `account.settings` lista como mucho 8 campos, de tipo `string`, `bool` o `secret`. Las claves son letras
   minúsculas, cifras y `_`.
+- `"history": true` en `account` pide el historial. No lo ponga si el plugin no lo necesita.
 - `network.fetch` lista los hosts a los que llama. Para estos plugins, `tt_http_fetch` también acepta `PUT`, `PATCH` y
   `DELETE`. `network.sockets` lista los hosts con los que puede mantener un WebSocket abierto.
 
@@ -72,6 +90,7 @@ y una vez por minuto mientras nada cambia. Las llamadas para una persona llegan 
 
 | Campo de `event` | Significado |
 | --- | --- |
+| `session` | Un valor opaco para una reproducción en un dispositivo. Dos dispositivos de la misma persona dan dos sesiones, cada una con su parada |
 | `state` | `playing`, `paused` o `stopped` |
 | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl` | Lo que se reproduce; ausente al parar |
 | `positionMs`, `durationMs` | Posición y duración; sin duración en un directo |
@@ -106,7 +125,7 @@ pub fn status(acct: &AccountRef, ev: &PlaybackEvent) -> Option<String> {
 La petición que la envía. El token va en una cabecera y en ningún otro sitio:
 
 ```rust
-pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Report> {
+pub fn update(acct: &AccountRef, ev: &PlaybackEvent, week: Option<&Week>) -> Result<FetchRequest, Report> {
     let token = acct.secrets.get(TOKEN).filter(|t| !t.is_empty())
         .ok_or_else(|| Report::new(BAD_INPUT, "no token in the account settings"))?;
     Ok(FetchRequest {
@@ -116,7 +135,7 @@ pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Rep
             ("Authorization".into(), format!("Bearer {token}")),
             ("Content-Type".into(), "application/json".into()),
         ]),
-        body: serde_json::json!({ "text": status(acct, ev) }).to_string(),
+        body: serde_json::json!({ "text": status(acct, ev), "week": week }).to_string(),
         ..Default::default()
     })
 }
@@ -127,7 +146,8 @@ La exportación que llama el servidor:
 ```rust
 #[plugin_fn]
 pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Value>>> {
-    let done = update(&req.account, &req.event).and_then(|fetch| {
+    let week = if req.event.state == STOPPED { None } else { week(&req) };
+    let done = update(&req.account, &req.event, week.as_ref()).and_then(|fetch| {
         let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }
             .map_err(|_| Report::new(UNAVAILABLE, "tt_http_fetch failed"))?;
         outcome(&resp)
@@ -138,6 +158,121 @@ pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Valu
 
 `outcome` traduce la respuesta: 2xx está bien, 401 y 403 dan `blocked`, todo lo demás `unavailable`. Su detalle nombra
 el estado, nunca la petición, que contiene el token.
+
+## Historial {#history}
+
+`tt_history` lee lo que la persona vio, de lo más reciente a lo más antiguo. Solo funciona mientras el plugin se ejecuta
+para esa persona, y solo devuelve su propio historial.
+
+| | |
+| --- | --- |
+| Entrada | `{cursor, limit}`: 25 elementos por defecto, 50 como máximo. Envíe el `nextCursor` de la última página para obtener la siguiente |
+| Respuesta | `{items, nextCursor}`; sin `nextCursor`, es el final |
+| Elemento | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl`, `durationMs`, `progressMs`, `watchedAt` |
+| Límites | 30 páginas por minuto para una persona, 600 para el plugin |
+
+Si no puede, responde `{"error": {code, detail}}`: `permission_denied` (el admin o la persona lo rechazó),
+`history_off` (la persona no guarda historial), `rate_limited`, `bad_request` o `unavailable`. Un vídeo que la persona
+borra desaparece también de las páginas siguientes.
+
+El ejemplo cuenta los vídeos de los últimos 7 días y busca el canal más visto. Se detiene en la primera página que llega
+más atrás:
+
+```rust
+pub fn week(now: i64, mut read: impl FnMut(&HistoryRequest) -> HistoryPage) -> Option<Week> {
+    let (mut videos, mut channels) = (0, BTreeMap::<String, usize>::new());
+    let mut ask = HistoryRequest { limit: PAGE, ..Default::default() };
+    for _ in 0..MAX_PAGES {
+        let page = read(&ask);
+        if page.error.is_some() {
+            return None;
+        }
+        let all = page.items.len();
+        let recent = page.items.into_iter().filter(|v| v.watched_at > now - WEEK_MS);
+        let before = videos;
+        for video in recent {
+            videos += 1;
+            *channels.entry(video.channel_name).or_default() += 1;
+        }
+        if page.next_cursor.is_empty() || videos - before < all {
+            break;
+        }
+        ask.cursor = page.next_cursor;
+    }
+    channels.remove("");
+    let most = channels.into_iter().max_by_key(|(_, times)| *times);
+    Some(Week { videos, channel: most.map(|(name, _)| name).unwrap_or_default() })
+}
+```
+
+Guarda el resultado 10 minutos con `tt_kv_set`, en vez de volver a leer el historial en cada evento.
+
+## Un servicio de la red local {#local}
+
+Un plugin puede llamar a un servicio que el admin ejecuta junto a TypeType. La dirección nunca está en el manifiesto: el
+admin la escribe como `host:port` en un ajuste de tipo `list`.
+
+```json
+"network": { "local": ["setting:service"] },
+"settings": [{ "key": "service", "label": "Service address (host:port)", "type": "list" }]
+```
+
+El plugin lee ese ajuste y llama a `http://host:port/...` con `tt_http_fetch`. El admin ve la dirección completa y la
+aprueba como un host; cambiarla vuelve a preguntar.
+
+- Solo ese nombre y ese puerto exactos. Sin comodines ni redirecciones.
+- Se rechazan con `refused_address`, aunque estén aprobados: el propio servidor, los servicios que usa TypeType, las
+  direcciones de metadatos de las nubes y las direcciones públicas. El nombre se comprueba en cada conexión.
+- Una dirección que el admin no aprobó, o que retiró, responde `forbidden_host`.
+
+## El sonido de un vídeo {#sound}
+
+Un plugin con `"capabilities": ["audio"]` puede silenciar partes de lo que una persona reproduce. El servidor llama a
+`audio` con `{account, clip}` una vez por cada fragmento de unos 10 segundos, antes de que el reproductor lo necesite,
+y espera los momentos que hay que silenciar. Todo lo demás queda igual, byte a byte.
+
+| Campo de `clip` | Significado |
+| --- | --- |
+| `videoUrl`, `piece` | El vídeo y el número de este fragmento |
+| `startMs`, `endMs` | Dónde está el fragmento en el vídeo |
+| `leadMs` | Cuánto sonido hay antes de `startMs`, hasta 5 segundos que el plugin ya tenía, para oír entera una palabra cortada entre dos fragmentos |
+| `language` | El idioma de la pista, cuando se conoce |
+| `waiting` | El reproductor necesita este fragmento ahora: responde lo antes posible |
+| `deadlineMs` | El tiempo que queda. Una respuesta posterior se pierde |
+
+El plugin nunca tiene el sonido. Le dice al servidor adónde enviarlo, con un `form` en `tt_http_fetch`, que solo
+funciona con una [dirección local](#local): cada campo es un `{name, value}`, y uno de ellos,
+`{name, fileName, sound: true}`, es el propio fragmento, en AAC.
+
+```rust
+#[plugin_fn]
+pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswer>>> {
+    let fetch = FetchRequest {
+        method: "POST".into(),
+        url: format!("http://{}/v1/audio/transcriptions", service()),
+        form: vec![
+            FormField { name: "response_format".into(), value: "verbose_json".into(), ..Default::default() },
+            FormField { name: "file".into(), file_name: "piece.aac".into(), sound: true, ..Default::default() },
+        ],
+        ..Default::default()
+    };
+    let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }?;
+    Ok(Json(moments(&req.clip, &resp).into()))
+}
+```
+
+La respuesta es `{"mute": [{"startMs", "endMs"}]}`, en el reloj del vídeo, con un máximo de 200 momentos dentro del
+fragmento. Guarda las respuestas con `tt_kv_set`: un fragmento tiene el mismo número y los mismos tiempos en cada
+reproducción.
+
+- Por ahora solo vídeos de YouTube: ni directos ni Twitch.
+- Un reproductor que espera recibe el sonido real al cabo de 3 segundos. Un error o una respuesta sin sentido también
+  deja el sonido real: un plugin nunca detiene la reproducción.
+- Tras 3 fallos seguidos, el servidor deja de preguntar durante un minuto, y luego el doble cada vez, hasta 8 minutos.
+- 60 fragmentos por minuto para una persona, 600 para el plugin, 2 a la vez por sesión.
+- El servidor no escribe el sonido ni en el disco ni en sus registros.
+
+Pruébalo con un archivo: `./typetype-plugin audio plugin.wasm sonido.aac` muestra los momentos.
 
 ## Sockets y temporizadores {#sockets}
 
@@ -179,9 +314,9 @@ Dé a la herramienta los campos que rellenaría una persona, en un archivo:
 ```
 
 `run` envía un evento. `session` mantiene el plugin en marcha para una persona, para observar sus sockets y
-temporizadores; `-gateway host=127.0.0.1:port` envía los sockets de un host aprobado a un servidor WebSocket simple
-en su máquina. La herramienta nunca imprime los registros de las llamadas hechas para una cuenta, ni siquiera con
-`-v`.
+temporizadores; `-gateway host=127.0.0.1:port` envía los sockets de un host aprobado a un servidor WebSocket simple en
+su máquina, y `-history history.json` da a `tt_history` una lista de elementos que leer. La herramienta nunca imprime
+los registros de las llamadas hechas para una cuenta, ni siquiera con `-v`.
 
 ## Publicarlo {#ship}
 

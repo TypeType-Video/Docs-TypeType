@@ -41,15 +41,17 @@ Ein Server-Plugin kann weder dem Server noch seinen Nutzern schaden, selbst wenn
   Ordner und ohne Socket: kein Dateisystem, kein eigenes Netzwerk. Jeder Aufruf hat ein Zeitlimit, ein Speicherlimit und
   ein Anfragebudget.
 - **Netzwerk.** Sein einziger Weg nach außen ist `tt_http_fetch` des Hosts, beschränkt auf die Hosts, die sein Manifest
-  angibt und der Admin freigegeben hat. Ein kontogebundenes Plugin kann dafür zusätzlich einen WebSocket zu den Hosts offen halten, die es angibt. Private
-  und lokale Adressen werden immer abgelehnt, auch nach Weiterleitungen.
+  angibt und der Admin freigegeben hat. Ein kontogebundenes Plugin kann zusätzlich einen WebSocket zu
+  den Hosts offen halten, die es dafür angibt. Private und lokale Adressen werden abgelehnt, auch nach Weiterleitungen,
+  außer der Adresse eines Dienstes, die der Admin für dieses Plugin eingetragen und freigegeben hat.
   Das Gerät des Zuschauers kontaktiert die Seite nie: Bilder und Videos laufen über signierte Links der Instanz.
 - **Daten.** Es sieht nie Konten, Verlauf, Cookies oder Tokens. Es bekommt die Anfrage (eine Suche, einen Link, eine
   Seite) und die Einstellungen, die der Admin ihm gegeben hat, und speichert kleine Werte in seinem eigenen Speicher.
-  Ein kontogebundenes Plugin bekommt zusätzlich für jede Person, die es eingeschaltet hat, was sie abspielt und die
-  Felder, die sie ausgefüllt hat, unter einer undurchsichtigen Kennung.
+  Ein kontogebundenes Plugin bekommt zusätzlich für jede Person, die es eingeschaltet hat, was sie erlaubt hat
+  (was sie abspielt und, falls verlangt, ihren Verlauf) und die Felder, die sie ausgefüllt hat, unter einer
+  undurchsichtigen Kennung.
 - **Freigabe.** Installieren, Aktualisieren oder Ändern der Einstellungen fragt den Admin erneut, sobald die Liste der
-  Hosts wächst.
+  Hosts oder Berechtigungen wächst.
 - **Ausfälle.** Ein Plugin, das ständig scheitert, wird pausiert und dann unter Quarantäne gestellt; ein Update, bei dem
   die meisten Aufrufe scheitern, wird von selbst zurückgerollt. Seine Fehler nennen das Plugin, nie TypeType.
 
