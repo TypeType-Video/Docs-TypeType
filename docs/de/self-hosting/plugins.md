@@ -75,6 +75,7 @@ die Hosts, zu denen es Verbindungen offen hält:
 | --- | --- |
 | Was Nutzer abspielen | Titel, Kanal und Position, in Echtzeit |
 | Wiedergabeverlauf | Was sie früher angesehen haben. Bei einem Nutzer ohne Verlauf liest es nichts |
+| Der Ton dessen, was Nutzer abspielen | Der Ton von YouTube-Videos, einige Sekunden im Voraus, den es stellenweise stummschalten kann. TypeType speichert ihn nie und schickt ihn nur an eine Adresse, die Sie freigeben |
 | Adressen in deinem Netzwerk | Ein Dienst, den Sie betreiben, etwa `http://192.168.1.20:8000`, vollständig ausgeschrieben |
 
 Lehnen Sie eine ab, arbeitet das Plugin ohne sie. Um es sich später anders zu überlegen, öffnen Sie **Berechtigungen**

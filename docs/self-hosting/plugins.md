@@ -72,6 +72,7 @@ connections open to:
 | --- | --- |
 | What users play | The title, the channel and the position, as it happens |
 | Watch history | What they watched before. It reads nothing for a user who keeps no history |
+| The sound of what users play | The sound of YouTube videos, a few seconds ahead, which it can silence in places. TypeType never stores it, and sends it only to an address you approve |
 | Addresses on your network | A service you run, such as `http://192.168.1.20:8000`, written in full |
 
 Refuse one and the plugin works without it. To change your mind later, open **Permissions** on the installed plugin: a

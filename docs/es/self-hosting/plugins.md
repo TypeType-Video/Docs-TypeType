@@ -76,6 +76,7 @@ que mantiene conexiones abiertas:
 | --- | --- |
 | What users play | El título, el canal y la posición, en el momento |
 | Watch history | Lo que ya vieron. No lee nada de un usuario que no guarda historial |
+| The sound of what users play | El sonido de los vídeos de YouTube, unos segundos antes, que puede silenciar por partes. TypeType nunca lo guarda y solo lo envía a una dirección que usted aprueba |
 | Addresses on your network | Un servicio que usted ejecuta, como `http://192.168.1.20:8000`, escrito completo |
 
 Rechace uno y el plugin funciona sin él. Para cambiar de opinión después, abra **Permissions** en el plugin instalado:

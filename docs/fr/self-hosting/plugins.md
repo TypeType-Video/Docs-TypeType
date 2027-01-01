@@ -75,6 +75,7 @@ les hôtes avec lesquels il garde des connexions ouvertes :
 | --- | --- |
 | Ce que les utilisateurs regardent | Le titre, la chaîne et la position, en direct |
 | Historique | Ce qu'ils ont déjà regardé. Il ne lit rien pour un utilisateur qui ne garde pas d'historique |
+| Le son de ce que les utilisateurs regardent | Le son des vidéos YouTube, quelques secondes à l'avance, dont il peut couper des passages. TypeType ne le conserve jamais et ne l'envoie qu'à une adresse que vous approuvez |
 | Adresses de votre réseau | Un service que vous faites tourner, comme `http://192.168.1.20:8000`, écrit en entier |
 
 Refusez-en une et le plugin marche sans elle. Pour changer d'avis plus tard, ouvrez **Autorisations** sur le plugin
