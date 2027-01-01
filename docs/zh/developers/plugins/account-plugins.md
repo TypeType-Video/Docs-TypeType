@@ -241,16 +241,22 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 }
 ```
 
+插件还可以用 `tt_captions` 读取视频的自动字幕，用来核对听到的内容，或在没有语音服务时作答。调用一开始就用 `waitMs: 0`
+请求一次：对某个视频的第一次请求会让服务器下载字幕。字幕到达之前，以及视频没有字幕时，`ready` 都为 false。每个词都有
+时间，`[ __ ]` 表示被 YouTube 隐藏的词。
+
 回答为 `{"mute": [{"startMs", "endMs"}]}`，使用视频的时间轴，最多 200 个时刻，且都在这一段之内。可以用 `tt_kv_set`
 保存回答：同一段每次播放时编号和时间都相同。
 
-- 目前仅支持 YouTube 视频：不支持直播，也不支持 Twitch。
-- 等待中的播放器在 3 秒后会得到原声。出错或回答不合理时也保留原声：插件永远不会让播放停止。
+- 支持 YouTube 视频和 Twitch 点播回放：不支持直播，也不支持剪辑。Twitch 没有字幕，因此 `ready` 始终为 false。
+- 等待中的播放器在 3 秒后会得到原声。在此之前，插件正在等待的请求会以 `timeout` 结束，让它仍能用已有
+  内容作答；排队的片段过多时会立即如此。出错或回答不合理时也保留原声：插件永远不会让播放停止。
 - 连续失败 3 次后，服务器会暂停请求一分钟，之后每次加倍，最长 8 分钟。
 - 每位用户每分钟 60 段，每个插件 600 段，每个会话同时 2 段。
 - 服务器既不把声音写入磁盘，也不写入日志。
 
-用文件试一试：`./typetype-plugin audio plugin.wasm sound.aac` 会打印这些时刻。
+用文件试一试：`./typetype-plugin audio plugin.wasm sound.aac` 会打印这些时刻，`-captions file.vtt` 则为插件提供可读的
+字幕。
 
 ## 套接字和定时器 {#sockets}
 

@@ -55,6 +55,7 @@ Only while the plugin runs for a user, in namespace `extism:host/user`.
 | `tt_timer_set` | [TimerSet](#timerset) | [HostResult](#hostresult) |
 | `tt_timer_clear` | [Handle](#handle) | [HostResult](#hostresult) |
 | `tt_history` | [HistoryRequest](#historyrequest) | [HistoryPage](#historypage) |
+| `tt_captions` | [CaptionsRequest](#captionsrequest) | [CaptionsPage](#captionspage) |
 
 ## Values
 
@@ -518,3 +519,26 @@ A field marked optional may be left out; every other field must be present.
 | --- | --- | --- |
 | `startMs` | integer | yes |
 | `endMs` | integer | yes |
+
+### CaptionsRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `waitMs` | integer | optional |
+
+### CaptionsPage
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `ready` | boolean | yes |
+| `language` | string | optional |
+| `words` | list of [CaptionWord](#captionword) | yes |
+| `error` | [PluginReport](#pluginreport) | optional |
+
+### CaptionWord
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `startMs` | integer | yes |
+| `endMs` | integer | yes |
+| `text` | string | yes |

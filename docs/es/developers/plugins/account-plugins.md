@@ -261,18 +261,25 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 }
 ```
 
+También puede leer los subtítulos automáticos del vídeo con `tt_captions`, para comprobar lo que ha oído o para responder
+sin el servicio. Pídelos una vez con `waitMs: 0` en cuanto empiece la llamada: la primera petición para un vídeo hace que
+el servidor los descargue. `ready` sigue en false hasta que llegan, y cuando el vídeo no tiene. Cada palabra lleva su
+tiempo, y `[ __ ]` sustituye a una palabra que YouTube oculta.
+
 La respuesta es `{"mute": [{"startMs", "endMs"}]}`, en el reloj del vídeo, con un máximo de 200 momentos dentro del
 fragmento. Guarda las respuestas con `tt_kv_set`: un fragmento tiene el mismo número y los mismos tiempos en cada
 reproducción.
 
-- Por ahora solo vídeos de YouTube: ni directos ni Twitch.
-- Un reproductor que espera recibe el sonido real al cabo de 3 segundos. Un error o una respuesta sin sentido también
-  deja el sonido real: un plugin nunca detiene la reproducción.
+- Vídeos de YouTube y VOD de Twitch: ni directos ni clips. Twitch no tiene subtítulos: `ready` sigue en false.
+- Un reproductor que espera recibe el sonido real al cabo de 3 segundos. Justo antes, lo que el plugin espera termina
+  con `timeout`, para que pueda responder con lo que tiene. Es inmediato si demasiados fragmentos esperan su turno. Un
+  error o una respuesta sin sentido también deja el sonido real: un plugin nunca detiene la reproducción.
 - Tras 3 fallos seguidos, el servidor deja de preguntar durante un minuto, y luego el doble cada vez, hasta 8 minutos.
 - 60 fragmentos por minuto para una persona, 600 para el plugin, 2 a la vez por sesión.
 - El servidor no escribe el sonido ni en el disco ni en sus registros.
 
-Pruébalo con un archivo: `./typetype-plugin audio plugin.wasm sonido.aac` muestra los momentos.
+Pruébalo con un archivo: `./typetype-plugin audio plugin.wasm sonido.aac` muestra los momentos, y
+`-captions archivo.vtt` da al plugin subtítulos para leer.
 
 ## Sockets y temporizadores {#sockets}
 
