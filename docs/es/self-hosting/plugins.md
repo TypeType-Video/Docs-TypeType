@@ -42,9 +42,10 @@ cada plugin solo llega a los sitios que usted aprueba, pero TypeType no revisa l
 
 - Cada compilación listada viene de un repositorio público con licencia libre, y una atestación de compilación prueba
   desde qué commit se compiló. Puede leer ese código desde el enlace **Source code**.
-- Un plugin se ejecuta en un sandbox y solo puede llegar a los hosts que usted aprueba, nunca a su red local. Nunca ve
-  las cuentas, el historial ni los tokens de sus usuarios, salvo lo que un usuario da a un plugin vinculado a cuentas
-  tras activarlo (vea [Plugins vinculados a cuentas](#accounts)).
+- Un plugin se ejecuta en un sandbox y solo puede llegar a los hosts que usted aprueba, nunca a su red local,
+  salvo una dirección que usted escribe en sus ajustes y aprueba. Nunca ve las cuentas, el historial ni los tokens de sus
+  usuarios, salvo lo que un usuario acepta dar a un plugin vinculado a cuentas (vea
+  [Plugins vinculados a cuentas](#accounts)).
 - Nadie comprueba lo que hace con los sitios a los que llega, ni si esos sitios lo permiten. Instale solo lo que
   ejecutaría con confianza en su instancia.
 
@@ -68,17 +69,31 @@ Cuando un cambio añade hosts, los vuelve a aprobar antes de guardarlo.
 ## Plugins vinculados a cuentas {#accounts}
 
 Algunos plugins actúan por cada persona que los activa, por ejemplo para mostrar en otro sitio lo que ve. Cuando
-instala uno, la aprobación añade **Users who turn it on send it what they play**, y los hosts con los que mantiene
-conexiones abiertas.
+instala uno, la aprobación muestra una línea por cada permiso que pide, con su propio interruptor, y los hosts con los
+que mantiene conexiones abiertas:
+
+| Permiso | Qué da al plugin |
+| --- | --- |
+| What users play | El título, el canal y la posición, en el momento |
+| Watch history | Lo que ya vieron. No lee nada de un usuario que no guarda historial |
+| Addresses on your network | Un servicio que usted ejecuta, como `http://192.168.1.20:8000`, escrito completo |
+
+Rechace uno y el plugin funciona sin él. Para cambiar de opinión después, abra **Permissions** en el plugin instalado:
+un interruptor apagado se aplica al instante. Ahí también se ve cuántos usuarios activaron el plugin y cuántas veces
+usó cada permiso, nunca quién ni qué.
+
+Una dirección de su red viene de un ajuste que usted rellena. El propio servidor, los servicios que usa TypeType y las
+direcciones públicas se rechazan aunque los apruebe.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/es/06-account-plugins.svg-->
 </div>
 
 Instalarlo no lo activa para nadie. Cada usuario lo activa en **Settings > Plugins**, tras un aviso que indica lo que
-recibe y los sitios a los que puede llegar. Desde entonces recibe lo que ese usuario reproduce en todos sus
-dispositivos: el título, el canal, la posición, y cuándo pausa o se detiene. Desactivarlo, quitar el plugin o borrar
-la cuenta elimina todo lo que el usuario le dio.
+recibe y los sitios a los que puede llegar. Desde entonces recibe lo que ese usuario aceptó, en todos sus
+dispositivos. Si una actualización pide más, se le pregunta primero a usted y luego a cada usuario; hasta que dice que
+sí, el plugin no recibe nada nuevo sobre él. Desactivarlo, quitar el plugin o borrar la cuenta elimina todo lo que el
+usuario le dio.
 
 Los campos secretos, como un token, se guardan cifrados con `PLUGIN_SECRET_ENCRYPTION_KEY`. Los scripts del stack
 crean esta clave al instalar la instancia. Si ejecuta el servidor de otra forma, asígnele al menos 32 caracteres
@@ -89,7 +104,7 @@ leer y los usuarios tienen que escribirlos de nuevo.
 ## Actualizaciones y vuelta atrás {#updates}
 
 Cuando una fuente lista una versión más reciente, el plugin muestra **Update to** esa versión. Las actualizaciones nunca
-se instalan solas, y una actualización que necesita hosts nuevos se lo pregunta antes.
+se instalan solas, y una actualización que necesita hosts o permisos nuevos se lo pregunta antes.
 
 La versión anterior se conserva. **Go back to** la vuelve a poner en servicio. El servidor también lo hace solo cuando,
 en los 30 minutos siguientes a una actualización, al menos la mitad de 10 llamadas o más fallan por culpa del plugin.

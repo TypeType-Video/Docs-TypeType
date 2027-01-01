@@ -61,7 +61,7 @@
 
 | 码 | HTTP | 含义 |
 | --- | --- | --- |
-| `plugin_approval_required` | 409 | 把 `"approve"` 设为响应中的策略，再发送同样的请求。 |
+| `plugin_approval_required` | 409 | 把 `"approve"` 设为响应中的策略，再发送同样的请求。在其中的 `denied` 列出你拒绝的权限。 |
 | `plugin_host_taken` | 409 | 另一个已启用的插件已经拥有 `host` 的链接。 |
 | `community_warning_not_acknowledged` | 400 | 开启社区来源需要接受警告。 |
 | `plugin_not_installed` | 404 | 没有该 id 的插件。 |

@@ -67,7 +67,7 @@ Admin-Aktionen haben eigene Codes:
 
 | Code | HTTP | Bedeutung |
 | --- | --- | --- |
-| `plugin_approval_required` | 409 | Dieselbe Anfrage erneut senden, mit `"approve"` gleich der Richtlinie aus der Antwort. |
+| `plugin_approval_required` | 409 | Dieselbe Anfrage erneut senden, mit `"approve"` gleich der Richtlinie aus der Antwort. Abgelehnte Berechtigungen stehen in ihrem `denied`. |
 | `plugin_host_taken` | 409 | Ein anderes aktives Plugin besitzt bereits die Links von `host`. |
 | `community_warning_not_acknowledged` | 400 | Eine Community-Quelle einzuschalten verlangt, die Warnung zu bestätigen. |
 | `plugin_not_installed` | 404 | Kein Plugin mit dieser ID. |

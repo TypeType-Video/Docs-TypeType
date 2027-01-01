@@ -40,9 +40,10 @@ Was das in der Praxis bedeutet:
 
 - Jeder gelistete Build stammt aus einem öffentlichen Repository unter einer freien Lizenz, und eine Build-Attestierung
   belegt, aus welchem Commit er gebaut wurde. Diesen Code können Sie über den Link **Quellcode** lesen.
-- Ein Plugin läuft in einer Sandbox und kann nur die Hosts erreichen, die Sie freigeben, nie Ihr lokales Netzwerk. Es
-  sieht nie Konten, Verlauf oder Tokens Ihrer Nutzer, außer dem, was ein Nutzer einem an Konten gebundenen Plugin gibt,
-  nachdem er es eingeschaltet hat (siehe [An Konten gebundene Plugins](#accounts)).
+- Ein Plugin läuft in einer Sandbox und kann nur die Hosts erreichen, die Sie freigeben, nie Ihr lokales Netzwerk, außer
+  einer Adresse, die Sie in seinen Einstellungen eintragen und freigeben. Es sieht nie Konten, Verlauf oder Tokens Ihrer
+  Nutzer, außer dem, was ein Nutzer einem an Konten gebundenen Plugin zu geben bereit ist (siehe
+  [An Konten gebundene Plugins](#accounts)).
 - Niemand prüft, was es mit den Seiten macht, die es erreicht, oder ob diese Seiten das erlauben. Installieren Sie nur,
   was Sie auf Ihrer Instanz mit gutem Gewissen laufen lassen würden.
 
@@ -67,17 +68,31 @@ installierten Plugin. Wenn eine Änderung Hosts hinzufügt, geben Sie diese vor 
 ## An Konten gebundene Plugins {#accounts}
 
 Manche Plugins handeln für jede Person, die sie einschaltet, etwa um anderswo zu zeigen, was sie ansieht. Wenn Sie ein
-solches Plugin installieren, enthält die Freigabe zusätzlich **Nutzer, die es einschalten, senden ihm, was sie
-abspielen**, und die Hosts, zu denen es Verbindungen offen hält.
+solches Plugin installieren, zeigt die Freigabe eine Zeile pro verlangter Berechtigung, jede mit eigenem Schalter, und
+die Hosts, zu denen es Verbindungen offen hält:
+
+| Berechtigung | Was sie dem Plugin gibt |
+| --- | --- |
+| Was Nutzer abspielen | Titel, Kanal und Position, in Echtzeit |
+| Wiedergabeverlauf | Was sie früher angesehen haben. Bei einem Nutzer ohne Verlauf liest es nichts |
+| Adressen in deinem Netzwerk | Ein Dienst, den Sie betreiben, etwa `http://192.168.1.20:8000`, vollständig ausgeschrieben |
+
+Lehnen Sie eine ab, arbeitet das Plugin ohne sie. Um es sich später anders zu überlegen, öffnen Sie **Berechtigungen**
+beim installierten Plugin: Ein ausgeschalteter Schalter wirkt sofort. Dort steht auch, wie viele Nutzer das Plugin
+eingeschaltet haben und wie oft es jede Berechtigung genutzt hat, nie wer oder was.
+
+Eine Adresse in Ihrem Netzwerk kommt aus einer Einstellung, die Sie ausfüllen. Der Server selbst, die Dienste, auf denen
+TypeType läuft, und öffentliche Adressen werden abgelehnt, auch wenn Sie sie freigeben.
 
 <div class="tt-diagram" tabindex="0">
 <!--@include: @/diagrams/de/06-account-plugins.svg-->
 </div>
 
 Die Installation schaltet es für niemanden ein. Jeder Nutzer schaltet es unter **Einstellungen > Plugins** ein, nach
-einem Hinweis, der nennt, was es erfährt und welche Seiten es erreichen kann. Ab dann erfährt es, was dieser Nutzer auf
-jedem Gerät abspielt: Titel, Kanal, Position und wann er pausiert oder stoppt. Ausschalten, Entfernen des Plugins oder
-Löschen des Kontos löscht alles, was der Nutzer ihm gegeben hat.
+einem Hinweis, der nennt, was es bekommt und welche Seiten es erreichen kann. Ab dann bekommt es, was dieser Nutzer
+erlaubt hat, auf jedem Gerät. Verlangt ein Update mehr, werden zuerst Sie gefragt, dann jeder Nutzer; bis er zustimmt,
+erfährt das Plugin nichts Neues über ihn. Ausschalten, Entfernen des Plugins oder Löschen des Kontos löscht alles, was
+der Nutzer ihm gegeben hat.
 
 Geheime Felder, etwa ein Token, werden mit `PLUGIN_SECRET_ENCRYPTION_KEY` verschlüsselt gespeichert. Die Stack-Skripte
 erstellen diesen Schlüssel beim Einrichten der Instanz. Wenn Sie den Server anders betreiben, setzen Sie ihn auf
@@ -88,7 +103,7 @@ enthält. Ohne ihn können Nutzer Plugins einschalten, aber keine Geheimnisse sp
 ## Updates und Zurückrollen {#updates}
 
 Wenn eine Quelle eine neuere Version listet, zeigt das Plugin **Auf … aktualisieren**. Updates installieren sich nie von
-selbst, und ein Update, das neue Hosts braucht, fragt Sie vorher.
+selbst, und ein Update, das neue Hosts oder Berechtigungen braucht, fragt Sie vorher.
 
 Die vorherige Version wird aufbewahrt. **Zurück zu** setzt sie wieder in Betrieb. Der Server tut das auch von selbst,
 wenn in den 30 Minuten nach einem Update mindestens die Hälfte von 10 oder mehr Aufrufen durch eigenes Verschulden des

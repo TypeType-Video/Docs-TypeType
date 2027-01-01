@@ -40,15 +40,17 @@ Un plugin serveur ne peut nuire ni au serveur ni à ses utilisateurs, même si s
   ont besoin, sans dossier ni socket : pas de système de fichiers, pas de réseau à lui. Chaque appel a une limite de
   temps, une limite de mémoire et un budget de requêtes.
 - **Réseau.** Sa seule sortie est la fonction `tt_http_fetch` de l'hôte, limitée aux hôtes que déclare son manifeste et
-  qu'a approuvés l'administrateur. Un plugin lié aux comptes peut aussi garder un WebSocket ouvert vers les hôtes qu'il déclare pour cela. Les
-  adresses privées et locales sont toujours refusées, redirections comprises.
+  qu'a approuvés l'administrateur. Un plugin lié aux comptes peut aussi garder un WebSocket
+  ouvert vers les hôtes qu'il déclare pour cela. Les adresses privées et locales sont refusées, redirections comprises,
+  sauf l'adresse d'un service que l'administrateur a saisie et approuvée pour ce plugin.
   L'appareil du spectateur ne contacte jamais le site : images et vidéos passent par des liens signés de l'instance.
 - **Données.** Il ne voit jamais les comptes, l'historique, les cookies ni les jetons. Il reçoit la requête (une
   recherche, un lien, une page) et les réglages que lui a donnés l'administrateur, et garde de petites valeurs dans son
-  propre stockage. Un plugin lié aux comptes reçoit en plus, pour chaque personne qui l'a activé, ce qu'elle regarde
-  et les champs qu'elle a remplis, sous un identifiant opaque.
+  propre stockage. Un plugin lié aux comptes reçoit en plus, pour chaque personne qui l'a activé, ce qu'elle a
+  accepté (ce qu'elle regarde, et son historique s'il le demande) et les champs qu'elle a remplis, sous un identifiant
+  opaque.
 - **Approbation.** Installer, mettre à jour ou changer les réglages redemande l'accord de l'administrateur dès que la
-  liste des hôtes s'allonge.
+  liste des hôtes ou des autorisations s'allonge.
 - **Pannes.** Un plugin qui échoue sans cesse est mis en pause, puis en quarantaine ; une mise à jour qui rate la
   plupart de ses appels revient d'elle-même à la version précédente. Ses erreurs nomment le plugin, jamais TypeType.
 
