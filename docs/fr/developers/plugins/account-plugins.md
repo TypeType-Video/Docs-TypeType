@@ -15,9 +15,9 @@ avec `--features account`. Cette page le suit.
 
 | Qui | Ce qu'il fait |
 | --- | --- |
-| Admin | Installe le plugin, approuve les hôtes qu'il peut joindre et le laisse recevoir ce que regardent les personnes. Avant cela, personne ne peut l'activer. |
-| Personne | Ouvre **Réglages > Plugins**, lit ce que le plugin reçoit et les sites qu'il peut joindre, remplit ses champs et l'active. |
-| Plugin | Reçoit les événements de lecture de la personne, avec les champs qu'elle a remplis, et rien d'autre. |
+| Admin | Installe le plugin, approuve les hôtes qu'il peut joindre et répond à chaque [autorisation](#permissions) demandée. |
+| Personne | Ouvre **Réglages > Plugins**, lit ce que le plugin reçoit et les sites qu'il peut joindre, remplit ses champs et l'active. Accepte à nouveau quand une mise à jour demande plus. |
+| Plugin | Reçoit ce que l'admin et la personne ont tous deux autorisé, avec les champs qu'elle a remplis, et rien d'autre. |
 
 Modifier ses champs ferme les sockets et les minuteurs qu'il avait ouverts pour cette personne ; le désactiver
 supprime aussi ce qu'elle lui a donné. Les comptes invités ne peuvent pas activer ces plugins.
@@ -34,8 +34,23 @@ Chaque appel porte un `account` :
 
 Un secret est chiffré sur le serveur avec `PLUGIN_SECRET_ENCRYPTION_KEY`, n'est plus jamais montré à personne, et
 n'est donné qu'à ce plugin pour cette personne. Sans cette clé, le serveur refuse de stocker des secrets
-(`plugin_secrets_unavailable`). Le plugin ne voit jamais l'historique de la personne, les autres comptes, les cookies
-ni les jetons TypeType.
+(`plugin_secrets_unavailable`). Le plugin ne voit jamais les autres comptes, les cookies ni les jetons TypeType, et
+ne lit l'historique de la personne qu'avec l'autorisation ci-dessous.
+
+## Autorisations {#permissions}
+
+| Autorisation | Comment le manifeste la demande | Ce qu'elle donne |
+| --- | --- | --- |
+| `playback` | `"capabilities": ["playback"]` | Ce que la personne regarde, en direct |
+| `history` | `"history": true` dans `account` | Ce qu'elle a déjà regardé, [page par page](#history) |
+| `local` | `network.local` | Un service du [réseau de l'admin](#local) |
+
+L'admin répond à chacune à l'installation, et peut la reprendre plus tard depuis la ligne du plugin : elle s'arrête
+aussitôt. Chaque personne accepte ensuite ce qui la concerne. Quand une mise à jour demande plus, la question est posée
+à l'admin, puis à chaque personne ; tant qu'elle n'a pas accepté, le plugin ne reçoit rien de nouveau sur elle.
+
+Chacune peut être refusée, alors gardez le reste en état de marche : sans l'historique, l'exemple montre toujours le
+statut.
 
 ## Le manifeste {#manifest}
 
@@ -45,11 +60,12 @@ ni les jetons TypeType.
   "version": "0.1.0",
   "api": 1,
   "name": "Example status",
-  "description": "Shows what you play on a status page, as an example of a plugin linked to accounts.",
+  "description": "Shows what you play and what you watched this week on a status page, as an example of a plugin linked to accounts.",
   "license": "MIT-0",
   "capabilities": ["playback"],
   "network": { "fetch": ["status.example.org"] },
   "account": {
+    "history": true,
     "settings": [
       { "key": "token", "label": "Status token", "description": "The token your status page gives you.", "type": "secret" },
       { "key": "show_channel", "label": "Show the channel", "type": "bool", "default": true }
@@ -61,6 +77,7 @@ ni les jetons TypeType.
 - `"capabilities": ["playback"]` en fait un plugin lié aux comptes. Il ne déclare aucune fonction de service.
 - `account.settings` liste au plus 8 champs, de type `string`, `bool` ou `secret`. Les clés sont en lettres
   minuscules, chiffres et `_`.
+- `"history": true` dans `account` demande l'historique. Ne le mettez pas si le plugin n'en a pas besoin.
 - `network.fetch` liste les hôtes qu'il appelle. Pour ces plugins, `tt_http_fetch` accepte aussi `PUT`, `PATCH` et
   `DELETE`. `network.sockets` liste les hôtes vers lesquels il peut garder un WebSocket ouvert.
 
@@ -72,6 +89,7 @@ l'ordre.
 
 | Champ de `event` | Sens |
 | --- | --- |
+| `session` | Une valeur opaque pour une lecture sur un appareil. Deux appareils d'une même personne donnent deux sessions, chacune avec son arrêt |
 | `state` | `playing`, `paused` ou `stopped` |
 | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl` | Ce qui joue ; absent à l'arrêt |
 | `positionMs`, `durationMs` | Position et durée ; pas de durée pour un live |
@@ -106,7 +124,7 @@ pub fn status(acct: &AccountRef, ev: &PlaybackEvent) -> Option<String> {
 La requête qui l'envoie. Le jeton va dans un en-tête et nulle part ailleurs :
 
 ```rust
-pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Report> {
+pub fn update(acct: &AccountRef, ev: &PlaybackEvent, week: Option<&Week>) -> Result<FetchRequest, Report> {
     let token = acct.secrets.get(TOKEN).filter(|t| !t.is_empty())
         .ok_or_else(|| Report::new(BAD_INPUT, "no token in the account settings"))?;
     Ok(FetchRequest {
@@ -116,7 +134,7 @@ pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Rep
             ("Authorization".into(), format!("Bearer {token}")),
             ("Content-Type".into(), "application/json".into()),
         ]),
-        body: serde_json::json!({ "text": status(acct, ev) }).to_string(),
+        body: serde_json::json!({ "text": status(acct, ev), "week": week }).to_string(),
         ..Default::default()
     })
 }
@@ -127,7 +145,8 @@ L'export qu'appelle le serveur :
 ```rust
 #[plugin_fn]
 pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Value>>> {
-    let done = update(&req.account, &req.event).and_then(|fetch| {
+    let week = if req.event.state == STOPPED { None } else { week(&req) };
+    let done = update(&req.account, &req.event, week.as_ref()).and_then(|fetch| {
         let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }
             .map_err(|_| Report::new(UNAVAILABLE, "tt_http_fetch failed"))?;
         outcome(&resp)
@@ -138,6 +157,72 @@ pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Valu
 
 `outcome` traduit la réponse : 2xx va bien, 401 et 403 donnent `blocked`, le reste `unavailable`. Son détail nomme le
 statut, jamais la requête, qui contient le jeton.
+
+## Historique {#history}
+
+`tt_history` lit ce que la personne a regardé, du plus récent au plus ancien. Elle ne marche que pendant que le plugin
+tourne pour cette personne, et ne rend jamais que son propre historique.
+
+| | |
+| --- | --- |
+| Entrée | `{cursor, limit}` : 25 éléments par défaut, 50 au plus. Envoyez le `nextCursor` de la dernière page pour avoir la suivante |
+| Réponse | `{items, nextCursor}` ; sans `nextCursor`, c'est la fin |
+| Élément | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl`, `durationMs`, `progressMs`, `watchedAt` |
+| Limites | 30 pages par minute pour une personne, 600 pour le plugin |
+
+Sinon elle répond `{"error": {code, detail}}` : `permission_denied` (l'admin ou la personne a refusé), `history_off`
+(la personne ne garde pas d'historique), `rate_limited`, `bad_request` ou `unavailable`. Une vidéo que la personne
+efface disparaît aussi des pages suivantes.
+
+L'exemple compte les vidéos des 7 derniers jours et trouve la chaîne la plus regardée. Il s'arrête à la première page
+qui remonte plus loin :
+
+```rust
+pub fn week(now: i64, mut read: impl FnMut(&HistoryRequest) -> HistoryPage) -> Option<Week> {
+    let (mut videos, mut channels) = (0, BTreeMap::<String, usize>::new());
+    let mut ask = HistoryRequest { limit: PAGE, ..Default::default() };
+    for _ in 0..MAX_PAGES {
+        let page = read(&ask);
+        if page.error.is_some() {
+            return None;
+        }
+        let all = page.items.len();
+        let recent = page.items.into_iter().filter(|v| v.watched_at > now - WEEK_MS);
+        let before = videos;
+        for video in recent {
+            videos += 1;
+            *channels.entry(video.channel_name).or_default() += 1;
+        }
+        if page.next_cursor.is_empty() || videos - before < all {
+            break;
+        }
+        ask.cursor = page.next_cursor;
+    }
+    channels.remove("");
+    let most = channels.into_iter().max_by_key(|(_, times)| *times);
+    Some(Week { videos, channel: most.map(|(name, _)| name).unwrap_or_default() })
+}
+```
+
+Il garde le résultat 10 minutes avec `tt_kv_set`, au lieu de relire l'historique à chaque événement.
+
+## Un service du réseau local {#local}
+
+Un plugin peut appeler un service que l'admin fait tourner à côté de TypeType. L'adresse n'est jamais dans le
+manifeste : l'admin la saisit sous la forme `host:port` dans un réglage de type `list`.
+
+```json
+"network": { "local": ["setting:service"] },
+"settings": [{ "key": "service", "label": "Service address (host:port)", "type": "list" }]
+```
+
+Le plugin lit ce réglage et appelle `http://host:port/...` avec `tt_http_fetch`. L'admin voit l'adresse entière et
+l'approuve comme un hôte ; la changer repose la question.
+
+- Seulement ce nom et ce port exacts. Pas de joker, pas de redirection.
+- Refusés avec `refused_address`, même approuvés : le serveur lui-même, les services dont TypeType se sert, les adresses
+  de métadonnées des clouds et les adresses publiques. Le nom est revérifié à chaque connexion.
+- Une adresse que l'admin n'a pas approuvée, ou qu'il a reprise, répond `forbidden_host`.
 
 ## Sockets et minuteurs {#sockets}
 
@@ -180,7 +265,8 @@ Donnez à l'outil les champs que remplirait une personne, dans un fichier :
 
 `run` envoie un événement. `session` garde le plugin en marche pour une personne, pour observer ses sockets et ses
 minuteurs ; `-gateway host=127.0.0.1:port` envoie les sockets d'un hôte approuvé vers un serveur WebSocket simple sur
-votre machine. L'outil n'affiche jamais les journaux des appels faits pour un compte, même avec `-v`.
+votre machine, et `-history history.json` donne à `tt_history` une liste d'éléments à lire. L'outil n'affiche jamais
+les journaux des appels faits pour un compte, même avec `-v`.
 
 ## Le publier {#ship}
 
