@@ -248,7 +248,7 @@ pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswe
 回答为 `{"mute": [{"startMs", "endMs"}]}`，使用视频的时间轴，最多 200 个时刻，且都在这一段之内。可以用 `tt_kv_set`
 保存回答：同一段每次播放时编号和时间都相同。
 
-- 目前仅支持 YouTube 视频：不支持直播，也不支持 Twitch。
+- 支持 YouTube 视频和 Twitch 点播回放：不支持直播，也不支持剪辑。Twitch 没有字幕，因此 `ready` 始终为 false。
 - 等待中的播放器在 3 秒后会得到原声。在此之前，插件正在等待的请求会以 `timeout` 结束，让它仍能用已有
   内容作答；排队的片段过多时会立即如此。出错或回答不合理时也保留原声：插件永远不会让播放停止。
 - 连续失败 3 次后，服务器会暂停请求一分钟，之后每次加倍，最长 8 分钟。

@@ -270,7 +270,7 @@ La respuesta es `{"mute": [{"startMs", "endMs"}]}`, en el reloj del vídeo, con 
 fragmento. Guarda las respuestas con `tt_kv_set`: un fragmento tiene el mismo número y los mismos tiempos en cada
 reproducción.
 
-- Por ahora solo vídeos de YouTube: ni directos ni Twitch.
+- Vídeos de YouTube y VOD de Twitch: ni directos ni clips. Twitch no tiene subtítulos: `ready` sigue en false.
 - Un reproductor que espera recibe el sonido real al cabo de 3 segundos. Justo antes, lo que el plugin espera termina
   con `timeout`, para que pueda responder con lo que tiene. Es inmediato si demasiados fragmentos esperan su turno. Un
   error o una respuesta sin sentido también deja el sonido real: un plugin nunca detiene la reproducción.

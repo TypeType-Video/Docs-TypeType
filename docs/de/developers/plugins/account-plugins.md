@@ -271,7 +271,7 @@ Die Antwort ist `{"mute": [{"startMs", "endMs"}]}`, auf der Uhr des Videos, mit 
 Abschnitts. Antworten lassen sich mit `tt_kv_set` aufheben: Ein Abschnitt hat bei jeder Wiedergabe dieselbe Nummer und
 dieselben Zeiten.
 
-- Vorerst nur YouTube-Videos: kein Livestream, kein Twitch.
+- YouTube-Videos und Twitch-VODs: kein Livestream, kein Clip. Twitch hat keine Untertitel: `ready` bleibt dort false.
 - Ein wartender Player bekommt nach 3 Sekunden den echten Ton. Kurz davor endet das, worauf das Plugin wartet, mit
   `timeout`, damit es noch mit dem antworten kann, was es hat. Warten zu viele Abschnitte, geschieht das sofort. Auch
   ein Fehler oder eine unsinnige Antwort lässt den echten Ton: Ein Plugin hält die Wiedergabe nie an.

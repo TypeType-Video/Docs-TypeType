@@ -267,7 +267,7 @@ stands for a word YouTube hides.
 The answer is `{"mute": [{"startMs", "endMs"}]}`, on the clock of the video, with at most 200 moments inside the
 piece. Cached answers belong in `tt_kv_set`: a piece has the same number and the same times each time it plays.
 
-- Only YouTube videos for now: no live stream, no Twitch.
+- YouTube videos and Twitch VODs: no live stream, no clip. Twitch has no captions, so `ready` stays false there.
 - A player that waits gets the real sound after 3 seconds. Just before, what the plugin waits for ends with `timeout`,
   so it can still answer with what it has. The same happens at once when too many pieces wait for their turn. An
   error, or an answer that makes no sense, also leaves the real sound: playback never stops because of a plugin.

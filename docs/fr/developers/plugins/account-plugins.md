@@ -269,7 +269,7 @@ vidéo n'en a pas. Chaque mot a son instant, et `[ __ ]` remplace un mot que You
 La réponse est `{"mute": [{"startMs", "endMs"}]}`, sur l'horloge de la vidéo, avec au plus 200 moments à l'intérieur
 du morceau. Gardez les réponses avec `tt_kv_set` : un morceau a le même numéro et les mêmes instants à chaque lecture.
 
-- Seulement les vidéos YouTube pour l'instant : ni direct, ni Twitch.
+- Les vidéos YouTube et les VOD Twitch : ni direct, ni clip. Twitch n'a pas de sous-titres : `ready` y reste à false.
 - Un lecteur qui attend reçoit le vrai son au bout de 3 secondes. Juste avant, ce que le plugin attend se termine en
   `timeout`, pour qu'il puisse répondre avec ce qu'il a. C'est immédiat quand trop de morceaux attendent leur tour.
   Une erreur ou une réponse qui n'a pas de sens laisse aussi le vrai son : un plugin n'arrête jamais la lecture.
