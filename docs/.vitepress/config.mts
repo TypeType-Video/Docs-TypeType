@@ -419,6 +419,7 @@ export default defineConfig({
                             items: [
                                 { text: "概念", link: "/zh/developers/plugins/" },
                                 { text: "编写服务器插件", link: "/zh/developers/plugins/server-plugin" },
+                                { text: "与账号关联的插件", link: "/zh/developers/plugins/account-plugins" },
                                 { text: "编写客户端集成", link: "/zh/developers/plugins/client-integration" },
                                 { text: "协议参考", link: "/zh/developers/plugins/protocol" },
                                 { text: "错误", link: "/zh/developers/plugins/errors" },

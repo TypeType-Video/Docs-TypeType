@@ -35,22 +35,25 @@ curl -fsSL https://raw.githubusercontent.com/TypeType-Video/TypeType-Plugin-Temp
 
 - **沙箱。** 它运行在 WebAssembly（[Extism](https://extism.org/)）中。WASI 提供给需要它的语言使用，但没有目录也
   没有套接字：没有文件系统，也没有自己的网络。每次调用都有时间限制、内存限制和请求预算。
-- **网络。** 它唯一的出口是宿主提供的 `tt_http_fetch`，且仅限于清单中声明并经管理员批准的主机。私有地址和本地
-  地址总是被拒绝，重定向后也一样。观看者的设备从不联系该网站：图片和视频都经由实例的签名链接传输。
+- **网络。** 它唯一的出口是宿主提供的 `tt_http_fetch`，且仅限于清单中声明并经管理员批准的主机。与账号关联的
+  插件还可以与它为此声明的主机保持 WebSocket 连接。私有地址和本地地址会被拒绝，重定向后也一样，除非是管理员为该插件
+  填写并批准的服务地址。观看者的设备从不联系该网站：图片和视频都经由实例的签名链接传输。
 - **数据。** 它永远看不到账号、历史、cookie 或令牌。它只收到请求（一次搜索、一个链接、一页）和管理员给它的设置，
-  并在自己的存储中保存少量数据。
-- **批准。** 安装、更新或修改设置时，只要主机列表变长，就会再次征求管理员同意。
+  并在自己的存储中保存少量数据。与账号关联的插件还会以不透明标识符获得每个开启它的用户所同意的内容（播放内容，以及
+  它请求时的观看历史）和该用户填写的字段。
+- **批准。** 安装、更新或修改设置时，只要主机或权限列表变长，就会再次征求管理员同意。
 - **故障。** 不断失败的插件会被暂停，然后被隔离；大部分调用失败的更新会自动回退到上一个版本。它的错误会指明是
   哪个插件，而不是 TypeType。
 
 ## 本部分内容 {#pages}
 
 1. [编写服务器插件](/zh/developers/plugins/server-plugin)：从头到尾完成 PeerTube。
-2. [编写客户端集成](/zh/developers/plugins/client-integration)：Kodi 插件。
-3. [协议参考](/zh/developers/plugins/protocol)，由服务器代码生成。
-4. [错误](/zh/developers/plugins/errors)：错误码以及每个人看到的内容。
-5. 用 `typetype-plugin` 工具[测试](/zh/developers/plugins/testing)。
-6. [发布](/zh/developers/plugins/publishing)：版本、构建证明和索引。
-7. [借助 AI 代理](/zh/developers/plugins/ai-agents)：模板及其 skill。
+2. [与账号关联的插件](/zh/developers/plugins/account-plugins)：为每个开启它的用户执行操作。
+3. [编写客户端集成](/zh/developers/plugins/client-integration)：Kodi 插件。
+4. [协议参考](/zh/developers/plugins/protocol)，由服务器代码生成。
+5. [错误](/zh/developers/plugins/errors)：错误码以及每个人看到的内容。
+6. 用 `typetype-plugin` 工具[测试](/zh/developers/plugins/testing)。
+7. [发布](/zh/developers/plugins/publishing)：版本、构建证明和索引。
+8. [借助 AI 代理](/zh/developers/plugins/ai-agents)：模板及其 skill。
 
 管理员：[插件](/zh/self-hosting/plugins)介绍了如何安装和运行插件。
