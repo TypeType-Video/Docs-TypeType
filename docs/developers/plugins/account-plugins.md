@@ -43,6 +43,7 @@ reads the user's history only with the permission below.
 | --- | --- | --- |
 | `playback` | `"capabilities": ["playback"]` | What the user plays, as it happens |
 | `history` | `"history": true` in `account` | What the user watched before, [page by page](#history) |
+| `audio` | `"capabilities": ["audio"]` | The [sound of what the user plays](#sound), a few seconds ahead |
 | `local` | `network.local` | A service on the admin's [own network](#local) |
 
 The admin answers each one when installing, and can take it back later from the plugin's row: it stops at once. Each
@@ -221,6 +222,54 @@ and approves it like a host; changing it asks again.
 - Refused with `refused_address`, even when approved: the server itself, the services TypeType runs on, cloud metadata
   addresses and public addresses. The name is checked again at each connection.
 - An address the admin did not approve, or took back, answers `forbidden_host`.
+
+## The sound of a video {#sound}
+
+A plugin with `"capabilities": ["audio"]` can silence parts of what a user plays. The server calls `audio` with
+`{account, clip}` once for each piece of about 10 seconds, before the player needs it, and expects the moments to
+silence. Everything else the user hears stays the same, to the byte.
+
+| Field of `clip` | Meaning |
+| --- | --- |
+| `videoUrl`, `piece` | The video, and the number of this piece in it |
+| `startMs`, `endMs` | Where the piece is in the video |
+| `leadMs` | How much sound comes before `startMs`, up to 5 seconds the plugin already had, so a word cut between two pieces is heard whole |
+| `language` | The language of the sound track, when it is known |
+| `waiting` | The player needs this piece now: answer as fast as you can |
+| `deadlineMs` | The time left. An answer that comes later is lost |
+
+The plugin never holds the sound. It says where the server sends it, with a `form` in `tt_http_fetch`, which only
+works for a [local address](#local): each field is a `{name, value}`, and one of them, `{name, fileName, sound: true}`,
+is the piece itself, in AAC.
+
+```rust
+#[plugin_fn]
+pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswer>>> {
+    let fetch = FetchRequest {
+        method: "POST".into(),
+        url: format!("http://{}/v1/audio/transcriptions", service()),
+        form: vec![
+            FormField { name: "response_format".into(), value: "verbose_json".into(), ..Default::default() },
+            FormField { name: "file".into(), file_name: "piece.aac".into(), sound: true, ..Default::default() },
+        ],
+        ..Default::default()
+    };
+    let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }?;
+    Ok(Json(moments(&req.clip, &resp).into()))
+}
+```
+
+The answer is `{"mute": [{"startMs", "endMs"}]}`, on the clock of the video, with at most 200 moments inside the
+piece. Cached answers belong in `tt_kv_set`: a piece has the same number and the same times each time it plays.
+
+- Only YouTube videos for now: no live stream, no Twitch.
+- A player that waits gets the real sound after 3 seconds. An error, or an answer that makes no sense, also leaves
+  the real sound: playback never stops because of a plugin.
+- After 3 failures in a row, the server stops asking for a minute, then twice as long each time, up to 8 minutes.
+- 60 pieces a minute for a user, 600 for the plugin, 2 at once for a session.
+- The server writes the sound neither to disk nor to its logs.
+
+Try it on a file: `./typetype-plugin audio plugin.wasm sound.aac` prints the moments.
 
 ## Sockets and timers {#sockets}
 

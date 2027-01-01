@@ -43,6 +43,7 @@ historial de la persona con el permiso de abajo.
 | --- | --- | --- |
 | `playback` | `"capabilities": ["playback"]` | Lo que la persona reproduce, en el momento |
 | `history` | `"history": true` en `account` | Lo que ya vio, [página a página](#history) |
+| `audio` | `"capabilities": ["audio"]` | El [sonido de lo que la persona reproduce](#sound), unos segundos antes |
 | `local` | `network.local` | Un servicio de la [red del admin](#local) |
 
 El admin responde a cada uno al instalar, y puede retirarlo después desde la fila del plugin: se detiene al instante.
@@ -223,6 +224,55 @@ aprueba como un host; cambiarla vuelve a preguntar.
 - Se rechazan con `refused_address`, aunque estén aprobados: el propio servidor, los servicios que usa TypeType, las
   direcciones de metadatos de las nubes y las direcciones públicas. El nombre se comprueba en cada conexión.
 - Una dirección que el admin no aprobó, o que retiró, responde `forbidden_host`.
+
+## El sonido de un vídeo {#sound}
+
+Un plugin con `"capabilities": ["audio"]` puede silenciar partes de lo que una persona reproduce. El servidor llama a
+`audio` con `{account, clip}` una vez por cada fragmento de unos 10 segundos, antes de que el reproductor lo necesite,
+y espera los momentos que hay que silenciar. Todo lo demás queda igual, byte a byte.
+
+| Campo de `clip` | Significado |
+| --- | --- |
+| `videoUrl`, `piece` | El vídeo y el número de este fragmento |
+| `startMs`, `endMs` | Dónde está el fragmento en el vídeo |
+| `leadMs` | Cuánto sonido hay antes de `startMs`, hasta 5 segundos que el plugin ya tenía, para oír entera una palabra cortada entre dos fragmentos |
+| `language` | El idioma de la pista, cuando se conoce |
+| `waiting` | El reproductor necesita este fragmento ahora: responde lo antes posible |
+| `deadlineMs` | El tiempo que queda. Una respuesta posterior se pierde |
+
+El plugin nunca tiene el sonido. Le dice al servidor adónde enviarlo, con un `form` en `tt_http_fetch`, que solo
+funciona con una [dirección local](#local): cada campo es un `{name, value}`, y uno de ellos,
+`{name, fileName, sound: true}`, es el propio fragmento, en AAC.
+
+```rust
+#[plugin_fn]
+pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswer>>> {
+    let fetch = FetchRequest {
+        method: "POST".into(),
+        url: format!("http://{}/v1/audio/transcriptions", service()),
+        form: vec![
+            FormField { name: "response_format".into(), value: "verbose_json".into(), ..Default::default() },
+            FormField { name: "file".into(), file_name: "piece.aac".into(), sound: true, ..Default::default() },
+        ],
+        ..Default::default()
+    };
+    let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }?;
+    Ok(Json(moments(&req.clip, &resp).into()))
+}
+```
+
+La respuesta es `{"mute": [{"startMs", "endMs"}]}`, en el reloj del vídeo, con un máximo de 200 momentos dentro del
+fragmento. Guarda las respuestas con `tt_kv_set`: un fragmento tiene el mismo número y los mismos tiempos en cada
+reproducción.
+
+- Por ahora solo vídeos de YouTube: ni directos ni Twitch.
+- Un reproductor que espera recibe el sonido real al cabo de 3 segundos. Un error o una respuesta sin sentido también
+  deja el sonido real: un plugin nunca detiene la reproducción.
+- Tras 3 fallos seguidos, el servidor deja de preguntar durante un minuto, y luego el doble cada vez, hasta 8 minutos.
+- 60 fragmentos por minuto para una persona, 600 para el plugin, 2 a la vez por sesión.
+- El servidor no escribe el sonido ni en el disco ni en sus registros.
+
+Pruébalo con un archivo: `./typetype-plugin audio plugin.wasm sonido.aac` muestra los momentos.
 
 ## Sockets y temporizadores {#sockets}
 

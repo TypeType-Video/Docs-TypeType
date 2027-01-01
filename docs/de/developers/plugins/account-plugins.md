@@ -44,6 +44,7 @@ Verlauf der Person nur mit der Berechtigung unten.
 | --- | --- | --- |
 | `playback` | `"capabilities": ["playback"]` | Was die Person abspielt, in Echtzeit |
 | `history` | `"history": true` in `account` | Was sie früher angesehen hat, [Seite für Seite](#history) |
+| `audio` | `"capabilities": ["audio"]` | Der [Ton dessen, was die Person abspielt](#sound), einige Sekunden im Voraus |
 | `local` | `network.local` | Ein Dienst im [Netzwerk des Admins](#local) |
 
 Der Admin beantwortet jede bei der Installation und kann sie später in der Zeile des Plugins zurücknehmen: Sie endet
@@ -224,6 +225,56 @@ Adresse und gibt sie wie einen Host frei; eine Änderung fragt erneut.
 - Mit `refused_address` abgelehnt, auch wenn freigegeben: der Server selbst, die Dienste, auf denen TypeType läuft,
   Metadaten-Adressen von Clouds und öffentliche Adressen. Der Name wird bei jeder Verbindung neu geprüft.
 - Eine Adresse, die der Admin nicht freigegeben oder zurückgenommen hat, antwortet `forbidden_host`.
+
+## Der Ton eines Videos {#sound}
+
+Ein Plugin mit `"capabilities": ["audio"]` kann Stellen in dem, was eine Person abspielt, stummschalten. Der Server
+ruft `audio` mit `{account, clip}` einmal pro Abschnitt von etwa 10 Sekunden auf, bevor der Player ihn braucht, und
+erwartet die Stellen, die stumm werden sollen. Alles andere bleibt gleich, auf das Byte genau.
+
+| Feld von `clip` | Bedeutung |
+| --- | --- |
+| `videoUrl`, `piece` | Das Video und die Nummer dieses Abschnitts |
+| `startMs`, `endMs` | Wo der Abschnitt im Video liegt |
+| `leadMs` | Wie viel Ton vor `startMs` kommt, bis zu 5 Sekunden, die das Plugin schon hatte, damit ein zwischen zwei Abschnitten geteiltes Wort ganz zu hören ist |
+| `language` | Die Sprache der Tonspur, wenn sie bekannt ist |
+| `waiting` | Der Player braucht diesen Abschnitt jetzt: so schnell wie möglich antworten |
+| `deadlineMs` | Die verbleibende Zeit. Eine spätere Antwort geht verloren |
+
+Das Plugin hat den Ton nie selbst. Es sagt dem Server, wohin er ihn schickt, mit einem `form` in `tt_http_fetch`, das
+nur für eine [lokale Adresse](#local) funktioniert: Jedes Feld ist ein `{name, value}`, und eines davon,
+`{name, fileName, sound: true}`, ist der Abschnitt selbst, in AAC.
+
+```rust
+#[plugin_fn]
+pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswer>>> {
+    let fetch = FetchRequest {
+        method: "POST".into(),
+        url: format!("http://{}/v1/audio/transcriptions", service()),
+        form: vec![
+            FormField { name: "response_format".into(), value: "verbose_json".into(), ..Default::default() },
+            FormField { name: "file".into(), file_name: "piece.aac".into(), sound: true, ..Default::default() },
+        ],
+        ..Default::default()
+    };
+    let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }?;
+    Ok(Json(moments(&req.clip, &resp).into()))
+}
+```
+
+Die Antwort ist `{"mute": [{"startMs", "endMs"}]}`, auf der Uhr des Videos, mit höchstens 200 Stellen innerhalb des
+Abschnitts. Antworten lassen sich mit `tt_kv_set` aufheben: Ein Abschnitt hat bei jeder Wiedergabe dieselbe Nummer und
+dieselben Zeiten.
+
+- Vorerst nur YouTube-Videos: kein Livestream, kein Twitch.
+- Ein wartender Player bekommt nach 3 Sekunden den echten Ton. Auch ein Fehler oder eine unsinnige Antwort lässt den
+  echten Ton: Ein Plugin hält die Wiedergabe nie an.
+- Nach 3 Fehlern in Folge fragt der Server eine Minute lang nicht mehr, danach jeweils doppelt so lange, bis zu
+  8 Minuten.
+- 60 Abschnitte pro Minute für eine Person, 600 für das Plugin, 2 gleichzeitig pro Sitzung.
+- Der Server schreibt den Ton weder auf die Festplatte noch in seine Protokolle.
+
+Mit einer Datei ausprobieren: `./typetype-plugin audio plugin.wasm ton.aac` gibt die Stellen aus.
 
 ## Sockets und Timer {#sockets}
 

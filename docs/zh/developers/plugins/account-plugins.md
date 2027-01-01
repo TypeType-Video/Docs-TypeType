@@ -207,6 +207,51 @@ pub fn week(now: i64, mut read: impl FnMut(&HistoryRequest) -> HistoryPage) -> O
   重新检查名称。
 - 管理员没有批准或已收回的地址会返回 `forbidden_host`。
 
+## 视频的声音 {#sound}
+
+带有 `"capabilities": ["audio"]` 的插件可以将用户播放内容中的片段静音。服务器会在播放器需要之前，对每段约 10 秒的声音用
+`{account, clip}` 调用一次 `audio`，并等待需要静音的时刻。其余声音逐字节保持不变。
+
+| `clip` 的字段 | 含义 |
+| --- | --- |
+| `videoUrl`、`piece` | 视频，以及这一段的编号 |
+| `startMs`、`endMs` | 这一段在视频中的位置 |
+| `leadMs` | `startMs` 之前附带的声音时长，最多 5 秒，插件之前已经收到过，这样被两段切开的词也能完整听到 |
+| `language` | 音轨的语言（已知时） |
+| `waiting` | 播放器现在就需要这一段：请尽快回答 |
+| `deadlineMs` | 剩余时间。之后的回答会被丢弃 |
+
+插件本身永远拿不到声音。它通过 `tt_http_fetch` 的 `form` 告诉服务器把声音发到哪里，且只适用于[本地地址](#local)：每个字段是
+`{name, value}`，其中一个 `{name, fileName, sound: true}` 就是这一段声音本身，格式为 AAC。
+
+```rust
+#[plugin_fn]
+pub fn audio(Json(req): Json<AudioRequest>) -> FnResult<Json<Envelope<AudioAnswer>>> {
+    let fetch = FetchRequest {
+        method: "POST".into(),
+        url: format!("http://{}/v1/audio/transcriptions", service()),
+        form: vec![
+            FormField { name: "response_format".into(), value: "verbose_json".into(), ..Default::default() },
+            FormField { name: "file".into(), file_name: "piece.aac".into(), sound: true, ..Default::default() },
+        ],
+        ..Default::default()
+    };
+    let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }?;
+    Ok(Json(moments(&req.clip, &resp).into()))
+}
+```
+
+回答为 `{"mute": [{"startMs", "endMs"}]}`，使用视频的时间轴，最多 200 个时刻，且都在这一段之内。可以用 `tt_kv_set`
+保存回答：同一段每次播放时编号和时间都相同。
+
+- 目前仅支持 YouTube 视频：不支持直播，也不支持 Twitch。
+- 等待中的播放器在 3 秒后会得到原声。出错或回答不合理时也保留原声：插件永远不会让播放停止。
+- 连续失败 3 次后，服务器会暂停请求一分钟，之后每次加倍，最长 8 分钟。
+- 每位用户每分钟 60 段，每个插件 600 段，每个会话同时 2 段。
+- 服务器既不把声音写入磁盘，也不写入日志。
+
+用文件试一试：`./typetype-plugin audio plugin.wasm sound.aac` 会打印这些时刻。
+
 ## 套接字和定时器 {#sockets}
 
 有些服务需要一直保持的连接。插件为用户运行时，可以调用 `extism:host/user` 命名空间中的这些宿主函数。它们返回
