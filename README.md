@@ -4,7 +4,7 @@
 
 You want to know the current position of TypeType about AI ? Go check [this](https://github.com/TypeType-Video/TypeType/blob/dev/AI_TRANSPARENCY.md).
 
-Want to chat with us? Go to [Discord](https://discord.gg/SqgqYRFJvW) or [Lemmy](https://blorp.lemmy.zip/home/c/TypeType@lemmy.zip), you're welcome there :)
+Want to chat with us? Go to [Discord](https://discord.gg/SqgqYRFJvW) or [Fluxer](https://fluxer.gg/USlSJexZ), you're welcome there :)
 
 # TypeType Documentation
 
