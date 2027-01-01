@@ -19,8 +19,9 @@ Regeln, die die Tabellen nicht zeigen können:
   als JSON.
 - `page` und `nextPage` sind undurchsichtige Strings; ein leeres `nextPage` bedeutet die letzte Seite.
 - Zeitpunkte sind in Millisekunden seit der Epoche (`publishedAt`), Dauern in Sekunden (`durationSeconds`).
-- `account` und `network.sockets` gibt es nur mit der Fähigkeit `playback`. Was ein Nutzer ausfüllt, erreicht das
-  Plugin im Feld `account` jedes Aufrufs, Geheimnisse eingeschlossen, nie über die Konfiguration von Extism.
+- `account` und `network.sockets` gibt es nur mit der Fähigkeit `playback` oder `audio`. Was ein Nutzer ausfüllt,
+  erreicht das Plugin im Feld `account` jedes Aufrufs, Geheimnisse eingeschlossen, nie über die Konfiguration von
+  Extism.
 - `network.local` nimmt nur `setting:<key>` einer Listen-Einstellung, in die der Admin jede Adresse als `host:port`
   einträgt.
 
@@ -38,6 +39,7 @@ Protocol version 1. Each export reads one JSON object and writes `{"ok": result}
 | `trending` | trending | [PageRequest](#pagerequest) | [VideoPage](#videopage) |
 | `resolve_url` | optional | [URLRequest](#urlrequest) | [Resolved](#resolved) |
 | `playback` | playback | [PlaybackRequest](#playbackrequest) | ignored |
+| `audio` | audio | [AudioRequest](#audiorequest) | [AudioAnswer](#audioanswer) |
 | `socket_message` | a socket it opened | [SocketMessage](#socketmessage) | ignored |
 | `timer` | a timer it set | [TimerRequest](#timerrequest) | ignored |
 
@@ -58,13 +60,13 @@ Only while the plugin runs for a user, in namespace `extism:host/user`.
 
 | Name | Values |
 | --- | --- |
-| Capabilities | `search`, `video`, `channel`, `comments`, `trending`, `playback` |
+| Capabilities | `search`, `video`, `channel`, `comments`, `trending`, `playback`, `audio` |
 | Setting types | `string`, `list`, `bool` |
 | Account setting types | `string`, `bool`, `secret` |
 | Playback states | `playing`, `paused`, `stopped` |
 | Report codes | `not_found`, `blocked`, `unavailable`, `bad_input`, `unsupported` |
 | Stream file kinds | `muxed`, `video`, `audio` |
-| Permissions | `playback`, `history`, `local` |
+| Permissions | `playback`, `history`, `audio`, `local` |
 | History errors | `permission_denied`, `rate_limited`, `bad_request`, `history_off`, `unavailable` |
 | Link kinds | `video`, `channel`, `unknown` |
 
@@ -98,6 +100,10 @@ Only while the plugin runs for a user, in namespace `extism:host/user`.
 | Timer delay | 1 s to 15 min |
 | History page | 25 items by default, 50 at most |
 | History pages | 30 per user and 600 per plugin each minute |
+| Sound pieces | 60 per user and 600 per plugin each minute, 2 at once |
+| Moments per answer | 200 |
+| Pause after the sound fails | 3 failures in a row, then 1 min, doubling up to 8 min |
+| Local request body | 2 MiB |
 | Playback reminder | every 1 min while nothing changes |
 | Stopped after silence | 2 min |
 | Session idle | 10 min |
@@ -329,7 +335,17 @@ A field marked optional may be left out; every other field must be present.
 | `headers` | object of string | optional |
 | `body` | string | optional |
 | `bodyBase64` | string | optional |
+| `form` | list of [FormField](#formfield) | optional |
 | `timeoutMs` | integer | optional |
+
+### FormField
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `name` | string | yes |
+| `value` | string | optional |
+| `fileName` | string | optional |
+| `sound` | boolean | optional |
 
 ### FetchResponse
 
@@ -469,3 +485,36 @@ A field marked optional may be left out; every other field must be present.
 | `durationMs` | integer | optional |
 | `progressMs` | integer | optional |
 | `watchedAt` | integer | yes |
+
+### AudioRequest
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `account` | [AccountRef](#accountref) | yes |
+| `clip` | [AudioClip](#audioclip) | yes |
+
+### AudioClip
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `videoUrl` | string | yes |
+| `piece` | integer | yes |
+| `startMs` | integer | yes |
+| `endMs` | integer | yes |
+| `leadMs` | integer | yes |
+| `language` | string | optional |
+| `waiting` | boolean | yes |
+| `deadlineMs` | integer | yes |
+
+### AudioAnswer
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `mute` | list of [Moment](#moment) | yes |
+
+### Moment
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `startMs` | integer | yes |
+| `endMs` | integer | yes |
