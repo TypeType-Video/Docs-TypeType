@@ -16,9 +16,9 @@ Sie es mit `--features account`. Diese Seite folgt ihm.
 
 | Wer | Was er tut |
 | --- | --- |
-| Admin | Installiert das Plugin, gibt die Hosts frei, die es erreichen darf, und erlaubt ihm, zu erfahren, was Personen abspielen. Vorher kann niemand es einschalten. |
-| Person | Öffnet **Einstellungen > Plugins**, liest, was das Plugin bekommt und welche Seiten es erreicht, füllt seine Felder aus und schaltet es ein. |
-| Plugin | Bekommt die Wiedergabe-Ereignisse der Person, mit den Feldern, die sie ausgefüllt hat, und sonst nichts. |
+| Admin | Installiert das Plugin, gibt die Hosts frei, die es erreichen darf, und beantwortet jede [Berechtigung](#permissions), die es verlangt. |
+| Person | Öffnet **Einstellungen > Plugins**, liest, was das Plugin bekommt und welche Seiten es erreicht, füllt seine Felder aus und schaltet es ein. Stimmt erneut zu, wenn ein Update mehr verlangt. |
+| Plugin | Bekommt, was Admin und Person beide erlaubt haben, mit den Feldern, die sie ausgefüllt hat, und sonst nichts. |
 
 Ändert die Person die Felder, schließen sich die Sockets und Timer, die das Plugin für sie offen hatte; schaltet sie
 es aus, wird auch gelöscht, was sie ihm gegeben hat. Gastkonten können diese Plugins nicht einschalten.
@@ -35,8 +35,23 @@ Jeder Aufruf enthält ein `account`:
 
 Ein Geheimnis wird auf dem Server mit `PLUGIN_SECRET_ENCRYPTION_KEY` verschlüsselt, niemandem mehr angezeigt und nur
 diesem Plugin für diese Person übergeben. Ohne diesen Schlüssel lehnt der Server das Speichern von Geheimnissen ab
-(`plugin_secrets_unavailable`). Das Plugin sieht nie den Verlauf der Person, andere Konten, Cookies oder
-TypeType-Tokens.
+(`plugin_secrets_unavailable`). Das Plugin sieht nie andere Konten, Cookies oder TypeType-Tokens und liest den
+Verlauf der Person nur mit der Berechtigung unten.
+
+## Berechtigungen {#permissions}
+
+| Berechtigung | So verlangt sie das Manifest | Was sie gibt |
+| --- | --- | --- |
+| `playback` | `"capabilities": ["playback"]` | Was die Person abspielt, in Echtzeit |
+| `history` | `"history": true` in `account` | Was sie früher angesehen hat, [Seite für Seite](#history) |
+| `local` | `network.local` | Ein Dienst im [Netzwerk des Admins](#local) |
+
+Der Admin beantwortet jede bei der Installation und kann sie später in der Zeile des Plugins zurücknehmen: Sie endet
+sofort. Danach stimmt jede Person dem zu, was sie betrifft. Verlangt ein Update mehr, wird erst der Admin gefragt, dann
+jede Person; bis sie zustimmt, erfährt das Plugin nichts Neues über sie.
+
+Jede kann abgelehnt werden, also muss der Rest weiter funktionieren: Ohne den Verlauf zeigt das Beispiel weiterhin den
+Status.
 
 ## Das Manifest {#manifest}
 
@@ -46,11 +61,12 @@ TypeType-Tokens.
   "version": "0.1.0",
   "api": 1,
   "name": "Example status",
-  "description": "Shows what you play on a status page, as an example of a plugin linked to accounts.",
+  "description": "Shows what you play and what you watched this week on a status page, as an example of a plugin linked to accounts.",
   "license": "MIT-0",
   "capabilities": ["playback"],
   "network": { "fetch": ["status.example.org"] },
   "account": {
+    "history": true,
     "settings": [
       { "key": "token", "label": "Status token", "description": "The token your status page gives you.", "type": "secret" },
       { "key": "show_channel", "label": "Show the channel", "type": "bool", "default": true }
@@ -62,6 +78,7 @@ TypeType-Tokens.
 - `"capabilities": ["playback"]` macht es zu einem kontogebundenen Plugin. Es deklariert keine Dienstfunktion.
 - `account.settings` listet höchstens 8 Felder vom Typ `string`, `bool` oder `secret`. Schlüssel bestehen aus
   Kleinbuchstaben, Ziffern und `_`.
+- `"history": true` in `account` verlangt den Verlauf. Lassen Sie es weg, wenn das Plugin ihn nicht braucht.
 - `network.fetch` listet die Hosts, die es aufruft. Für diese Plugins akzeptiert `tt_http_fetch` auch `PUT`, `PATCH`
   und `DELETE`. `network.sockets` listet die Hosts, zu denen es einen WebSocket offen halten darf.
 
@@ -73,6 +90,7 @@ Reihenfolge an.
 
 | Feld von `event` | Bedeutung |
 | --- | --- |
+| `session` | Ein undurchsichtiger Wert für eine Wiedergabe auf einem Gerät. Zwei Geräte derselben Person ergeben zwei Sitzungen, jede mit eigenem Stopp |
 | `state` | `playing`, `paused` oder `stopped` |
 | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl` | Was läuft; fehlt beim Stopp |
 | `positionMs`, `durationMs` | Position und Länge; keine Länge bei einem Live |
@@ -107,7 +125,7 @@ pub fn status(acct: &AccountRef, ev: &PlaybackEvent) -> Option<String> {
 Die Anfrage, die sie sendet. Das Token steht in einem Header und nirgends sonst:
 
 ```rust
-pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Report> {
+pub fn update(acct: &AccountRef, ev: &PlaybackEvent, week: Option<&Week>) -> Result<FetchRequest, Report> {
     let token = acct.secrets.get(TOKEN).filter(|t| !t.is_empty())
         .ok_or_else(|| Report::new(BAD_INPUT, "no token in the account settings"))?;
     Ok(FetchRequest {
@@ -117,7 +135,7 @@ pub fn update(acct: &AccountRef, ev: &PlaybackEvent) -> Result<FetchRequest, Rep
             ("Authorization".into(), format!("Bearer {token}")),
             ("Content-Type".into(), "application/json".into()),
         ]),
-        body: serde_json::json!({ "text": status(acct, ev) }).to_string(),
+        body: serde_json::json!({ "text": status(acct, ev), "week": week }).to_string(),
         ..Default::default()
     })
 }
@@ -128,7 +146,8 @@ Der Export, den der Server aufruft:
 ```rust
 #[plugin_fn]
 pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Value>>> {
-    let done = update(&req.account, &req.event).and_then(|fetch| {
+    let week = if req.event.state == STOPPED { None } else { week(&req) };
+    let done = update(&req.account, &req.event, week.as_ref()).and_then(|fetch| {
         let Json(resp) = unsafe { tt_http_fetch(Json(fetch)) }
             .map_err(|_| Report::new(UNAVAILABLE, "tt_http_fetch failed"))?;
         outcome(&resp)
@@ -139,6 +158,72 @@ pub fn playback(Json(req): Json<PlaybackRequest>) -> FnResult<Json<Envelope<Valu
 
 `outcome` übersetzt die Antwort: 2xx ist in Ordnung, 401 und 403 ergeben `blocked`, alles andere `unavailable`. Das
 Detail nennt den Status, nie die Anfrage, die das Token enthält.
+
+## Verlauf {#history}
+
+`tt_history` liest, was die Person angesehen hat, das Neueste zuerst. Es funktioniert nur, solange das Plugin für diese
+Person läuft, und liefert immer nur ihren eigenen Verlauf.
+
+| | |
+| --- | --- |
+| Eingabe | `{cursor, limit}`: standardmäßig 25 Einträge, höchstens 50. Senden Sie den `nextCursor` der letzten Seite für die nächste |
+| Antwort | `{items, nextCursor}`; ohne `nextCursor` ist es das Ende |
+| Eintrag | `videoUrl`, `title`, `channelName`, `channelUrl`, `thumbnailUrl`, `durationMs`, `progressMs`, `watchedAt` |
+| Grenzen | 30 Seiten pro Minute für eine Person, 600 für das Plugin |
+
+Sonst antwortet es `{"error": {code, detail}}`: `permission_denied` (Admin oder Person hat abgelehnt), `history_off`
+(die Person führt keinen Verlauf), `rate_limited`, `bad_request` oder `unavailable`. Ein Video, das die Person löscht,
+fehlt auch auf den folgenden Seiten.
+
+Das Beispiel zählt die Videos der letzten 7 Tage und findet den meistgesehenen Kanal. Es hört bei der ersten Seite auf,
+die weiter zurückreicht:
+
+```rust
+pub fn week(now: i64, mut read: impl FnMut(&HistoryRequest) -> HistoryPage) -> Option<Week> {
+    let (mut videos, mut channels) = (0, BTreeMap::<String, usize>::new());
+    let mut ask = HistoryRequest { limit: PAGE, ..Default::default() };
+    for _ in 0..MAX_PAGES {
+        let page = read(&ask);
+        if page.error.is_some() {
+            return None;
+        }
+        let all = page.items.len();
+        let recent = page.items.into_iter().filter(|v| v.watched_at > now - WEEK_MS);
+        let before = videos;
+        for video in recent {
+            videos += 1;
+            *channels.entry(video.channel_name).or_default() += 1;
+        }
+        if page.next_cursor.is_empty() || videos - before < all {
+            break;
+        }
+        ask.cursor = page.next_cursor;
+    }
+    channels.remove("");
+    let most = channels.into_iter().max_by_key(|(_, times)| *times);
+    Some(Week { videos, channel: most.map(|(name, _)| name).unwrap_or_default() })
+}
+```
+
+Das Ergebnis behält es 10 Minuten mit `tt_kv_set`, statt den Verlauf bei jedem Ereignis neu zu lesen.
+
+## Ein Dienst im lokalen Netzwerk {#local}
+
+Ein Plugin kann einen Dienst aufrufen, den der Admin neben TypeType betreibt. Die Adresse steht nie im Manifest: Der
+Admin trägt sie als `host:port` in eine Einstellung vom Typ `list` ein.
+
+```json
+"network": { "local": ["setting:service"] },
+"settings": [{ "key": "service", "label": "Service address (host:port)", "type": "list" }]
+```
+
+Das Plugin liest diese Einstellung und ruft `http://host:port/...` mit `tt_http_fetch` auf. Der Admin sieht die ganze
+Adresse und gibt sie wie einen Host frei; eine Änderung fragt erneut.
+
+- Nur genau dieser Name und Port. Kein Platzhalter, keine Weiterleitung.
+- Mit `refused_address` abgelehnt, auch wenn freigegeben: der Server selbst, die Dienste, auf denen TypeType läuft,
+  Metadaten-Adressen von Clouds und öffentliche Adressen. Der Name wird bei jeder Verbindung neu geprüft.
+- Eine Adresse, die der Admin nicht freigegeben oder zurückgenommen hat, antwortet `forbidden_host`.
 
 ## Sockets und Timer {#sockets}
 
@@ -181,8 +266,8 @@ Geben Sie dem Werkzeug die Felder, die eine Person ausfüllen würde, in einer D
 
 `run` sendet ein Ereignis. `session` lässt das Plugin für eine Person weiterlaufen, damit Sie seine Sockets und Timer
 beobachten können; `-gateway host=127.0.0.1:port` leitet die Sockets eines freigegebenen Hosts an einen einfachen
-WebSocket-Server auf Ihrem Rechner. Das Werkzeug gibt die Protokolle von Aufrufen für ein Konto nie aus, auch nicht
-mit `-v`.
+WebSocket-Server auf Ihrem Rechner, und `-history history.json` gibt `tt_history` eine Liste von Einträgen. Das
+Werkzeug gibt die Protokolle von Aufrufen für ein Konto nie aus, auch nicht mit `-v`.
 
 ## Veröffentlichen {#ship}
 
