@@ -107,6 +107,7 @@ Token sigue activado porque la reproducción de YouTube usa sus puntos de acceso
 | Variable | Por defecto | Función |
 | --- | --- | --- |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | vacío | Proxy de salida opcional para el tráfico de YouTube |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Comprueba al arrancar y en segundo plano que YouTube sigue reproduciendo. `false` lo desactiva: una sesión solo se renueva cuando un vídeo lo necesita |
 
 El antiguo inicio de sesión con navegador remoto se ha retirado de la aplicación web y de Server. El archivo Compose compatible sigue pasando las variables `YOUTUBE_REMOTE_LOGIN_*` y el instalador sigue generando `YOUTUBE_REMOTE_LOGIN_INTERNAL_TOKEN`; déjalas como están. Cambiarlas no recupera el inicio de sesión remoto.
 

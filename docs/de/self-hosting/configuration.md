@@ -107,6 +107,7 @@ Token bleibt aktiv, weil die YouTube-Wiedergabe seine Endpunkte für PO-Token, D
 | Variable | Standard | Zweck |
 | --- | --- | --- |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | leer | Optionaler ausgehender Proxy für YouTube-Verkehr |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Prüft beim Start und im Hintergrund, ob YouTube noch abspielt. `false` schaltet das ab: Sitzungen werden dann nur erneuert, wenn ein Video es braucht |
 
 Die frühere Anmeldung über einen Remote-Browser wurde aus der Web-App und aus Server entfernt. Die unterstützte Compose-Datei übergibt weiterhin die Variablen `YOUTUBE_REMOTE_LOGIN_*`, und das Installationsprogramm erzeugt weiterhin `YOUTUBE_REMOTE_LOGIN_INTERNAL_TOKEN`; lassen Sie sie unverändert. Eine Änderung bringt die Remote-Anmeldung nicht zurück.
 

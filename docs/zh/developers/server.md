@@ -47,6 +47,7 @@ DATABASE_URL=jdbc:postgresql://127.0.0.1:5432/typetype DRAGONFLY_URL=redis://127
 | `SUBTITLE_SERVICE_URL` | `http://typetype-token:8081` | TypeType-Token |
 | `YOUTUBE_TOKEN_SERVICE_URL` | `SUBTITLE_SERVICE_URL` | 用于 YouTube 登录的 TypeType-Token（单独运行时） |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | | 所有 YouTube 请求使用的代理 |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | 启动时和后台检查 YouTube 是否仍可播放。设为 `false` 可关闭检查：此时仅在视频需要时才更新会话 |
 | `DOWNLOADER_SERVICE_URL` | `http://typetype-downloader:18093` | TypeType-Downloader |
 | `PLUGINS_OFFICIAL_INDEX_URL`、`PLUGINS_COMMUNITY_INDEX_URL` | TypeType-Plugins | 插件索引 |
 | `PLUGINS_OUTBOUND_PROXY_URL` | | 插件所有请求使用的代理 |

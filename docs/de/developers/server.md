@@ -52,6 +52,7 @@ Stacks; diese liest der Server selbst:
 | `SUBTITLE_SERVICE_URL` | `http://typetype-token:8081` | TypeType-Token |
 | `YOUTUBE_TOKEN_SERVICE_URL` | `SUBTITLE_SERVICE_URL` | TypeType-Token für die YouTube-Anmeldung, wenn es getrennt läuft |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | | Proxy für jede Anfrage an YouTube |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Prüft beim Start und im Hintergrund, ob YouTube noch abspielt. `false` schaltet das ab: Sitzungen werden dann nur erneuert, wenn ein Video es braucht |
 | `DOWNLOADER_SERVICE_URL` | `http://typetype-downloader:18093` | TypeType-Downloader |
 | `PLUGINS_OFFICIAL_INDEX_URL`, `PLUGINS_COMMUNITY_INDEX_URL` | TypeType-Plugins | Plugin-Indizes |
 | `PLUGINS_OUTBOUND_PROXY_URL` | | Proxy für jede Anfrage eines Plugins |

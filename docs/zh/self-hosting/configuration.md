@@ -107,6 +107,7 @@ Token 保持启用，因为 YouTube 播放要用到它的 PO 令牌、解码器�
 | 变量 | 默认值 | 作用 |
 | --- | --- | --- |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | 空 | 可选的 YouTube 出站代理 |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | 启动时和后台检查 YouTube 是否仍可播放。设为 `false` 可关闭检查：此时仅在视频需要时才更新会话 |
 
 以前的远程浏览器登录已经从网页应用和 Server 中移除。受支持的 Compose 文件仍会传递 `YOUTUBE_REMOTE_LOGIN_*` 变量，安装程序也仍会生成 `YOUTUBE_REMOTE_LOGIN_INTERNAL_TOKEN`；请保持原样。修改它们不会让远程登录恢复。
 

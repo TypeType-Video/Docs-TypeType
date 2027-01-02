@@ -51,6 +51,7 @@ ones the server reads itself are:
 | `SUBTITLE_SERVICE_URL` | `http://typetype-token:8081` | TypeType-Token |
 | `YOUTUBE_TOKEN_SERVICE_URL` | `SUBTITLE_SERVICE_URL` | TypeType-Token for YouTube sign-in, when it runs apart |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | | Proxy for every request to YouTube |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Checks at startup and in the background that YouTube still plays. `false` turns them off: sessions are then renewed only when a video asks for it |
 | `DOWNLOADER_SERVICE_URL` | `http://typetype-downloader:18093` | TypeType-Downloader |
 | `PLUGINS_OFFICIAL_INDEX_URL`, `PLUGINS_COMMUNITY_INDEX_URL` | TypeType-Plugins | Plugin indexes |
 | `PLUGINS_OUTBOUND_PROXY_URL` | | Proxy for every request a plugin makes |

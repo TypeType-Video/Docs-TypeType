@@ -152,6 +152,7 @@ generates.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | empty | Optional outbound proxy used for YouTube traffic |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Checks at startup and in the background that YouTube still plays. `false` turns them off: sessions are then renewed only when a video asks for it |
 
 The former remote browser sign-in has been removed from the web app and Server. The
 supported Compose file still passes the `YOUTUBE_REMOTE_LOGIN_*` variables and the

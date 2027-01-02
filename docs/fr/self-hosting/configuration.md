@@ -107,6 +107,7 @@ Token reste activé parce que la lecture YouTube utilise ses points d'accès pou
 | Variable | Défaut | Rôle |
 | --- | --- | --- |
 | `YOUTUBE_OUTBOUND_PROXY_URL` | vide | Proxy sortant optionnel utilisé pour le trafic YouTube |
+| `YOUTUBE_HEALTH_CHECK_ENABLED` | `true` | Vérifie au démarrage puis en arrière-plan que YouTube lit toujours. `false` coupe ces vérifications : une session n'est alors renouvelée que lorsqu'une vidéo le demande |
 
 L'ancienne connexion par navigateur distant a été retirée de l'application web et de Server. Le fichier Compose pris en charge transmet toujours les variables `YOUTUBE_REMOTE_LOGIN_*` et l'installateur génère toujours `YOUTUBE_REMOTE_LOGIN_INTERNAL_TOKEN` ; laissez-les telles quelles. Les modifier ne ramène pas la connexion distante.
 
